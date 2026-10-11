@@ -1,0 +1,521 @@
+{
+  "contact": {
+    "phone": "+977-9852024365",
+    "whatsapp": "https://d.sriyog.com/homesewa",
+    "email": "HomeSewa@sriyog.com",
+    "book": "https://www.homesewa.app/book",
+    "services_page": "https://www.homesewa.app/services"
+  },
+  "services": [
+    {
+      "id": "salon-at-home",
+      "name": "Salon at Home",
+      "category": "Home Services",
+      "description": "Beauty professional comes to your home for haircut, styling, skincare and makeup.",
+      "aliases": [
+        "haircut",
+        "hair styling",
+        "beauty parlour",
+        "parlor",
+        "facial",
+        "makeup at home",
+        "salon",
+        "threading", 
+        "blow dry", 
+        "hair coloring", 
+        "party makeup", 
+        "beautician"
+      ],
+      "url": "https://www.homesewa.app/services/salon-at-home",
+      "book_url": "https://www.homesewa.app/book?service=salon-at-home"
+    },
+    {
+      "id": "bridal-makeup",
+      "name": "Bridal Makeup",
+      "category": "Home Services",
+      "description": "Makeup artist visits your location for a customized bridal look.",
+      "aliases": [
+        "bride makeup",
+        "wedding makeup",
+        "bridal artist",
+        "dulahi"
+      ],
+      "url": "https://www.homesewa.app/services/bridal-makeup",
+      "book_url": "https://www.homesewa.app/book?service=bridal-makeup"
+    },
+    {
+      "id": "chef-at-home",
+      "name": "Chef at Home",
+      "category": "Home Services",
+      "description": "Professional chef cooks meals at your home based on your preferences and diet.",
+      "aliases": [
+        "cook",
+        "personal chef",
+        "home cook",
+        "catering",
+        "party cooking"
+      ],
+      "url": "https://www.homesewa.app/services/chef-at-home",
+      "book_url": "https://www.homesewa.app/book?service=chef-at-home"
+    },
+    {
+      "id": "massage-therapy",
+      "name": "Massage Therapy",
+      "category": "Health & Wellness Services",
+      "description": "Relaxation, deep tissue and therapeutic massage.",
+      "aliases": [
+        "massage",
+        "body massage",
+        "deep tissue",
+        "muscle pain relief",
+        "sports massage", 
+        "relaxation massage", 
+        "stress relief massage"
+      ],
+      "url": "https://www.homesewa.app/services/massage-therapy",
+      "book_url": "https://www.homesewa.app/book?service=massage-therapy"
+    },
+    {
+      "id": "spa-at-home",
+      "name": "Spa at Home",
+      "category": "Health & Wellness Services",
+      "description": "Trained spa therapist visits for massage, body treatments and skincare.",
+      "aliases": [
+        "spa",
+        "body spa",
+        "relaxation therapy",
+        "body treatment",
+        "aromatherapy", 
+        "body scrub", 
+        "swedish massage"
+      ],
+      "url": "https://www.homesewa.app/services/spa-at-home",
+      "book_url": "https://www.homesewa.app/book?service=spa-at-home"
+    },
+    {
+      "id": "physiotherapy",
+      "name": "Physiotherapy",
+      "category": "Health & Wellness Services",
+      "description": "Rehabilitation and recovery support, from injury treatment to fitness.",
+      "aliases": [
+        "physio",
+        "physical therapy",
+        "rehab",
+        "injury recovery",
+        "help walking",
+        "walking after surgery",
+        "after surgery",
+        "after operation",
+        "post surgery recovery",
+        "recovery after operation",
+        "post operative care",
+        "knee pain",
+        "joint pain",
+        "stroke recovery",
+        "mobility exercises",
+        "back pain", 
+        "shoulder pain", 
+        "physiotherapist"
+      ],
+      "url": "https://www.homesewa.app/services/physiotherapy",
+      "book_url": "https://www.homesewa.app/book?service=physiotherapy"
+    },
+    {
+      "id": "handyman",
+      "name": "Handyman",
+      "category": "Home Repair & Maintenance",
+      "description": "Small repairs and maintenance: doors, windows, furniture assembly, minor installations.",
+      "aliases": [
+        "odd jobs",
+        "minor repair",
+        "furniture assembly",
+        "fix door",
+        "fix window",
+        "general repair",
+        "tv mounting", 
+        "curtain rod", 
+        "picture hanging", 
+        "install shelf"
+      ],
+      "url": "https://www.homesewa.app/services/handyman",
+      "book_url": "https://www.homesewa.app/book?service=handyman"
+    },
+    {
+      "id": "carpentry",
+      "name": "Carpentry",
+      "category": "Home Repair & Maintenance",
+      "description": "Custom woodwork, furniture repair, cabinets, shelves and wooden fixtures.",
+      "aliases": [
+        "carpenter",
+        "woodwork",
+        "furniture repair",
+        "cabinet",
+        "wardrobe",
+        "shelf"
+      ],
+      "url": "https://www.homesewa.app/services/carpentry",
+      "book_url": "https://www.homesewa.app/book?service=carpentry"
+    },
+    {
+      "id": "plumbing",
+      "name": "Plumbing",
+      "category": "Home Repair & Maintenance",
+      "description": "Leak fixing, pipe and fixture installation, clogged drains, bathroom installation.",
+      "aliases": [
+        "plumber",
+        "water leak",
+        "leaking tap",
+        "faucet",
+        "clogged drain",
+        "blocked pipe",
+        "toilet repair",
+        "bathroom fitting",
+        "geyser connection", 
+        "burst pipe", 
+        "drain unclogging", 
+        "toilet leak"
+      ],
+      "url": "https://www.homesewa.app/services/plumbing",
+      "book_url": "https://www.homesewa.app/book?service=plumbing"
+    },
+    {
+      "id": "electrical-repairs",
+      "name": "Electrical Repairs",
+      "category": "Home Repair & Maintenance",
+      "description": "Wiring, outlets, switches and power issue repairs.",
+      "aliases": [
+        "electrician",
+        "wiring",
+        "switch repair",
+        "socket",
+        "short circuit",
+        "power problem",
+        "fuse",
+        "mcb",
+        "ceiling fan installation", 
+        "burning smell", 
+        "breaker trips", 
+        "warm outlet", 
+        "outlet repair"
+      ],
+      "url": "https://www.homesewa.app/services/electrical-repairs",
+      "book_url": "https://www.homesewa.app/book?service=electrical-repairs"
+    },
+    {
+      "id": "tiling",
+      "name": "Tiling",
+      "category": "Home Repair & Maintenance",
+      "description": "Installing, repairing or replacing tiles for bathrooms, kitchens and floors.",
+      "aliases": [
+        "tile work",
+        "floor tiles",
+        "bathroom tiles",
+        "backsplash",
+        "tile repair"
+      ],
+      "url": "https://www.homesewa.app/services/tiling",
+      "book_url": "https://www.homesewa.app/book?service=tiling"
+    },
+    {
+      "id": "washing-machine-repair",
+      "name": "Washing Machine Repair",
+      "category": "Home Repair & Maintenance",
+      "description": "Diagnosis and repair of washing machine leaks, noise and performance problems.",
+      "aliases": [
+        "washer repair",
+        "washing machine not working",
+        "laundry machine",
+        "washing machine technician"
+      ],
+      "url": "https://www.homesewa.app/services/washing-machine-repair",
+      "book_url": "https://www.homesewa.app/book?service=washing-machine-repair"
+    },
+    {
+      "id": "home-automation",
+      "name": "Home Automation",
+      "category": "Smart Home Services",
+      "description": "Smart home setup including automation systems, smart devices and CCTV.",
+      "aliases": [
+        "smart home",
+        "smart lights",
+        "smart devices",
+        "automation",
+        "iot"
+      ],
+      "url": "https://www.homesewa.app/services/home-automation",
+      "book_url": "https://www.homesewa.app/book?service=home-automation"
+    },
+    {
+      "id": "ev-charger-installation",
+      "name": "EV Charger Installation",
+      "category": "Smart Home Services",
+      "description": "Safe home installation of electric vehicle chargers.",
+      "aliases": [
+        "ev charger",
+        "electric vehicle charger",
+        "car charger",
+        "charging station",
+        "ev charging"
+      ],
+      "url": "https://www.homesewa.app/services/ev-charger-installation",
+      "book_url": "https://www.homesewa.app/book?service=ev-charger-installation"
+    },
+    {
+      "id": "ac-services",
+      "name": "AC Services",
+      "category": "Smart Home Services",
+      "description": "AC servicing: filter cleaning, component checks and performance tuning.",
+      "aliases": [
+        "ac repair",
+        "air conditioner",
+        "ac cleaning",
+        "ac maintenance",
+        "ac sanitization",
+        "aircon",
+        "cooling system",
+        "ac",
+        "ac not cooling",
+        "ac not working",
+        "air conditioner not cooling",
+        "ac problem",
+        "ac gas refill"
+      ],
+      "url": "https://www.homesewa.app/services/ac-services",
+      "book_url": "https://www.homesewa.app/book?service=ac-services"
+    },
+    {
+      "id": "painting",
+      "name": "Painting",
+      "category": "Home Improvement",
+      "description": "Interior and exterior painting.",
+      "aliases": [
+        "painter",
+        "wall paint",
+        "house painting",
+        "repaint",
+        "colour",
+        "color"
+      ],
+      "url": "https://www.homesewa.app/services/painting",
+      "book_url": "https://www.homesewa.app/book?service=painting"
+    },
+    {
+      "id": "indoor-planting",
+      "name": "Indoor Planting",
+      "category": "Home Improvement",
+      "description": "Selecting and setting up indoor plants with care guidance.",
+      "aliases": [
+        "indoor plants",
+        "houseplants",
+        "plant decor",
+        "green interior"
+      ],
+      "url": "https://www.homesewa.app/services/indoor-planting",
+      "book_url": "https://www.homesewa.app/book?service=indoor-planting"
+    },
+    {
+      "id": "cctv-services",
+      "name": "CCTV Services",
+      "category": "Home Improvement",
+      "description": "CCTV installation, maintenance and remote monitoring for homes and businesses.",
+      "aliases": [
+        "cctv",
+        "security camera",
+        "surveillance",
+        "camera installation",
+        "cctv repair"
+      ],
+      "url": "https://www.homesewa.app/services/cctv-services",
+      "book_url": "https://www.homesewa.app/book?service=cctv-services"
+    },
+    {
+      "id": "drywall-repair",
+      "name": "Drywall Repair",
+      "category": "Home Improvement",
+      "description": "Fixing cracks, holes and damaged wall surfaces.",
+      "aliases": [
+        "wall crack",
+        "wall hole",
+        "gypsum",
+        "wall repair",
+        "plaster repair"
+      ],
+      "url": "https://www.homesewa.app/services/drywall-repair",
+      "book_url": "https://www.homesewa.app/book?service=drywall-repair"
+    },
+    {
+      "id": "modular-kitchen",
+      "name": "Modular Kitchen",
+      "category": "Home Improvement",
+      "description": "Design, installation and customization of modular kitchens.",
+      "aliases": [
+        "kitchen design",
+        "kitchen installation",
+        "kitchen cabinets",
+        "kitchen makeover"
+      ],
+      "url": "https://www.homesewa.app/services/modular-kitchen",
+      "book_url": "https://www.homesewa.app/book?service=modular-kitchen"
+    },
+    {
+      "id": "parqueting",
+      "name": "Parqueting",
+      "category": "Home Improvement",
+      "description": "Installation and repair of wooden floors.",
+      "aliases": [
+        "parquet",
+        "wooden floor",
+        "wood flooring",
+        "floor installation"
+      ],
+      "url": "https://www.homesewa.app/services/parqueting",
+      "book_url": "https://www.homesewa.app/book?service=parqueting"
+    },
+    {
+      "id": "home-renovation",
+      "name": "Home Renovation",
+      "category": "Home Enhancement Services",
+      "description": "Kitchen and bathroom makeovers and full interior redesign.",
+      "aliases": [
+        "renovation",
+        "remodel",
+        "house makeover",
+        "interior redesign",
+        "bathroom makeover"
+      ],
+      "url": "https://www.homesewa.app/services/home-renovation",
+      "book_url": "https://www.homesewa.app/book?service=home-renovation"
+    },
+    {
+      "id": "ro-water-purifying",
+      "name": "RO Water Purifying",
+      "category": "Home Enhancement Services",
+      "description": "RO water purification systems for clean drinking water.",
+      "aliases": [
+        "water purifier",
+        "ro filter",
+        "water filter",
+        "drinking water",
+        "ro installation",
+        "ro service"
+      ],
+      "url": "https://www.homesewa.app/services/ro-water-purifying",
+      "book_url": "https://www.homesewa.app/book?service=ro-water-purifying"
+    },
+    {
+      "id": "garden-care",
+      "name": "Garden Care",
+      "category": "Home Enhancement Services",
+      "description": "Planting, pruning and maintaining flowers and plants.",
+      "aliases": [
+        "gardening",
+        "gardener",
+        "lawn",
+        "pruning",
+        "garden maintenance"
+      ],
+      "url": "https://www.homesewa.app/services/garden-care",
+      "book_url": "https://www.homesewa.app/book?service=garden-care"
+    },
+    {
+      "id": "pest-control",
+      "name": "Pest Control",
+      "category": "Home Enhancement Services",
+      "description": "Inspection, treatment and prevention for insects and rodents.",
+      "aliases": [
+        "cockroach",
+        "termite",
+        "rats",
+        "mosquito",
+        "bed bugs",
+        "fumigation",
+        "insects",
+        "monsoon mosquitoes"
+      ],
+      "url": "https://www.homesewa.app/services/pest-control",
+      "book_url": "https://www.homesewa.app/book?service=pest-control"
+    },
+    {
+      "id": "masonry-repair",
+      "name": "Masonry Repair",
+      "category": "Home Enhancement Services",
+      "description": "Repair of damaged stone, brick and concrete structures.",
+      "aliases": [
+        "mason",
+        "brick work",
+        "concrete repair",
+        "wall leakage",
+        "stone work"
+      ],
+      "url": "https://www.homesewa.app/services/masonry-repair",
+      "book_url": "https://www.homesewa.app/book?service=masonry-repair"
+    },
+    {
+      "id": "deep-cleaning",
+      "name": "Deep Cleaning",
+      "category": "Home Enhancement Services",
+      "description": "Thorough whole-home cleaning of floors, kitchens, bathrooms and upholstery.",
+      "aliases": [
+        "house cleaning",
+        "home cleaning",
+        "sofa cleaning",
+        "post construction cleaning",
+        "kitchen cleaning",
+        "bathroom cleaning",
+        "dashain cleaning", 
+        "tihar cleaning", 
+        "carpet cleaning", 
+        "move in cleaning"
+      ],
+      "url": "https://www.homesewa.app/services/deep-cleaning",
+      "book_url": "https://www.homesewa.app/book?service=deep-cleaning"
+    },
+    {
+      "id": "packing-and-moving",
+      "name": "Packing & Moving",
+      "category": "Additional Services",
+      "description": "Packing, transport and unloading for relocation.",
+      "aliases": [
+        "shifting",
+        "relocation",
+        "movers",
+        "house shifting",
+        "moving",
+        "packers",
+        "move house", 
+        "house movers"
+      ],
+      "url": "https://www.homesewa.app/services/packing-and-moving",
+      "book_url": "https://www.homesewa.app/book?service=packing-and-moving"
+    },
+    {
+      "id": "airbnb-maintenance",
+      "name": "Airbnb Maintenance",
+      "category": "Additional Services",
+      "description": "Cleaning, inspection and repairs to keep rental properties guest-ready.",
+      "aliases": [
+        "airbnb",
+        "rental property",
+        "guest house",
+        "short stay",
+        "property maintenance"
+      ],
+      "url": "https://www.homesewa.app/services/airbnb-maintenance",
+      "book_url": "https://www.homesewa.app/book?service=airbnb-maintenance"
+    },
+    {
+      "id": "refrigerator-repair",
+      "name": "Refrigerator Repair",
+      "category": "Additional Services",
+      "description": "Repair and maintenance of refrigerators.",
+      "aliases": [
+        "fridge repair",
+        "fridge not cooling",
+        "freezer",
+        "refrigerator not working"
+      ],
+      "url": "https://www.homesewa.app/services/refrigerator-repair",
+      "book_url": "https://www.homesewa.app/book?service=refrigerator-repair"
+    }
+  ]
+}

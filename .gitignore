@@ -1,0 +1,30 @@
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Runtime and evaluation output (can contain real user questions)
+chat_log.jsonl
+chat_log_old.jsonl
+failures.json
+
+# Secrets and local config (for later, e.g. API keys)
+.env
+.env.*
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+
+notes*

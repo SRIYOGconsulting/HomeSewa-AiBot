@@ -1,0 +1,82 @@
+[
+  {
+    "id": "policy-refund-eligibility",
+    "question": "When can I get a refund?",
+    "answer": "Refunds may be granted if a scheduled cleaning service was not performed as agreed, if the service quality did not meet the standards promised, or if double charges or payment errors occurred during booking."
+  },
+  {
+    "id": "policy-refund-not-eligible",
+    "question": "When is a refund not given?",
+    "answer": "Refunds are not issued if the customer changes their mind after the service has been completed, if the service was fully delivered and accepted by the customer, or for damage caused by improper use or negligence on the customer's part."
+  },
+  {
+    "id": "policy-refund-process",
+    "question": "How do I request a refund and how long does it take?",
+    "answer": "Contact the support team at support@HomeSewa.app within 3 days of the service date with your booking details, the reason for the refund and any supporting photos or documents. The team responds within 3-5 business days, and approved refunds are issued to the original payment method within 5-7 business days."
+  },
+  {
+    "id": "policy-age-limit",
+    "question": "Is there an age limit for using HomeSewa?",
+    "answer": "Anyone under the age of 18 is not authorized to provide or receive services on HomeSewa."
+  },
+  {
+    "id": "policy-account-safety",
+    "question": "What do I need to know when creating an account?",
+    "answer": "You must provide accurate, complete and current information when creating an account, and you are responsible for keeping your username and password safe. Notify HomeSewa immediately if your account is compromised."
+  },
+  {
+    "id": "policy-payments",
+    "question": "Who handles the payment between customers and service providers?",
+    "answer": "According to the Terms of Service, HomeSewa does not deliver services or accept fees on behalf of users. Providers and service seekers are responsible for their own agreements, payments and documents."
+  },
+  {
+    "id": "policy-independent-providers",
+    "question": "Are the service professionals HomeSewa employees?",
+    "answer": "HomeSewa is a platform that connects customers with independent service professionals. Professionals on the platform work as independent contractors, not as employees, agents or representatives of HomeSewa."
+  },
+  {
+    "id": "policy-provider-complaints",
+    "question": "Can I report a provider who violates HomeSewa's guidelines?",
+    "answer": "Yes. According to the Terms of Service, complaints can be submitted so that providers who violate HomeSewa's guidelines can be removed."
+  },
+  {
+    "id": "policy-close-account",
+    "question": "How can I close my account?",
+    "answer": "You can end your account voluntarily by discontinuing use of the service or by contacting HomeSewa. Breaking the Terms may lead to immediate suspension or termination of an account."
+  },
+  {
+    "id": "policy-governing-law",
+    "question": "Which law governs HomeSewa's terms of service?",
+    "answer": "The Terms of Service are governed by the laws of Nepal."
+  },
+  {
+    "id": "policy-terms-changes",
+    "question": "How will I know if the terms of service change?",
+    "answer": "HomeSewa may amend its Terms of Service and notifies users of changes at least 15 days in advance. Continuing to use the service means you accept the revised terms."
+  },
+  {
+    "id": "policy-privacy-data",
+    "question": "What personal data does HomeSewa collect?",
+    "answer": "According to the Privacy Policy, HomeSewa collects details such as your mobile number, email address, name, address, province and city, plus cookies and usage data such as IP address, browser type and pages visited."
+  },
+  {
+    "id": "policy-privacy-children",
+    "question": "Does HomeSewa collect data from children?",
+    "answer": "No. HomeSewa says it does not knowingly collect personal data from anyone under 18."
+  },
+  {
+    "id": "policy-privacy-location",
+    "question": "Where is my personal data stored?",
+    "answer": "According to the Privacy Policy, your personal data may be transferred to servers located in Nepal."
+  },
+  {
+    "id": "policy-ai-assistant",
+    "question": "Am I talking to a human or an AI?",
+    "answer": "You are talking to HomeSewa's AI assistant. For refunds, safety complaints, payment disputes or anything outside what it knows, it passes you to the HomeSewa team."
+  },
+  {
+    "id": "policy-ai-chat-retention",
+    "question": "How long does HomeSewa keep chat logs?",
+    "answer": "According to HomeSewa's AI Usage Policy, chat logs used for quality checks are kept for 90 days, and voice clips used for transcription are kept for at most 30 days."
+  }
+]

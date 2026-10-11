@@ -1,0 +1,2179 @@
+[
+ {
+  "query": "what if something gets damaged during service",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "do you manage big residential complexes",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "my shoulders and back are stiff, need a massage",
+  "route": "service",
+  "tag": "indirect",
+  "id": "massage-therapy"
+ },
+ {
+  "query": "do you have a handyman",
+  "route": "service",
+  "tag": "clean",
+  "id": "handyman"
+ },
+ {
+  "query": "my fridge stopped working",
+  "route": "service",
+  "tag": "clean",
+  "id": "refrigerator-repair"
+ },
+ {
+  "query": "my air conditioner needs servicign",
+  "route": "service",
+  "tag": "typo",
+  "id": "ac-services"
+ },
+ {
+  "query": "airbnb maintenance",
+  "route": "service",
+  "tag": "clean",
+  "id": "airbnb-maintenance"
+ },
+ {
+  "query": "what are your service charges",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "help me pack and transport my things to a new apartment",
+  "route": "service",
+  "tag": "indirect",
+  "id": "packing-and-moving"
+ },
+ {
+  "query": "who are your clients",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "do u clean hospitals",
+  "route": "faq",
+  "tag": "casual"
+ },
+ {
+  "query": "need a babysitter for my child",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "my knee is stiff after an injury and needs rehab",
+  "route": "service",
+  "tag": "indirect",
+  "id": "physiotherapy"
+ },
+ {
+  "query": "do you offer regular maintenance cleaning",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "what prodcts do you use",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "home automation service",
+  "route": "service",
+  "tag": "clean",
+  "id": "home-automation"
+ },
+ {
+  "query": "can you build a website",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "how much for ac servicing",
+  "route": "service",
+  "tag": "mixed",
+  "id": "ac-services"
+ },
+ {
+  "query": "can i order clothes from you",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "what equipment do you use for cleaning",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "i need a carpenter to build a wooden cabinet",
+  "route": "service",
+  "tag": "clean",
+  "id": "carpentry"
+ },
+ {
+  "query": "how skilled are your cleaning staff",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "can you clean hospitals",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "are your cleaniing products safe for the environment",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "do you sell groceries",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "i want to make my house smart",
+  "route": "service",
+  "tag": "clean",
+  "id": "home-automation"
+ },
+ {
+  "query": "what types of businesses do you work with",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "wheere can i buy a mattress",
+  "route": "fallback",
+  "tag": "typo"
+ },
+ {
+  "query": "my washing machine is not draining",
+  "route": "service",
+  "tag": "clean",
+  "id": "washing-machine-repair"
+ },
+ {
+  "query": "where is homesewa loccated",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "does homesewa have a mobile app",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "pest contrl",
+  "route": "service",
+  "tag": "typo",
+  "id": "pest-control"
+ },
+ {
+  "query": "what makes homesewa unique",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "do you sell mdicines",
+  "route": "fallback",
+  "tag": "typo"
+ },
+ {
+  "query": "i want to renovate my house",
+  "route": "service",
+  "tag": "clean",
+  "id": "home-renovation"
+ },
+ {
+  "query": "fix my mobile phone screen",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "movers",
+  "route": "service",
+  "tag": "short",
+  "id": "packing-and-moving"
+ },
+ {
+  "query": "need a beautician to come for facial and threading",
+  "route": "service",
+  "tag": "indirect",
+  "id": "salon-at-home"
+ },
+ {
+  "query": "do you provied residential cleaning",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "can you handle large properties",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "gaden care service",
+  "route": "service",
+  "tag": "typo",
+  "id": "garden-care"
+ },
+ {
+  "query": "electrical repair service",
+  "route": "service",
+  "tag": "clean",
+  "id": "electrical-repairs"
+ },
+ {
+  "query": "cleaning for shops and corporate offices",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "cost of installing an ev charger",
+  "route": "service",
+  "tag": "mixed",
+  "id": "ev-charger-installation"
+ },
+ {
+  "query": "is there a fixed rate for cleaning",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "i need a maeup artist for my wedding day",
+  "route": "service",
+  "tag": "typo",
+  "id": "bridal-makeup"
+ },
+ {
+  "query": "are your cleaners traned",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "how much does bridal makeup cost",
+  "route": "service",
+  "tag": "mixed",
+  "id": "bridal-makeup"
+ },
+ {
+  "query": "where can i submit a complainnt",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "my frdige stopped working",
+  "route": "service",
+  "tag": "typo",
+  "id": "refrigerator-repair"
+ },
+ {
+  "query": "deep cleaning service for my home",
+  "route": "service",
+  "tag": "clean",
+  "id": "deep-cleaning"
+ },
+ {
+  "query": "do you offer secuurity guards",
+  "route": "fallback",
+  "tag": "typo"
+ },
+ {
+  "query": "bridal makeup service",
+  "route": "service",
+  "tag": "clean",
+  "id": "bridal-makeup"
+ },
+ {
+  "query": "carentry service",
+  "route": "service",
+  "tag": "typo",
+  "id": "carpentry"
+ },
+ {
+  "query": "can you clean my office building",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "painting service",
+  "route": "service",
+  "tag": "clean",
+  "id": "painting"
+ },
+ {
+  "query": "does hmesewa have a mobile app",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "do you do digital markeeting",
+  "route": "fallback",
+  "tag": "typo"
+ },
+ {
+  "query": "is your company insured against damage",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "lorem ipsum dolor",
+  "route": "fallback",
+  "tag": "noise"
+ },
+ {
+  "query": "packing and moving srevice",
+  "route": "service",
+  "tag": "typo",
+  "id": "packing-and-moving"
+ },
+ {
+  "query": "what products do you use",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "do you provide residential cleaning",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "washing machie repair",
+  "route": "service",
+  "tag": "typo",
+  "id": "washing-machine-repair"
+ },
+ {
+  "query": "i bought an electric car and need a home charger",
+  "route": "service",
+  "tag": "clean",
+  "id": "ev-charger-installation"
+ },
+ {
+  "query": "who is the cto",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "???",
+  "route": "fallback",
+  "tag": "noise"
+ },
+ {
+  "query": "what is the booking process",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "can you hadle large properties",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "electrical repair servcie",
+  "route": "service",
+  "tag": "typo",
+  "id": "electrical-repairs"
+ },
+ {
+  "query": "can you do urgent cleaning at short notice",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "do you use eco friendly prdoucts",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "do you sell fruniture",
+  "route": "fallback",
+  "tag": "typo"
+ },
+ {
+  "query": "plumbing service",
+  "route": "service",
+  "tag": "clean",
+  "id": "plumbing"
+ },
+ {
+  "query": "termites are eating my wooden furniture",
+  "route": "service",
+  "tag": "indirect",
+  "id": "pest-control"
+ },
+ {
+  "query": "i want to repaint my housse",
+  "route": "service",
+  "tag": "typo",
+  "id": "painting"
+ },
+ {
+  "query": "i need a doctor appointment",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "ev chargeer installation",
+  "route": "service",
+  "tag": "typo",
+  "id": "ev-charger-installation"
+ },
+ {
+  "query": "do your employees have proper training",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "i want a full body spa treatment at home",
+  "route": "service",
+  "tag": "indirect",
+  "id": "spa-at-home"
+ },
+ {
+  "query": "do you sell sofas",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "test",
+  "route": "fallback",
+  "tag": "noise"
+ },
+ {
+  "query": "my washign machine is not draining",
+  "route": "service",
+  "tag": "typo",
+  "id": "washing-machine-repair"
+ },
+ {
+  "query": "how do i book pls",
+  "route": "faq",
+  "tag": "casual"
+ },
+ {
+  "query": "are you insuerd",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "i want a haaircut at my place",
+  "route": "service",
+  "tag": "typo",
+  "id": "salon-at-home"
+ },
+ {
+  "query": "hmm",
+  "route": "fallback",
+  "tag": "noise"
+ },
+ {
+  "query": "i want to renovate my houes",
+  "route": "service",
+  "tag": "typo",
+  "id": "home-renovation"
+ },
+ {
+  "query": "drywall repir",
+  "route": "service",
+  "tag": "typo",
+  "id": "drywall-repair"
+ },
+ {
+  "query": "do you have insurance coverage",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "my socket is not working and the lights keep tripping",
+  "route": "service",
+  "tag": "indirect",
+  "id": "electrical-repairs"
+ },
+ {
+  "query": "i need a physiotherapist for my father",
+  "route": "service",
+  "tag": "clean",
+  "id": "physiotherapy"
+ },
+ {
+  "query": "massage",
+  "route": "service",
+  "tag": "short",
+  "id": "massage-therapy"
+ },
+ {
+  "query": "i have rats in my hose",
+  "route": "service",
+  "tag": "typo",
+  "id": "pest-control"
+ },
+ {
+  "query": "12345",
+  "route": "fallback",
+  "tag": "noise"
+ },
+ {
+  "query": "i need a deep tissue massage",
+  "route": "service",
+  "tag": "clean",
+  "id": "massage-therapy"
+ },
+ {
+  "query": "i want a new kitchen design and installation",
+  "route": "service",
+  "tag": "clean",
+  "id": "modular-kitchen"
+ },
+ {
+  "query": "are u insured",
+  "route": "faq",
+  "tag": "casual"
+ },
+ {
+  "query": "i need movers for house shifting",
+  "route": "service",
+  "tag": "clean",
+  "id": "packing-and-moving"
+ },
+ {
+  "query": "the freezer is not freezing",
+  "route": "service",
+  "tag": "indirect",
+  "id": "refrigerator-repair"
+ },
+ {
+  "query": "what do electricians charge",
+  "route": "service",
+  "tag": "mixed",
+  "id": "electrical-repairs"
+ },
+ {
+  "query": "my printer is jammed, can you repair it",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "i need a math tutor",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "where can i find your office",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "inndoor plants service",
+  "route": "service",
+  "tag": "typo",
+  "id": "indoor-planting"
+ },
+ {
+  "query": "do you provide commercial cleaning",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "i need an electrician",
+  "route": "service",
+  "tag": "clean",
+  "id": "electrical-repairs"
+ },
+ {
+  "query": "what is your offiice address",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "do you clean private houses and apartments",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "tell me a joke",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "i want to hire a diver",
+  "route": "fallback",
+  "tag": "typo"
+ },
+ {
+  "query": "planning a modern kitchen with cabinets and counters",
+  "route": "service",
+  "tag": "indirect",
+  "id": "modular-kitchen"
+ },
+ {
+  "query": "do you teach cooking classes",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "do you repair motorcycles",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "is your company insured against daamage",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "do you deliver groceries",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "what is 25 tiimes 4",
+  "route": "fallback",
+  "tag": "typo"
+ },
+ {
+  "query": "can you clean hospitalls",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "what industries do you provide services to",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "can you help me with my visa",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "do you offer english classes",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "home renvoation",
+  "route": "service",
+  "tag": "typo",
+  "id": "home-renovation"
+ },
+ {
+  "query": "i want wooden flooirng installed in my bedroom",
+  "route": "service",
+  "tag": "typo",
+  "id": "parqueting"
+ },
+ {
+  "query": "i need a deep tisssue massage",
+  "route": "service",
+  "tag": "typo",
+  "id": "massage-therapy"
+ },
+ {
+  "query": "do you provide slaon services at home",
+  "route": "service",
+  "tag": "typo",
+  "id": "salon-at-home"
+ },
+ {
+  "query": "drywall repair",
+  "route": "service",
+  "tag": "clean",
+  "id": "drywall-repair"
+ },
+ {
+  "query": "i need a makeup artist for my wedding day",
+  "route": "service",
+  "tag": "clean",
+  "id": "bridal-makeup"
+ },
+ {
+  "query": "do you do laundry and ironing",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "what year did you start",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "i want my whole house deep cleaned",
+  "route": "service",
+  "tag": "clean",
+  "id": "deep-cleaning"
+ },
+ {
+  "query": "tiiling service",
+  "route": "service",
+  "tag": "typo",
+  "id": "tiling"
+ },
+ {
+  "query": "home automaion service",
+  "route": "service",
+  "tag": "typo",
+  "id": "home-automation"
+ },
+ {
+  "query": "who do you provide services to",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "how long has your company been in business",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "do you sell electronics",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "can you arrange a hotel booking",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "can i book through your app",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "there is a hole in my plaster wall",
+  "route": "service",
+  "tag": "clean",
+  "id": "drywall-repair"
+ },
+ {
+  "query": "ac repair",
+  "route": "service",
+  "tag": "short",
+  "id": "ac-services"
+ },
+ {
+  "query": "how are your pricees decided",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "are your cleaners trained",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "what is the difference between deep cleanning and regular cleaning",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "i need a mobile app developed",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "how is deep cleaning different from normal cleaning",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "salon",
+  "route": "service",
+  "tag": "short",
+  "id": "salon-at-home"
+ },
+ {
+  "query": "guests are arriving, need my airbnb cleaned and checked",
+  "route": "service",
+  "tag": "indirect",
+  "id": "airbnb-maintenance"
+ },
+ {
+  "query": "garden care service",
+  "route": "service",
+  "tag": "clean",
+  "id": "garden-care"
+ },
+ {
+  "query": "do you offer maassage",
+  "route": "service",
+  "tag": "typo",
+  "id": "massage-therapy"
+ },
+ {
+  "query": "what does deep cleaning include compared to regular",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "carpenter",
+  "route": "service",
+  "tag": "short",
+  "id": "carpentry"
+ },
+ {
+  "query": "since when are you operating",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "spa at home servicce",
+  "route": "service",
+  "tag": "typo",
+  "id": "spa-at-home"
+ },
+ {
+  "query": "do you provide ongoing cleaning contracts",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "my sister is getting married and needs a bridal look",
+  "route": "service",
+  "tag": "indirect",
+  "id": "bridal-makeup"
+ },
+ {
+  "query": "cctv installation",
+  "route": "service",
+  "tag": "clean",
+  "id": "cctv-services"
+ },
+ {
+  "query": "i need movers for house shiftnig",
+  "route": "service",
+  "tag": "typo",
+  "id": "packing-and-moving"
+ },
+ {
+  "query": "can you clean after a party or wedding",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "chef at home servcie",
+  "route": "service",
+  "tag": "typo",
+  "id": "chef-at-home"
+ },
+ {
+  "query": "do you offer green cleaning",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "do you cllean big buildings",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "do you offer cleaning for businesses",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "can you clean my flat",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "do you sell furniture",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "ac is leaking water and not cooling well",
+  "route": "service",
+  "tag": "indirect",
+  "id": "ac-services"
+ },
+ {
+  "query": "asdfghjkl",
+  "route": "fallback",
+  "tag": "noise"
+ },
+ {
+  "query": "my wooden floor is damaged and needs repair",
+  "route": "service",
+  "tag": "indirect",
+  "id": "parqueting"
+ },
+ {
+  "query": "i want plants for my apartment interior",
+  "route": "service",
+  "tag": "clean",
+  "id": "indoor-planting"
+ },
+ {
+  "query": "what is the difference between deep cleaning and regular cleaning",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "is cleaning available for clinics",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "are you insured",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "why should i choose you over competitors",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "i run a rental property and need upkeep",
+  "route": "service",
+  "tag": "clean",
+  "id": "airbnb-maintenance"
+ },
+ {
+  "query": "can you set up recurring cleaning visits",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "there is a big crack in my gypsum wall",
+  "route": "service",
+  "tag": "indirect",
+  "id": "drywall-repair"
+ },
+ {
+  "query": "my sister is getitng married and needs a bridal look",
+  "route": "service",
+  "tag": "typo",
+  "id": "bridal-makeup"
+ },
+ {
+  "query": "thre is a hole in my plaster wall",
+  "route": "service",
+  "tag": "typo",
+  "id": "drywall-repair"
+ },
+ {
+  "query": "modlar kitchen",
+  "route": "service",
+  "tag": "typo",
+  "id": "modular-kitchen"
+ },
+ {
+  "query": "electrician",
+  "route": "service",
+  "tag": "short",
+  "id": "electrical-repairs"
+ },
+ {
+  "query": "where can i exchange currency",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "can you fit a charging point in my garage",
+  "route": "service",
+  "tag": "indirect",
+  "id": "ev-charger-installation"
+ },
+ {
+  "query": "do you bring your own supplies",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "ac service",
+  "route": "service",
+  "tag": "clean",
+  "id": "ac-services"
+ },
+ {
+  "query": "tiling service",
+  "route": "service",
+  "tag": "clean",
+  "id": "tiling"
+ },
+ {
+  "query": "r your cleaners trained",
+  "route": "faq",
+  "tag": "casual"
+ },
+ {
+  "query": "how are you different from other companies",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "deep cleaning serrvice for my home",
+  "route": "service",
+  "tag": "typo",
+  "id": "deep-cleaning"
+ },
+ {
+  "query": "i want plants for my apartment inteerior",
+  "route": "service",
+  "tag": "typo",
+  "id": "indoor-planting"
+ },
+ {
+  "query": "the concrete boundary wall is crumbling",
+  "route": "service",
+  "tag": "indirect",
+  "id": "masonry-repair"
+ },
+ {
+  "query": "do you offer emerrgency cleaning",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "do you handle medical facility cleaning",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "someone to assemble my furniture and fix small thngs",
+  "route": "service",
+  "tag": "typo",
+  "id": "handyman"
+ },
+ {
+  "query": "ro water purifier",
+  "route": "service",
+  "tag": "clean",
+  "id": "ro-water-purifying"
+ },
+ {
+  "query": "who leads the tech team at homesewa",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "ok",
+  "route": "fallback",
+  "tag": "noise"
+ },
+ {
+  "query": "are your cleaning materials environmentally friendly",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "planning a full interior makeover of my house",
+  "route": "service",
+  "tag": "indirect",
+  "id": "home-renovation"
+ },
+ {
+  "query": "my brick wall is damaged",
+  "route": "service",
+  "tag": "clean",
+  "id": "masonry-repair"
+ },
+ {
+  "query": "what is the weathr today",
+  "route": "fallback",
+  "tag": "typo"
+ },
+ {
+  "query": "refrigerator repair",
+  "route": "service",
+  "tag": "clean",
+  "id": "refrigerator-repair"
+ },
+ {
+  "query": "plumbbing service",
+  "route": "service",
+  "tag": "typo",
+  "id": "plumbing"
+ },
+ {
+  "query": "do you deilver groceries",
+  "route": "fallback",
+  "tag": "typo"
+ },
+ {
+  "query": "can you design a logo",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "some tiles in my kitchen have cracked",
+  "route": "service",
+  "tag": "indirect",
+  "id": "tiling"
+ },
+ {
+  "query": "what types of businesss do you work with",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "how are your prices decided",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "cctv installlation",
+  "route": "service",
+  "tag": "typo",
+  "id": "cctv-services"
+ },
+ {
+  "query": "book me a flight to pokhara",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "do you cater to different sectors",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "i need a moobile app developed",
+  "route": "fallback",
+  "tag": "typo"
+ },
+ {
+  "query": "fridge repair",
+  "route": "service",
+  "tag": "short",
+  "id": "refrigerator-repair"
+ },
+ {
+  "query": "which city are you based in",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "i want to make my house smrt",
+  "route": "service",
+  "tag": "typo",
+  "id": "home-automation"
+ },
+ {
+  "query": "xyz abc",
+  "route": "fallback",
+  "tag": "noise"
+ },
+ {
+  "query": "are your cleaning products safe for the environment",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "which industrries do you serve",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "my door handle is loose and a shelf needs mounting",
+  "route": "service",
+  "tag": "indirect",
+  "id": "handyman"
+ },
+ {
+  "query": "i need a mechanic for my scooter",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "i need security cameras at my home",
+  "route": "service",
+  "tag": "clean",
+  "id": "cctv-services"
+ },
+ {
+  "query": "masonnry repair",
+  "route": "service",
+  "tag": "typo",
+  "id": "masonry-repair"
+ },
+ {
+  "query": "my brick wall is damageed",
+  "route": "service",
+  "tag": "typo",
+  "id": "masonry-repair"
+ },
+ {
+  "query": "can you make a video for my business",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "cost of painting a 3 bedroom house",
+  "route": "service",
+  "tag": "mixed",
+  "id": "painting"
+ },
+ {
+  "query": "how do i book a service",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "can i ordre clothes from you",
+  "route": "fallback",
+  "tag": "typo"
+ },
+ {
+  "query": "can a cook come to my house for a dinner party",
+  "route": "service",
+  "tag": "clean",
+  "id": "chef-at-home"
+ },
+ {
+  "query": "what mkes homesewa unique",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "is same day cleaning available",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "can a cook come to my huse for a dinner party",
+  "route": "service",
+  "tag": "typo",
+  "id": "chef-at-home"
+ },
+ {
+  "query": "how do i schedule an appointment with homesewa",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "indoor plants service",
+  "route": "service",
+  "tag": "clean",
+  "id": "indoor-planting"
+ },
+ {
+  "query": "need thorough cleaning of kitchen and bathrooms before guests arrive",
+  "route": "service",
+  "tag": "indirect",
+  "id": "deep-cleaning"
+ },
+ {
+  "query": "can you walk my dog",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "who won the match yesterday",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "what is 25 times 4",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "home renovation",
+  "route": "service",
+  "tag": "clean",
+  "id": "home-renovation"
+ },
+ {
+  "query": "do you fix computers",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "which industries do you serve",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "i have rats in my house",
+  "route": "service",
+  "tag": "clean",
+  "id": "pest-control"
+ },
+ {
+  "query": "do you clean healthare facilities",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "who are your cllients",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "book a spa session at my house",
+  "route": "service",
+  "tag": "clean",
+  "id": "spa-at-home"
+ },
+ {
+  "query": "water is leaking from the pipe under my sink",
+  "route": "service",
+  "tag": "indirect",
+  "id": "plumbing"
+ },
+ {
+  "query": "how much do movers charge",
+  "route": "service",
+  "tag": "mixed",
+  "id": "packing-and-moving"
+ },
+ {
+  "query": "how can i give feedbak",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "which companies have you worked with",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "someone to maintain my garden",
+  "route": "service",
+  "tag": "clean",
+  "id": "garden-care"
+ },
+ {
+  "query": "do you offer event cleanup",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "i need an elecrician",
+  "route": "service",
+  "tag": "typo",
+  "id": "electrical-repairs"
+ },
+ {
+  "query": "how do i share my experience",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "briddal makeup service",
+  "route": "service",
+  "tag": "typo",
+  "id": "bridal-makeup"
+ },
+ {
+  "query": "someone to assemble my furniture and fix small things",
+  "route": "service",
+  "tag": "clean",
+  "id": "handyman"
+ },
+ {
+  "query": "when was homesewa established",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "which cleaning chemicals do you use",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "book a spa session at my huse",
+  "route": "service",
+  "tag": "typo",
+  "id": "spa-at-home"
+ },
+ {
+  "query": "can you fix my car",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "fix my mobile phone sccreen",
+  "route": "fallback",
+  "tag": "typo"
+ },
+ {
+  "query": "do you clean after events",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "how much does a plumber cost",
+  "route": "service",
+  "tag": "mixed",
+  "id": "plumbing"
+ },
+ {
+  "query": "i want to buy a new phone",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "what is the capital of france",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "physiotheapy service",
+  "route": "service",
+  "tag": "typo",
+  "id": "physiotherapy"
+ },
+ {
+  "query": "do you offer rgular maintenance cleaning",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "is your staff professionally trained",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "what sets you apart",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "who is your technology lead",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "do you provide salon services at home",
+  "route": "service",
+  "tag": "clean",
+  "id": "salon-at-home"
+ },
+ {
+  "query": "book a dentist for me",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "i want wooden flooring installed in my bedroom",
+  "route": "service",
+  "tag": "clean",
+  "id": "parqueting"
+ },
+ {
+  "query": "do you have an android app",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "plumber",
+  "route": "service",
+  "tag": "short",
+  "id": "plumbing"
+ },
+ {
+  "query": "regular cleaning versus deep cleaning",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "how much do you charge",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "can you repair my laptop",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "where is homesewa located",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "do you clean healthcare facilities",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "water purifier",
+  "route": "service",
+  "tag": "short",
+  "id": "ro-water-purifying"
+ },
+ {
+  "query": "do you provied commercial cleaning",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "i need a math tutr",
+  "route": "fallback",
+  "tag": "typo"
+ },
+ {
+  "query": "packing and moving service",
+  "route": "service",
+  "tag": "clean",
+  "id": "packing-and-moving"
+ },
+ {
+  "query": "spa at home service",
+  "route": "service",
+  "tag": "clean",
+  "id": "spa-at-home"
+ },
+ {
+  "query": "do you provide emergency cleaning services",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "who won the mtch yesterday",
+  "route": "fallback",
+  "tag": "typo"
+ },
+ {
+  "query": "do you clena private houses and apartments",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "...",
+  "route": "fallback",
+  "tag": "noise"
+ },
+ {
+  "query": "do you use eco friendly products",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "modular kitchen",
+  "route": "service",
+  "tag": "clean",
+  "id": "modular-kitchen"
+ },
+ {
+  "query": "i want my whole house deep cleaneed",
+  "route": "service",
+  "tag": "typo",
+  "id": "deep-cleaning"
+ },
+ {
+  "query": "how can i pllace an order",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "install a water purifier in my kitchen",
+  "route": "service",
+  "tag": "clean",
+  "id": "ro-water-purifying"
+ },
+ {
+  "query": "how much for fixing a leaking tap",
+  "route": "service",
+  "tag": "mixed",
+  "id": "plumbing"
+ },
+ {
+  "query": "ro water purifire",
+  "route": "service",
+  "tag": "typo",
+  "id": "ro-water-purifying"
+ },
+ {
+  "query": "what is the charge for cctv installation",
+  "route": "service",
+  "tag": "mixed",
+  "id": "cctv-services"
+ },
+ {
+  "query": "pest control",
+  "route": "service",
+  "tag": "clean",
+  "id": "pest-control"
+ },
+ {
+  "query": "i want to repaint my house",
+  "route": "service",
+  "tag": "clean",
+  "id": "painting"
+ },
+ {
+  "query": "!!!!",
+  "route": "fallback",
+  "tag": "noise"
+ },
+ {
+  "query": "can you repair my camera",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "i need a plubmer",
+  "route": "service",
+  "tag": "typo",
+  "id": "plumbing"
+ },
+ {
+  "query": "do you offer emergency cleaning",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "who is the prime ministeer of nepal",
+  "route": "fallback",
+  "tag": "typo"
+ },
+ {
+  "query": "do you clean big buildings",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "how do i book a serviice",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "i want to hire a driver",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "where can i submit a complaint",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "how to open a bank account",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "price of pest control",
+  "route": "service",
+  "tag": "mixed",
+  "id": "pest-control"
+ },
+ {
+  "query": "my bike tyre is pnctured",
+  "route": "fallback",
+  "tag": "typo"
+ },
+ {
+  "query": "spa",
+  "route": "service",
+  "tag": "short",
+  "id": "spa-at-home"
+ },
+ {
+  "query": "is there an app i can download",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "do you have a handyamn",
+  "route": "service",
+  "tag": "typo",
+  "id": "handyman"
+ },
+ {
+  "query": "do u have a mobile app",
+  "route": "faq",
+  "tag": "casual"
+ },
+ {
+  "query": "parquet flooring",
+  "route": "service",
+  "tag": "clean",
+  "id": "parqueting"
+ },
+ {
+  "query": "driving lessons near me",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "how long has your cmpany been in business",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "when was hmoesewa established",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "airbnb maintennace",
+  "route": "service",
+  "tag": "typo",
+  "id": "airbnb-maintenance"
+ },
+ {
+  "query": "is your staff professionally trainde",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "refrigerator rpair",
+  "route": "service",
+  "tag": "typo",
+  "id": "refrigerator-repair"
+ },
+ {
+  "query": "book me a fligt to pokhara",
+  "route": "fallback",
+  "tag": "typo"
+ },
+ {
+  "query": "i want to retile my bathromo floor",
+  "route": "service",
+  "tag": "typo",
+  "id": "tiling"
+ },
+ {
+  "query": "need help choosing houseplants for my living room",
+  "route": "service",
+  "tag": "indirect",
+  "id": "indoor-planting"
+ },
+ {
+  "query": "someone to maintain my gaden",
+  "route": "service",
+  "tag": "typo",
+  "id": "garden-care"
+ },
+ {
+  "query": "how are you different from other comppanies",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "i want to retile my bathroom floor",
+  "route": "service",
+  "tag": "clean",
+  "id": "tiling"
+ },
+ {
+  "query": "who leads the tech team at homeeswa",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "chef at home service",
+  "route": "service",
+  "tag": "clean",
+  "id": "chef-at-home"
+ },
+ {
+  "query": "cctv",
+  "route": "service",
+  "tag": "short",
+  "id": "cctv-services"
+ },
+ {
+  "query": "can you wash my car",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "order a pizza for me",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "what is your office address",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "parquet flooing",
+  "route": "service",
+  "tag": "typo",
+  "id": "parqueting"
+ },
+ {
+  "query": "who handles the technology side of the company",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "masonry repair",
+  "route": "service",
+  "tag": "clean",
+  "id": "masonry-repair"
+ },
+ {
+  "query": "do you do digital marketing",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "qwerty",
+  "route": "fallback",
+  "tag": "noise"
+ },
+ {
+  "query": "i need a physiotherapist for my fathr",
+  "route": "service",
+  "tag": "typo",
+  "id": "physiotherapy"
+ },
+ {
+  "query": "physio",
+  "route": "service",
+  "tag": "short",
+  "id": "physiotherapy"
+ },
+ {
+  "query": "who is the prime minister of nepal",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "i need a bank loan",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "my wooden bed frame is broken, can someone repair it",
+  "route": "service",
+  "tag": "indirect",
+  "id": "carpentry"
+ },
+ {
+  "query": "i run a rentaal property and need upkeep",
+  "route": "service",
+  "tag": "typo",
+  "id": "airbnb-maintenance"
+ },
+ {
+  "query": "who is your technoloyg lead",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "ev charger installation",
+  "route": "service",
+  "tag": "clean",
+  "id": "ev-charger-installation"
+ },
+ {
+  "query": "how can i place an order",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "can you cleaan my office building",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "can i rate your service",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "i need a lawyer",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "ac serviec",
+  "route": "service",
+  "tag": "typo",
+  "id": "ac-services"
+ },
+ {
+  "query": "i need a carpeter to build a wooden cabinet",
+  "route": "service",
+  "tag": "typo",
+  "id": "carpentry"
+ },
+ {
+  "query": "pianting service",
+  "route": "service",
+  "tag": "typo",
+  "id": "painting"
+ },
+ {
+  "query": "do you teach cooking claasses",
+  "route": "fallback",
+  "tag": "typo"
+ },
+ {
+  "query": "can you set up smart lights and voice control",
+  "route": "service",
+  "tag": "indirect",
+  "id": "home-automation"
+ },
+ {
+  "query": "i want a new kitchen design and instlalation",
+  "route": "service",
+  "tag": "typo",
+  "id": "modular-kitchen"
+ },
+ {
+  "query": "is there an app i can dowwnload",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "washing machine repair",
+  "route": "service",
+  "tag": "clean",
+  "id": "washing-machine-repair"
+ },
+ {
+  "query": "how much do you chargge",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "do you offer security guards",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "need exterior walls painted before dashain",
+  "route": "service",
+  "tag": "indirect",
+  "id": "painting"
+ },
+ {
+  "query": "which cleanign chemicals do you use",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "do you clean after evennts",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "washer stopped spinning midway",
+  "route": "service",
+  "tag": "indirect",
+  "id": "washing-machine-repair"
+ },
+ {
+  "query": "how can i give feedback",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "i want a haircut at my place",
+  "route": "service",
+  "tag": "clean",
+  "id": "salon-at-home"
+ },
+ {
+  "query": "install a wter purifier in my kitchen",
+  "route": "service",
+  "tag": "typo",
+  "id": "ro-water-purifying"
+ },
+ {
+  "query": "how is deep cleaning diffeent from normal cleaning",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "i need security camras at my home",
+  "route": "service",
+  "tag": "typo",
+  "id": "cctv-services"
+ },
+ {
+  "query": "blah blah blah",
+  "route": "fallback",
+  "tag": "noise"
+ },
+ {
+  "query": "whiich companies have you worked with",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "book a table at a restaurant",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "do you offer massage",
+  "route": "service",
+  "tag": "clean",
+  "id": "massage-therapy"
+ },
+ {
+  "query": "need a beautician to come for facial and threadding",
+  "route": "service",
+  "tag": "typo",
+  "id": "salon-at-home"
+ },
+ {
+  "query": "i need a plumber",
+  "route": "service",
+  "tag": "clean",
+  "id": "plumbing"
+ },
+ {
+  "query": "do u use eco friendly products",
+  "route": "faq",
+  "tag": "casual"
+ },
+ {
+  "query": "is there a size limit for cleaning",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "post event cleaning service",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "want to monitor my shop remotely with cameras",
+  "route": "service",
+  "tag": "indirect",
+  "id": "cctv-services"
+ },
+ {
+  "query": "is residential cleaning available for families",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "recommend a good movie",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "our drinking water tastes bad, need a filter",
+  "route": "service",
+  "tag": "indirect",
+  "id": "ro-water-purifying"
+ },
+ {
+  "query": "carpentry service",
+  "route": "service",
+  "tag": "clean",
+  "id": "carpentry"
+ },
+ {
+  "query": "physiotherapy service",
+  "route": "service",
+  "tag": "clean",
+  "id": "physiotherapy"
+ },
+ {
+  "query": "my air conditioner needs servicing",
+  "route": "service",
+  "tag": "clean",
+  "id": "ac-services"
+ },
+ {
+  "query": "i bought an elecctric car and need a home charger",
+  "route": "service",
+  "tag": "typo",
+  "id": "ev-charger-installation"
+ },
+ {
+  "query": "do you sell medicines",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "my priner is jammed, can you repair it",
+  "route": "fallback",
+  "tag": "typo"
+ },
+ {
+  "query": "jjjjjj",
+  "route": "fallback",
+  "tag": "noise"
+ },
+ {
+  "query": "where can i exchange crrency",
+  "route": "fallback",
+  "tag": "typo"
+ },
+ {
+  "query": "where can i buy a mattress",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "i need a mechanic for my scoter",
+  "route": "fallback",
+  "tag": "typo"
+ },
+ {
+  "query": "need someone to cook meals at home for a family gathering",
+  "route": "service",
+  "tag": "indirect",
+  "id": "chef-at-home"
+ },
+ {
+  "query": "my bike tyre is punctured",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "price of a massage at home",
+  "route": "service",
+  "tag": "mixed",
+  "id": "massage-therapy"
+ },
+ {
+  "query": "gardener",
+  "route": "service",
+  "tag": "short",
+  "id": "garden-care"
+ },
+ {
+  "query": "can you set up recurring claening visits",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "my plants need pruning and the lawn needs care",
+  "route": "service",
+  "tag": "indirect",
+  "id": "garden-care"
+ },
+ {
+  "query": "can you clean aftr a party or wedding",
+  "route": "faq",
+  "tag": "typo"
+ },
+ {
+  "query": "i want to buy a new phoen",
+  "route": "fallback",
+  "tag": "typo"
+ },
+ {
+  "query": "painter",
+  "route": "service",
+  "tag": "short",
+  "id": "painting"
+ },
+ {
+  "query": "can you share your client list",
+  "route": "faq",
+  "tag": "clean"
+ },
+ {
+  "query": "what is the weather today",
+  "route": "fallback",
+  "tag": "oos"
+ },
+ {
+  "query": "can you do ugrent cleaning at short notice",
+  "route": "faq",
+  "tag": "typo"
+ }
+]

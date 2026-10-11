@@ -1,0 +1,82 @@
+[
+  {
+    "id": "web-service-areas",
+    "question": "Which areas does HomeSewa serve?",
+    "answer": "HomeSewa serves Kathmandu, Lalitpur, Bhaktapur and nearby regions."
+  },
+  {
+    "id": "web-contact",
+    "question": "How can I contact HomeSewa?",
+    "answer": "You can call or message HomeSewa on WhatsApp at +977-9852024365, or visit the office at Rem.Work, Kamalpokhari, Kathmandu, Nepal."
+  },
+  {
+    "id": "web-app-stores",
+    "question": "Is the HomeSewa app available on iPhone or Android?",
+    "answer": "The HomeSewa app is available on the Google Play Store for Android. The App Store version for iPhone is coming soon."
+  },
+  {
+    "id": "web-ai-features",
+    "question": "How does HomeSewa use AI?",
+    "answer": "HomeSewa uses AI to match service requests with the right professionals quickly, and to send real-time push notifications, automated voice calls, SMS and WhatsApp alerts, with location-based technology to help automate booking."
+  },
+  {
+    "id": "web-verified-professionals",
+    "question": "Are HomeSewa professionals skilled and insured?",
+    "answer": "HomeSewa describes its professionals as skilled and certified, and says all professionals booked through HomeSewa are insured."
+  },
+  {
+    "id": "web-how-to-book",
+    "question": "How do I book a home service?",
+    "answer": "Choose the service on the HomeSewa website or app, pick a date and submit the booking online. You can then track the service from confirmation to completion, or you can call the team to book."
+  },
+  {
+    "id": "web-pricing-general",
+    "question": "Are the prices for home services fixed?",
+    "answer": "HomeSewa says its pricing is transparent and quoted upfront. Exact prices depend on the service, so please contact the team for a quote."
+  },
+  {
+    "id": "web-same-day",
+    "question": "Can I get same-day service?",
+    "answer": "Same-day appointments may be available for some services, such as spa at home and urgent plumbing issues, depending on professional availability in your area."
+  },
+  {
+    "id": "web-chef-dietary",
+    "question": "Can the chef cook for my diet, guests or allergies?",
+    "answer": "When booking a chef at home, share your menu preferences, the number of guests and any allergies. The assigned chef shops for ingredients or uses yours, cooks in your kitchen and can leave it tidy after the service."
+  },
+  {
+    "id": "web-salon-preferences",
+    "question": "Can I choose the gender of my beautician?",
+    "answer": "Yes, you can request a specific gender preference or product type when booking a salon service at home, so that the right specialist is assigned."
+  },
+  {
+    "id": "web-bridal-prep",
+    "question": "How should I prepare for bridal makeup?",
+    "answer": "Schedule a trial session if possible, share reference photos with your artist, make sure your getting-ready location has good lighting, and keep your skin hydrated with a simple skincare routine before the wedding."
+  },
+  {
+    "id": "web-physio-who",
+    "question": "Who can benefit from physiotherapy at home?",
+    "answer": "Post-surgery patients, seniors with mobility challenges, athletes in recovery, and anyone with back, knee or shoulder issues can benefit. Describe your condition briefly when booking and HomeSewa will match you with a qualified professional."
+  },
+  {
+    "id": "web-electrician-when",
+    "question": "When should I call an electrician?",
+    "answer": "Contact a professional for burning smells, warm outlets, frequent breaker trips, wiring for new appliances, ceiling fan installation, and any work on your main panel or outdoor connections."
+  },
+  {
+    "id": "web-deep-cleaning-when",
+    "question": "When should I book a deep cleaning?",
+    "answer": "Deep cleaning is ideal before festivals like Dashain and Tihar, after renovations, when moving in or out, or every few months for families with pets and children."
+  },
+  {
+    "id": "web-moving-tips",
+    "question": "How early should I book packing and moving?",
+    "answer": "Book at least a week in advance during peak seasons. Label boxes by room, keep essentials in a separate bag, and tell building management about elevator access and parking for the moving truck."
+  },
+  {
+    "id": "web-handyman-tasks",
+    "question": "What can a handyman do in one visit?",
+    "answer": "A handyman can handle jobs such as furniture assembly, TV mounting, curtain rods, shelves, light fixtures, door and window adjustments, minor wall repairs and picture hanging. List all your jobs when booking so enough time is planned for one visit."
+  }
+]
