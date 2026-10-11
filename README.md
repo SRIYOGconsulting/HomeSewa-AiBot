@@ -1,207 +1,98 @@
-# HomeSewa Assistant API
+# HomeSewa AI Assistant
 
-A small FastAPI service that answers customer questions for the HomeSewa app. The React app sends one message and gets back one reply.
+An AI-assisted chatbot for the HomeSewa website. It answers questions about HomeSewa's services, policies and FAQs, points customers to the right booking page, and hands anything sensitive (refunds, complaints, disputes) over to the HomeSewa team. It is served through a FastAPI backend that the website's React frontend calls.
 
-- English only
-- Stateless: every request is independent, so there is no session or chat history to send
-- Messages are 1 to 500 characters
+**Status:** the FAQ and service assistant is stable on `main`. The booking assistant is being built on the `sadikshya` branch.
 
----
+## How it works
 
-## 1. Quick start for the frontend developer
+Each message goes through these steps (`router.py`):
 
-You only need two things: the **base URL** and the contract below.
+1. **Greetings and thanks** are answered directly.
+2. **Cleanup:** slang expansion and typo correction (`typo_fix.py`).
+3. **Escalation rules:** refund requests, complaints, safety issues and booking changes go to a human. General policy questions are still answered from the knowledge base.
+4. **Matching:** FAQ retrieval (`retriever.py`: sentence embeddings plus keyword overlap) and service matching (`service_matcher.py`: aliases plus embeddings), with an out-of-scope guard.
+5. **Route chosen:** `greeting`, `faq`, `service`, `escalate` or `fallback`.
 
-- Base URL (local): `http://localhost:8000`
-- Interactive docs (try requests in the browser): `http://localhost:8000/docs`
-- Machine-readable spec: `http://localhost:8000/openapi.json`
+Embedding model: `all-MiniLM-L6-v2` (sentence-transformers). It is downloaded on first run, so the first start needs internet access.
 
-Minimal React example:
+## Project structure
 
-```js
-async function sendMessage(message) {
-  const res = await fetch("http://localhost:8000/chat", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ message }),
-  });
-  if (!res.ok) {
-    // 422 = bad input, 500 = server error. Show a generic message either way.
-    return { answer: "Sorry, something went wrong. Please try again.", route: "error", links: [], contact: null };
-  }
-  return res.json();
-}
-```
-
----
-
-## 2. Endpoints
-
-### `GET /health`
-
-Returns `{"status": "ok"}` when the server is running.
-
-### `POST /chat`
-
-Request body:
-
-```json
-{ "message": "do you do plumbing" }
-```
-
-Rules: required, 1 to 500 characters. Leading and trailing spaces are removed, so a message of only spaces is rejected.
-
-Response body (always these four fields):
-
-```json
-{
-  "answer": "string",
-  "route": "greeting | faq | service | escalate | fallback",
-  "links": [{ "label": "string", "url": "string" }],
-  "contact": { "phone": "string", "whatsapp": "string", "email": "string" }
-}
-```
-
-| Field | Meaning |
+| File | Purpose |
 |---|---|
-| `answer` | Plain text. Always show it as the bot's message. It never contains URLs or phone numbers for the routes below. |
-| `route` | What kind of reply this is. Use it **only for styling**, never for logic based on the `answer` text. |
-| `links` | Empty list `[]` unless `route` is `service`. Render each as a button that opens `url`. |
-| `contact` | `null` unless `route` is `service`, `escalate` or `fallback`. |
+| `api.py` | FastAPI app (`/chat`, `/health`) |
+| `router.py` | Routing logic |
+| `retriever.py` | FAQ retrieval |
+| `service_matcher.py` | Service matching and out-of-scope check |
+| `typo_fix.py` | Typo correction |
+| `data_loader.py` | Loads the FAQ data files |
+| `chatbot.py` | Command-line demo |
+| `evaluate.py`, `eval_400.json` | Evaluation script and 400-query test set |
+| `test_api.py` | API tests |
+| `faq.json`, `faq_additions.json`, `policies.json`, `services.json` | Knowledge base |
+| `Dockerfile`, `.dockerignore` | Container setup |
+| `API.md` | API contract for the frontend developers |
 
-### The five `route` values
+## Setup and run
 
-| `route` | When it happens | `links` | `contact` |
-|---|---|---|---|
-| `greeting` | Hello or thanks messages | empty | null |
-| `faq` | A common question was matched | empty | null |
-| `service` | The customer asked about a HomeSewa service | Book now, View details | filled |
-| `escalate` | Refunds, complaints, safety or booking changes (needs a human) | empty | filled |
-| `fallback` | The bot does not know, or the topic is not offered | empty | filled |
+Python 3.11 is recommended.
 
----
-
-## 3. Example responses
-
-The wording and numbers below are illustrative. Your real texts come from `faq.json` and `services.json`.
-
-**greeting** (`"hi"`)
-
-```json
-{
-  "answer": "Hello! I'm HomeSewa's AI assistant. Ask me about our services or common questions.",
-  "route": "greeting",
-  "links": [],
-  "contact": null
-}
-```
-
-**faq** (`"Does HomeSewa provide residential cleaning?"`)
-
-```json
-{
-  "answer": "<answer text from faq.json>",
-  "route": "faq",
-  "links": [],
-  "contact": null
-}
-```
-
-**service** (`"do you do plumbing"`)
-
-```json
-{
-  "answer": "Yes, HomeSewa offers Plumbing. <service description>",
-  "route": "service",
-  "links": [
-    { "label": "Book now", "url": "https://..." },
-    { "label": "View details", "url": "https://..." }
-  ],
-  "contact": { "phone": "+977-...", "whatsapp": "+977...", "email": "support@..." }
-}
-```
-
-**escalate** (`"i want a refund"`)
-
-```json
-{
-  "answer": "This needs a member of the HomeSewa team. Please contact them directly:",
-  "route": "escalate",
-  "links": [],
-  "contact": { "phone": "+977-...", "whatsapp": "+977...", "email": "support@..." }
-}
-```
-
-**fallback** (`"can you fix my car"`)
-
-```json
-{
-  "answer": "I'm not sure about that. Please contact HomeSewa directly:",
-  "route": "fallback",
-  "links": [],
-  "contact": { "phone": "+977-...", "whatsapp": "+977...", "email": "support@..." }
-}
-```
-
----
-
-## 4. How to render it
-
-1. Show `answer` as the bot's chat bubble.
-2. If `links` is not empty, show each item as a button that opens `url` in a new tab.
-3. If `contact` is not null, show contact buttons:
-   - Call: `tel:<phone>`
-   - WhatsApp: `https://wa.me/<whatsapp number, digits only, with country code>`
-   - Email: `mailto:<email>`
-4. Optionally style `escalate` differently (for example a warning colour), since it means a human is needed.
-
-Do not paste URLs or phone numbers into the bubble yourself. They are already provided as `links` and `contact`, so showing them again would duplicate them.
-
----
-
-## 5. Errors
-
-| Status | When | What to show |
-|---|---|---|
-| 422 | Empty message, spaces only, longer than 500 characters, or missing `message` field | Prevent it in the UI if you can (disable Send when empty, limit input to 500). Otherwise show a generic message. |
-| 500 | Unexpected server error. Body: `{"detail": "Something went wrong. Please try again."}` | "Something went wrong, please try again." |
-
----
-
-## 6. Running the server (backend setup)
-
-Requirements: Python 3.10 or newer, and internet on the first run (the language model, about 90 MB, is downloaded once and cached).
-
-```
+```bash
 python -m venv venv
-venv\Scripts\activate          # Windows  (Mac/Linux: source venv/bin/activate)
+venv\Scripts\activate        # Windows (macOS/Linux: source venv/bin/activate)
 pip install -r requirements.txt
-uvicorn api:app --host 0.0.0.0 --port 8000
+uvicorn api:app --reload
 ```
 
-Important:
-- Run the command **from inside the project folder**, because `faq.json` and `services.json` are loaded with relative paths.
-- The first start takes 10 to 30 seconds while the model loads. Wait for "Application startup complete".
+The API runs at `http://localhost:8000`, and the interactive docs are at `http://localhost:8000/docs`.
 
-### CORS (which websites may call the API)
-
-By default the API allows `http://localhost:3000` and `http://localhost:5173`. To allow other origins, set the `ALLOWED_ORIGINS` environment variable (comma separated) before starting:
-
-```
-# Windows (cmd)
-set ALLOWED_ORIGINS=http://localhost:3000,https://homesewa.com
-# Mac/Linux
-export ALLOWED_ORIGINS=http://localhost:3000,https://homesewa.com
+Command-line demo:
+```bash
+python chatbot.py
 ```
 
-If the browser console shows a CORS error, the origin of your React app is missing from this list.
+## Tests and evaluation
 
----
+```bash
+pip install -r requirements-dev.txt
+pytest -q
+python evaluate.py eval_400.json
+```
 
-## 7. Known limits
+Current accuracy on the internal 400-query set: **90.5%**. Failures are written to `failures.json` (not committed).
 
-- English only
-- No conversation memory: each message is answered on its own
-- Maximum 500 characters per message
-- Every query is logged to `chat_log.jsonl` (time, query, route, scores). Do not share this file publicly, as customers may type personal details.
-- No rate limiting or login yet. Add both before exposing the API publicly.
+## Docker
+
+```bash
+docker build -t homesewa-bot .
+docker run --rm -p 8000:8000 -e ALLOWED_ORIGINS=http://localhost:3000 homesewa-bot
+```
+
+## Configuration
+
+| Variable | Purpose | Default |
+|---|---|---|
+| `ALLOWED_ORIGINS` | Comma-separated frontend origins allowed by CORS | `http://localhost:3000,http://localhost:5173` |
+
+For staging and production, set it to the real frontend domains, e.g. `ALLOWED_ORIGINS=https://homesewa.app,https://staging.example.com`. Deployment is handled by the HomeSewa backend team.
+
+## Updating the knowledge base
+
+Edit the JSON files (`faq.json`, `faq_additions.json`, `policies.json`, `services.json`). FAQ ids must be unique across files, or the app refuses to start. After any change, run `pytest -q` and `python evaluate.py eval_400.json` to check that nothing regressed. The contact details live only in `services.json` (`contact`).
+
+## API
+
+See [`API.md`](API.md) for the request and response format, an example for each route, rendering rules and error codes.
+
+## Known limitations
+
+- English only; no conversation memory (each message is handled on its own).
+- Answers come from hand-maintained data files, so website changes must be copied there manually.
+- 90.5% routing accuracy on the internal evaluation set, so some questions will be routed to the wrong answer.
+- No authentication or built-in rate limiting; add them at the gateway if needed.
+- User queries are logged to `chat_log.jsonl` (query, route, scores, timing). Apply the retention rules of HomeSewa's AI policy (maximum 90 days).
+
+## Branches
+
+- `main`: stable code.
+- `sadikshya`: work in progress for the booking assistant (HomeSewa AI Usage Policy, section 6.6).
