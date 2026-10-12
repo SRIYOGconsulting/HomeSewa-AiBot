@@ -32,6 +32,9 @@ Embedding model: `all-MiniLM-L6-v2` (sentence-transformers). It is downloaded on
 | `faq.json`, `faq_additions.json`, `policies.json`, `services.json` | Knowledge base |
 | `Dockerfile`, `.dockerignore` | Container setup |
 | `API.md` | API contract for the frontend developers |
+| `booking_schema.py` | Booking data model (work in progress) |
+| `booking_dialogues.json` | Sample booking conversations for evaluation |
+| `test_booking_schema.py` | Schema tests |
 
 ## Setup and run
 
@@ -88,7 +91,7 @@ See [`API.md`](API.md) for the request and response format, an example for each 
 
 - English only; no conversation memory (each message is handled on its own).
 - Answers come from hand-maintained data files, so website changes must be copied there manually.
-- 90.5% routing accuracy on the internal evaluation set, so some questions will be routed to the wrong answer.
+- 91% routing accuracy on the internal evaluation set, so some questions will be routed to the wrong answer.
 - No authentication or built-in rate limiting; add them at the gateway if needed.
 - User queries are logged to `chat_log.jsonl` (query, route, scores, timing). Apply the retention rules of HomeSewa's AI policy (maximum 90 days).
 

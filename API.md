@@ -139,6 +139,6 @@ docker run --rm -p 8000:8000 -e ALLOWED_ORIGINS=http://localhost:3000 homesewa-b
 ## Known limitations
 - English only; no conversation memory.
 - Answers come from hand-maintained data files (`faq.json`, `services.json`, `policies.json`, `faq_additions.json`). Website changes must be copied there manually.
-- 90.5% accuracy on the internal 400-query evaluation set; it will sometimes route to the wrong answer.
+- 91% accuracy on the internal 400-query evaluation set; it will sometimes route to the wrong answer.
 - No authentication or built-in rate limiting; add them at the gateway if needed.
 - User queries are logged to `chat_log.jsonl` (query, route, scores, timing).
