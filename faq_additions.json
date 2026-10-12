@@ -1,8 +1,8 @@
 [
   {
     "id": "web-service-areas",
-    "question": "Which areas does HomeSewa serve?",
-    "answer": "HomeSewa serves Kathmandu, Lalitpur, Bhaktapur and nearby regions."
+    "question": "Which areas and cities does HomeSewa serve?",
+    "answer": "HomeSewa provides home services in Kathmandu and nearby areas, including Lalitpur and Bhaktapur."
   },
   {
     "id": "web-contact",
@@ -21,13 +21,13 @@
   },
   {
     "id": "web-verified-professionals",
-    "question": "Are HomeSewa professionals skilled and insured?",
-    "answer": "HomeSewa describes its professionals as skilled and certified, and says all professionals booked through HomeSewa are insured."
+    "question": "Are HomeSewa professionals verified, skilled and insured?",
+    "answer": "Yes. Every professional on our platform is background-checked, skill-assessed, and rated by customers after each job. HomeSewa also says all professionals booked through HomeSewa are insured."
   },
   {
     "id": "web-how-to-book",
     "question": "How do I book a home service?",
-    "answer": "Choose the service on the HomeSewa website or app, pick a date and submit the booking online. You can then track the service from confirmation to completion, or you can call the team to book."
+    "answer": "Choose the service on the HomeSewa website or app, pick a date and submit the booking online. HomeSewa then matches a professional based on your service requirements, and you can track the service from confirmation to completion. You can also call the team to book."
   },
   {
     "id": "web-pricing-general",
@@ -38,6 +38,11 @@
     "id": "web-same-day",
     "question": "Can I get same-day service?",
     "answer": "Same-day appointments may be available for some services, such as spa at home and urgent plumbing issues, depending on professional availability in your area."
+  },
+  {
+    "id": "web-not-satisfied",
+    "question": "What if I am not satisfied with the service?",
+    "answer": "Contact us within 24 hours of your appointment. HomeSewa will review the issue and arrange a re-visit or resolution at no extra cost where applicable."
   },
   {
     "id": "web-chef-dietary",
@@ -68,6 +73,26 @@
     "id": "web-deep-cleaning-when",
     "question": "When should I book a deep cleaning?",
     "answer": "Deep cleaning is ideal before festivals like Dashain and Tihar, after renovations, when moving in or out, or every few months for families with pets and children."
+  },
+  {
+    "id": "web-deep-cleaning-duration",
+    "question": "How long does a deep clean take?",
+    "answer": "A standard 2 to 3 BHK home typically takes 4 to 8 hours, depending on size, condition, and add-ons like upholstery or balcony cleaning."
+  },
+  {
+    "id": "web-combine-services",
+    "question": "Can I combine deep cleaning with other services?",
+    "answer": "Yes. Many customers pair deep cleaning with AC servicing, pest control, or garden care in a single visit."
+  },
+  {
+    "id": "web-ac-frequency",
+    "question": "How often should I service my AC?",
+    "answer": "We recommend servicing your AC at least twice a year: before the summer peak and after the heavy-use season."
+  },
+  {
+    "id": "web-ac-types",
+    "question": "Which types of AC do you service?",
+    "answer": "HomeSewa AC services cover split, window, and central units for homes and offices."
   },
   {
     "id": "web-moving-tips",
