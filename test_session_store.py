@@ -98,7 +98,7 @@ def test_prefill_only_when_confirmed():
     for state in (None, "collecting", "confirming", "cancelled", "escalated"):
         s.state = state
         assert s.prefill() is None
-    s.state = "confirmed"
+    s.state = "ready"
     assert s.prefill() == {"service_id": "plumbing", "name": "Sita"}
 
 

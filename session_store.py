@@ -22,7 +22,7 @@ class Session:
 
     def prefill(self) -> Optional[dict]:
         """Booking data for the frontend form. Only after explicit confirmation."""
-        if self.state != "confirmed":
+        if self.state != "ready":
             return None
         return self.draft.model_dump(exclude_none=True)
 

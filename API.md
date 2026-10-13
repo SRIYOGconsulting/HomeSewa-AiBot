@@ -118,9 +118,9 @@ The API keeps a short-lived session per conversation so the booking assistant ca
 ### Booking fields (released with the booking assistant)
 | Field | Meaning |
 |---|---|
-| `state` | `null` (no booking), `collecting`, `confirming`, `confirmed`, `cancelled` or `escalated` |
+| `state` | `null` (no booking), `collecting`, `confirming`, `ready`, `cancelled` or `escalated` |
 | `needs_confirmation` | `true` while the customer has to answer yes or no to the booking summary |
-| `prefill` | `null` unless `state` is `confirmed`. Then an object with the details to put into the booking form (service_id, date as YYYY-MM-DD, time as HH:MM, area, address, name, phone, notes). The customer submits the form themselves. |
+| `prefill` | `null` unless `state` is `ready`. Then an object with the details to put into the booking form (service_id, date as YYYY-MM-DD, time as HH:MM, area, address, name, phone, notes). The customer submits the form themselves. |
 
 ## Errors
 | Status | Meaning | Body |

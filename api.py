@@ -63,7 +63,7 @@ class ChatResponse(BaseModel):
     links: list[Link] = []
     contact: Optional[Contact] = None
     session_id: str
-    state: Optional[Literal["collecting", "confirming", "confirmed", "cancelled", "escalated"]] = None
+    state: Optional[Literal["collecting", "confirming", "ready", "cancelled", "escalated"]] = None
     needs_confirmation: bool = False
     prefill: Optional[dict[str, str]] = None
 

@@ -6,7 +6,7 @@
       "turns": [
         {"user": "I need a plumber tomorrow at 5pm in Baneshwor, my name is Sita, 9800000000",
          "expect": {"state": "confirming", "slots": {"service_id": "plumbing", "date": "2026-10-13", "time": "17:00", "area": "Baneshwor", "name": "Sita", "phone": "9800000000"}}},
-        {"user": "yes", "expect": {"state": "confirmed", "prefill": true}}
+        {"user": "yes", "expect": {"state": "ready", "prefill": true}}
       ]
     },
     {
@@ -25,7 +25,7 @@
         {"user": "AC not cooling, can someone come Friday 2pm to Kalanki? Hari 9822222222",
          "expect": {"state": "confirming", "slots": {"service_id": "ac-services", "date": "2026-10-16", "time": "14:00", "area": "Kalanki"}}},
         {"user": "no, make it 4pm", "expect": {"state": "confirming", "slots": {"time": "16:00"}}},
-        {"user": "yes", "expect": {"state": "confirmed", "prefill": true}}
+        {"user": "yes", "expect": {"state": "ready", "prefill": true}}
       ]
     },
     {

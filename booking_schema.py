@@ -8,7 +8,7 @@ from data_loader import ROOT_DIR
 
 # PROVISIONAL: align field names and REQUIRED with the real /book form.
 REQUIRED = ["service_id", "date", "time", "area", "name", "phone"]
-STATES = ("collecting", "confirming", "confirmed", "cancelled", "escalated")
+STATES = ("collecting", "confirming", "ready", "cancelled", "escalated")
 
 with (ROOT_DIR / "services.json").open(encoding="utf-8") as f:
     SERVICE_IDS = {s["id"] for s in json.load(f)["services"]}
