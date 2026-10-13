@@ -35,6 +35,8 @@ Embedding model: `all-MiniLM-L6-v2` (sentence-transformers). It is downloaded on
 | `booking_schema.py` | Booking data model (work in progress) |
 | `booking_dialogues.json` | Sample booking conversations for evaluation |
 | `test_booking_schema.py` | Schema tests |
+| `session_store.py` | In-memory booking sessions with idle expiry |
+| `test_session_store.py`, `test_api_sessions.py` | Session and API session tests |
 
 ## Setup and run
 
@@ -76,6 +78,8 @@ docker run --rm -p 8000:8000 -e ALLOWED_ORIGINS=http://localhost:3000 homesewa-b
 | Variable | Purpose | Default |
 |---|---|---|
 | `ALLOWED_ORIGINS` | Comma-separated frontend origins allowed by CORS | `http://localhost:3000,http://localhost:5173` |
+| `SESSION_TTL_SECONDS` | Idle time before a session expires | `1800` |
+| `MAX_SESSIONS` | Maximum sessions kept in memory (oldest are evicted) | `5000` |
 
 For staging and production, set it to the real frontend domains, e.g. `ALLOWED_ORIGINS=https://homesewa.app,https://staging.example.com`. Deployment is handled by the HomeSewa backend team.
 
@@ -86,6 +90,11 @@ Edit the JSON files (`faq.json`, `faq_additions.json`, `policies.json`, `service
 ## API
 
 See [`API.md`](API.md) for the request and response format, an example for each route, rendering rules and error codes.
+
+
+## Sessions
+
+Booking conversations use short-lived sessions held in server memory. They are lost when the server restarts and are not shared between processes, so run a single worker (the Dockerfile does) or move the store to a shared service such as Redis before scaling out. Chat logs never store booking details.
 
 ## Known limitations
 
