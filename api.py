@@ -1,9 +1,10 @@
+import hashlib
 import json
 import logging
 import os
+import re
 import threading
 import time
-from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Annotated, Literal, Optional
@@ -12,38 +13,24 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, StringConstraints
-from slowapi import Limiter, _rate_limit_exceeded_handler
-from slowapi.errors import RateLimitExceeded
-from slowapi.util import get_remote_address
 
 from router import route
 from service_matcher import CONTACT, SERVICES
+from session_store import Session, SessionStore
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 logger = logging.getLogger("homesewa")
 
 ROOT_DIR = Path(__file__).resolve().parent
-LOG_PATH = Path(os.getenv("CHAT_LOG_PATH", ROOT_DIR / "chat_log.jsonl"))
+LOG_PATH = ROOT_DIR / "chat_log.jsonl"
 _log_lock = threading.Lock()
 SERVICE_BY_ID = {s["id"]: s for s in SERVICES}
+sessions = SessionStore()
 
-# e.g. ALLOWED_ORIGINS="https://homesewa.app,http://localhost:3000"
+# Set ALLOWED_ORIGINS="https://homesewa.app,http://localhost:3000" when deploying
 ORIGINS = [o.strip() for o in os.getenv("ALLOWED_ORIGINS", "http://localhost:3000,http://localhost:5173").split(",") if o.strip()]
-RATE_LIMIT = os.getenv("RATE_LIMIT", "30/minute")
 
-limiter = Limiter(key_func=get_remote_address)
-
-
-@asynccontextmanager
-async def lifespan(app: FastAPI):
-    route("do you do plumbing")  # warm-up: loads models and runs one full routing pass
-    logger.info("Warm-up done, ready to serve")
-    yield
-
-
-app = FastAPI(title="HomeSewa Assistant", version="1.0.0", lifespan=lifespan)
-app.state.limiter = limiter
-app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+app = FastAPI(title="HomeSewa Assistant")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ORIGINS,
@@ -51,9 +38,12 @@ app.add_middleware(
     allow_headers=["Content-Type"],
 )
 
+SessionId = Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9_-]{1,64}$")]
+
 
 class ChatRequest(BaseModel):
     message: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
+    session_id: Optional[SessionId] = None
 
 
 class Link(BaseModel):
@@ -72,9 +62,13 @@ class ChatResponse(BaseModel):
     route: Literal["greeting", "faq", "service", "escalate", "fallback"]
     links: list[Link] = []
     contact: Optional[Contact] = None
+    session_id: str
+    state: Optional[Literal["collecting", "confirming", "confirmed", "cancelled", "escalated"]] = None
+    needs_confirmation: bool = False
+    prefill: Optional[dict[str, str]] = None
 
 
-def build_response(result: dict) -> ChatResponse:
+def build_response(result: dict, session: Session) -> ChatResponse:
     route_name, answer = result["route"], result["answer"]
     links, contact = [], None
 
@@ -90,13 +84,34 @@ def build_response(result: dict) -> ChatResponse:
         answer = answer.split("\n")[0]
         contact = Contact(**CONTACT)
 
-    return ChatResponse(answer=answer, route=route_name, links=links, contact=contact)
+    return ChatResponse(
+        answer=answer,
+        route=route_name,
+        links=links,
+        contact=contact,
+        session_id=session.id,
+        state=session.state,
+        needs_confirmation=session.state == "confirming",
+        prefill=session.prefill(),
+    )
 
 
-def log_chat(query: str, result: dict, ms: float) -> None:
+_EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
+_PHONE = re.compile(r"\+?\d[\d\s\-]{7,}\d")
+
+
+def redact(text: str) -> str:
+    """Remove emails and phone-like numbers (9+ digits) before anything is logged."""
+    text = _EMAIL.sub("[email]", text)
+    return _PHONE.sub(lambda m: "[phone]" if sum(c.isdigit() for c in m.group()) >= 9 else m.group(), text)
+
+
+def log_chat(query: str, result: dict, ms: float, session: Session) -> None:
+    in_booking = session.state in ("collecting", "confirming")
     row = {
         "ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "query": query,
+        "session": hashlib.sha256(session.id.encode()).hexdigest()[:8],
+        "query": "[booking details redacted]" if in_booking else redact(query),
         "route": result["route"],
         "id": result["id"],
         "scores": result["scores"],
@@ -121,9 +136,11 @@ def health():
 
 
 @app.post("/chat", response_model=ChatResponse)
-@limiter.limit(RATE_LIMIT)
-def chat(request: Request, req: ChatRequest):
+def chat(req: ChatRequest):
     t0 = time.perf_counter()
-    result = route(req.message)
-    log_chat(req.message, result, (time.perf_counter() - t0) * 1000)
-    return build_response(result)
+    session = sessions.get_or_create(req.session_id)
+    with session.lock:
+        result = route(req.message)
+        response = build_response(result, session)
+        log_chat(req.message, result, (time.perf_counter() - t0) * 1000, session)
+    return response
