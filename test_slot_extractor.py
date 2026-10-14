@@ -1,9 +1,7 @@
 from datetime import date
-
 import pytest
-
-from slot_extractor import parse_date, parse_time
-
+from slot_extractor import (extract_area, extract_budget, extract_priority, extract_service,
+                            parse_date, parse_phone, parse_shift, parse_time)
 TODAY = date(2026, 10, 12)  # Monday
 
 
@@ -57,3 +55,158 @@ def test_parse_date(text, value, status):
 def test_parse_time(text, value, status):
     r = parse_time(text)
     assert (r.value, r.status) == (value, status)
+
+@pytest.mark.parametrize("text,value,status", [
+    ("9800000000", "9800000000", "ok"),
+    ("my number is +977-9800000000", "9800000000", "ok"),
+    ("98 0000 0000", "9800000000", "ok"),
+    ("Ram Shrestha, 9811111111", "9811111111", "ok"),
+    ("call me on 9800000000 tomorrow at 5pm", "9800000000", "ok"),
+    ("9800000000 and 9811111111", "9800000000", "ok"),
+    ("my number is 12345", None, "invalid"),
+    ("tomorrow 2026-10-19 at 5:30pm", None, "none"),
+    ("19-10-2026", None, "none"),
+    ("house 12 Baneshwor", None, "none"),
+    ("I need a plumber", None, "none"),
+])
+def test_parse_phone(text, value, status):
+    r = parse_phone(text)
+    assert (r.value, r.status) == (value, status)
+
+
+@pytest.mark.parametrize("text,sid", [
+    ("I need a plumber tomorrow at 5pm in Baneshwor", "plumbing"),
+    ("I want to book plumbing", "plumbing"),
+    ("AC not cooling, can someone come Friday 2pm to Kalanki? Hari 9822222222", "ac-services"),
+    ("book a painter on 19 October at 11am in Thamel, Maya 9833333333", "painting"),
+    ("I want to book an electrician for tomorrow", "electrical-repairs"),
+    ("I want a deep cleaning", "deep-cleaning"),
+    ("I want to book house cleaning", "deep-cleaning"),
+    ("I need tiling done tomorrow 10am in Lalitpur, name Sunil", "tiling"),
+])
+def test_service_from_alias(text, sid):
+    r = extract_service(text)
+    assert (r.value, r.status) == (sid, "ok")
+
+
+def test_two_services_are_both_returned_in_order():
+    r = extract_service("I need deep cleaning and pest control")
+    assert r.status == "multiple"
+    assert r.candidates == ("deep-cleaning", "pest-control")
+    assert r.value == "deep-cleaning"
+
+
+def test_bare_massage_asks_which():
+    r = extract_service("I want a massage at home")
+    assert r.status == "ambiguous"
+    assert set(r.candidates) == {"massage-therapy", "spa-at-home"}
+
+
+# These depend on embedding scores. A failure means "tune MARGIN or the aliases", not "broken code".
+@pytest.mark.xfail(strict=False, reason="depends on embedding scores")
+def test_wall_crack_is_ambiguous():
+    r = extract_service("my wall has a crack, I need it fixed")
+    assert r.status == "ambiguous" and set(r.candidates) == {"drywall-repair", "masonry-repair"}
+
+
+@pytest.mark.xfail(strict=False, reason="depends on embedding scores")
+def test_shelf_is_ambiguous():
+    r = extract_service("I need a shelf put up on my wall")
+    assert r.status == "ambiguous" and set(r.candidates) == {"handyman", "carpentry"}
+
+
+@pytest.mark.xfail(strict=False, reason="depends on embedding scores")
+def test_car_wash_is_not_offered():
+    assert extract_service("book a car wash for tomorrow").status == "none"
+
+
+@pytest.mark.xfail(strict=False, reason="depends on embedding scores")
+def test_burst_pipe_is_plumbing():
+    r = extract_service("my water pipe burst and the kitchen is flooding right now")
+    assert (r.value, r.status) == ("plumbing", "ok")
+
+
+@pytest.mark.parametrize("text,value,status", [
+    ("this Saturday morning", "Morning", "ok"),
+    ("afternoon please", "Afternoon", "ok"),
+    ("tonight", "Night", "ok"),
+    ("at night", "Night", "ok"),
+    ("during the day", "Day", "ok"),
+    ("daytime", "Day", "ok"),
+    ("evening", None, "ambiguous"),
+    ("morning or afternoon", None, "ambiguous"),
+    ("5pm", None, "ambiguous"),
+    ("at 5", None, "ambiguous"),
+    ("Saturday morning 10am", "Morning", "ok"),
+    ("good morning, I need a plumber", None, "none"),
+    ("I need a plumber tomorrow", None, "none"),
+])
+def test_parse_shift(text, value, status):
+    r = parse_shift(text)
+    assert (r.value, r.status) == (value, status)
+
+
+@pytest.mark.parametrize("text,value", [
+    ("Baneshwor", "Baneshwor"),
+    ("New Baneshwor", "New Baneshwor"),
+    ("I live in Jawalakhel, Lalitpur", "Jawalakhel"),
+    ("boudha", "Bouddha"),
+    ("Kamal Pokhari", "Kamalpokhari"),
+    ("kalimati", "Kalimiti"),
+    ("bhaktpur", "Bhaktapur"),
+    ("Durbar Marg", "Durbar Marg"),
+    ("come to Kalanki", "Kalanki"),
+])
+def test_extract_area_ok(text, value):
+    r = extract_area(text)
+    assert (r.value, r.status) == (value, "ok")
+
+
+def test_extract_area_other_results():
+    assert extract_area("Pokhara").status == "outside"
+    assert extract_area("my kitchen tap is leaking").status == "none"
+    r = extract_area("from Thamel to Kalanki")
+    assert r.status == "ambiguous" and set(r.candidates) == {"Thamel", "Kalanki"}
+
+
+@pytest.mark.parametrize("text,value,status", [
+    ("urgent", "Urgent", "ok"),
+    ("it's an emergency", "Urgent", "ok"),
+    ("flooding right now", "Urgent", "ok"),
+    ("normal", "Normal", "ok"),
+    ("not urgent", "Normal", "ok"),
+    ("no rush, whenever", "Normal", "ok"),
+    ("urgent but no rush", None, "ambiguous"),
+    ("tomorrow at 5pm", None, "none"),
+])
+def test_extract_priority(text, value, status):
+    r = extract_priority(text)
+    assert (r.value, r.status) == (value, status)
+
+
+@pytest.mark.parametrize("text,value,status", [
+    ("below 5 lakh", "Below 5 Lakh", "ok"),
+    ("under 1 lakh", "Below 1 Lakh", "ok"),
+    ("less than 3 lakh", "Below 5 Lakh", "ok"),
+    ("above 25 lakh", "Above 25 Lakh", "ok"),
+    ("more than 10 lakh", None, "ambiguous"),
+    ("my budget is 50k", "Below 1 Lakh", "ok"),
+    ("Rs 50,000", "Below 1 Lakh", "ok"),
+    ("around 2 lakh", "Below 5 Lakh", "ok"),
+    ("rs 2 lakh", "Below 5 Lakh", "ok"),
+    ("1 lakh", "Below 5 Lakh", "ok"),
+    ("30 lakh", "Above 25 Lakh", "ok"),
+    ("1 crore", "Above 25 Lakh", "ok"),
+    ("2 lakh or 3 lakh", None, "ambiguous"),
+    ("my number is 9800000000", None, "none"),
+    ("I need a plumber", None, "none"),
+])
+def test_extract_budget(text, value, status):
+    r = extract_budget(text)
+    assert (r.value, r.status) == (value, status)
+
+
+def test_budget_bare_number_needs_bare_ok():
+    assert extract_budget("50000").status == "none"
+    assert extract_budget("50000", bare_ok=True).value == "Below 1 Lakh"
+    assert extract_budget("5", bare_ok=True).status == "ambiguous"
