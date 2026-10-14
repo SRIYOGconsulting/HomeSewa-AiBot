@@ -25,7 +25,7 @@ def test_new_session_has_id_and_empty_draft():
     s = store.get_or_create(None)
     assert len(s.id) >= 16
     assert s.state is None
-    assert len(s.draft.missing()) == 6
+    assert len(s.draft.missing()) == 8
 
 
 def test_same_id_returns_same_session():
@@ -99,7 +99,7 @@ def test_prefill_only_when_confirmed():
         s.state = state
         assert s.prefill() is None
     s.state = "ready"
-    assert s.prefill() == {"service_id": "plumbing", "name": "Sita"}
+    assert s.prefill() == {"city": "Kathmandu", "service_id": "plumbing", "name": "Sita"}
 
 
 def test_concurrent_creation_gives_unique_ids():

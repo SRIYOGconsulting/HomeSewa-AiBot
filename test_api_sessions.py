@@ -71,12 +71,12 @@ def test_sessions_are_isolated():
 def test_prefill_only_after_confirmation():
     sid = post("hi").json()["session_id"]
     s = api.sessions.get_or_create(sid)
-    s.draft = BookingDraft(service_id="plumbing", date="2026-10-13", time="17:00",
+    s.draft = BookingDraft(service_id="plumbing", start_date="2026-10-15", shift="Afternoon",
                            area="Baneshwor", name="Sita", phone="9800000000")
     for state in ("collecting", "confirming", "cancelled", "escalated"):
         s.state = state
         assert post("hi", sid).json()["prefill"] is None
-    s.state = "confirmed"
+    s.state = "ready"
     body = post("hi", sid).json()
     assert body["prefill"]["service_id"] == "plumbing"
     assert body["prefill"]["phone"] == "9800000000"
