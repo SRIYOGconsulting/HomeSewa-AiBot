@@ -1,7 +1,7 @@
 from datetime import date
 import pytest
 from slot_extractor import (extract_area, extract_budget, extract_priority, extract_service,
-                            parse_date, parse_phone, parse_shift, parse_time)
+                            extract_slots, parse_date, parse_name, parse_phone, parse_shift, parse_time)
 TODAY = date(2026, 10, 12)  # Monday
 
 
@@ -210,3 +210,70 @@ def test_budget_bare_number_needs_bare_ok():
     assert extract_budget("50000").status == "none"
     assert extract_budget("50000", bare_ok=True).value == "Below 1 Lakh"
     assert extract_budget("5", bare_ok=True).status == "ambiguous"
+
+@pytest.mark.parametrize("text,expecting,value", [
+    ("my name is Sita", None, "Sita"),
+    ("my name is sita shrestha, 9800000000", None, "Sita Shrestha"),
+    ("plumber in Patan, name Sunil", None, "Sunil"),
+    ("I am Ram from Thamel", None, "Ram"),
+    ("this is Maya", None, "Maya"),
+    ("Ram Shrestha, 9811111111", None, "Ram Shrestha"),
+    ("come Friday to Kalanki Hari 9822222222", None, "Hari"),
+    ("Sita Rai", "name", "Sita Rai"),
+    ("sita", "name", "Sita"),
+    ("I am looking for a plumber", None, None),
+    ("this is urgent", None, None),
+    ("Baneshwor 9800000000", None, None),
+    ("Call 9800000000", None, None),
+    ("Jawalakhel", "name", None),
+    ("yes", "name", None),
+    ("Sita Rai", None, None),          # a bare name is only accepted when the bot asked for it
+])
+def test_parse_name(text, expecting, value):
+    assert parse_name(text, expecting).value == value
+
+
+def _has(ex, expected: dict):
+    assert expected.items() <= ex.slots.items(), (expected, ex.slots)
+
+
+def test_extract_slots_everything_in_one_message():
+    ex = extract_slots("I need a plumber tomorrow morning in Baneshwor, my name is Sita, "
+                       "9800000000, urgent, below 1 lakh", TODAY)
+    _has(ex, {"service_id": "plumbing", "start_date": "2026-10-13", "shift": "Morning",
+              "area": "Baneshwor", "name": "Sita", "phone": "9800000000",
+              "priority": "Urgent", "budget": "Below 1 Lakh"})
+    assert ex.issues == {}
+
+
+def test_extract_slots_clock_time_goes_to_the_note():
+    ex = extract_slots("Saturday morning 10am", TODAY)
+    _has(ex, {"start_date": "2026-10-17", "shift": "Morning"})
+    assert ex.note == "Preferred time: 10:00"
+
+
+def test_extract_slots_evening_needs_a_question():
+    ex = extract_slots("tomorrow evening", TODAY)
+    _has(ex, {"start_date": "2026-10-13"})
+    assert ex.issues.get("shift") == "ambiguous"
+
+
+def test_extract_slots_outside_area():
+    ex = extract_slots("I need an electrician in Pokhara tomorrow", TODAY)
+    _has(ex, {"service_id": "electrical-repairs", "start_date": "2026-10-13"})
+    assert ex.issues.get("area") == "outside"
+
+
+def test_extract_slots_second_service_is_queued():
+    ex = extract_slots("I need deep cleaning and pest control", TODAY)
+    _has(ex, {"service_id": "deep-cleaning"})
+    assert ex.queued == ("pest-control",)
+
+
+def test_extract_slots_bare_budget_after_the_question():
+    assert extract_slots("50000", TODAY, expecting="budget").slots.get("budget") == "Below 1 Lakh"
+    assert "budget" not in extract_slots("50000", TODAY).slots
+
+
+def test_extract_slots_invalid_phone_is_reported():
+    assert extract_slots("my number is 12345", TODAY).issues.get("phone") == "invalid"

@@ -4,50 +4,51 @@
     {
       "id": "all_in_one", "tag": "happy_path",
       "turns": [
-        {"user": "I need a plumber tomorrow at 5pm in Baneshwor, my name is Sita, 9800000000",
-         "expect": {"state": "confirming", "slots": {"service_id": "plumbing", "date": "2026-10-13", "time": "17:00", "area": "Baneshwor", "name": "Sita", "phone": "9800000000"}}},
+        {"user": "I need a plumber tomorrow morning in Baneshwor, my name is Sita, 9800000000, urgent, below 1 lakh",
+         "expect": {"state": "confirming", "slots": {"service_id": "plumbing", "start_date": "2026-10-13", "shift": "Morning", "area": "Baneshwor", "name": "Sita", "phone": "9800000000", "priority": "Urgent", "budget": "Below 1 Lakh"}}},
         {"user": "yes", "expect": {"state": "ready", "prefill": true}}
       ]
     },
     {
       "id": "step_by_step", "tag": "ask_missing",
       "turns": [
-        {"user": "I want to book house cleaning", "expect": {"state": "collecting", "slots": {"service_id": "deep-cleaning"}, "asks": "date"}},
-        {"user": "this Saturday morning", "expect": {"state": "collecting", "slots": {"date": "2026-10-17"}, "asks": "time"}},
-        {"user": "10am", "expect": {"state": "collecting", "slots": {"time": "10:00"}, "asks": "area"}},
-        {"user": "Jawalakhel, Lalitpur", "expect": {"state": "collecting", "asks": "name"}},
-        {"user": "Ram Shrestha, 9811111111", "expect": {"state": "confirming", "slots": {"name": "Ram Shrestha", "phone": "9811111111"}}}
+        {"user": "I want to book house cleaning", "expect": {"state": "collecting", "slots": {"service_id": "deep-cleaning"}, "asks": "start_date"}},
+        {"user": "this Saturday morning", "expect": {"state": "collecting", "slots": {"start_date": "2026-10-17", "shift": "Morning"}, "asks": "area"}},
+        {"user": "Jawalakhel", "expect": {"state": "collecting", "slots": {"area": "Jawalakhel"}, "asks": "name"}},
+        {"user": "Ram Shrestha, 9811111111", "expect": {"state": "collecting", "slots": {"name": "Ram Shrestha", "phone": "9811111111"}, "asks": "priority"}},
+        {"user": "normal", "expect": {"state": "collecting", "slots": {"priority": "Normal"}, "asks": "budget"}},
+        {"user": "below 5 lakh", "expect": {"state": "confirming", "slots": {"budget": "Below 5 Lakh"}}}
       ]
     },
     {
       "id": "correction_after_summary", "tag": "edit",
       "turns": [
-        {"user": "AC not cooling, can someone come Friday 2pm to Kalanki? Hari 9822222222",
-         "expect": {"state": "confirming", "slots": {"service_id": "ac-services", "date": "2026-10-16", "time": "14:00", "area": "Kalanki"}}},
-        {"user": "no, make it 4pm", "expect": {"state": "confirming", "slots": {"time": "16:00"}}},
+        {"user": "AC not cooling, come Friday afternoon to Kalanki. Hari 9822222222, normal, below 5 lakh",
+         "expect": {"state": "confirming", "slots": {"service_id": "ac-services", "start_date": "2026-10-16", "shift": "Afternoon", "area": "Kalanki", "name": "Hari", "phone": "9822222222", "priority": "Normal", "budget": "Below 5 Lakh"}}},
+        {"user": "no, make it night", "expect": {"state": "confirming", "slots": {"shift": "Night"}}},
         {"user": "yes", "expect": {"state": "ready", "prefill": true}}
       ]
     },
     {
       "id": "cancel_at_summary", "tag": "cancel",
       "turns": [
-        {"user": "book a painter on 19 October at 11am in Thamel, Maya 9833333333",
-         "expect": {"state": "confirming", "slots": {"service_id": "painting", "date": "2026-10-19", "time": "11:00"}}},
+        {"user": "book a painter on 19 October, afternoon, Thamel, Maya 9833333333, normal, below 1 lakh",
+         "expect": {"state": "confirming", "slots": {"service_id": "painting", "start_date": "2026-10-19", "shift": "Afternoon", "area": "Thamel", "name": "Maya", "phone": "9833333333", "priority": "Normal", "budget": "Below 1 Lakh"}}},
         {"user": "cancel", "expect": {"state": "cancelled", "prefill": false}}
       ]
     },
     {
       "id": "faq_mid_booking", "tag": "interrupt",
       "turns": [
-        {"user": "I want a deep cleaning", "expect": {"state": "collecting", "slots": {"service_id": "deep-cleaning"}, "asks": "date"}},
+        {"user": "I want a deep cleaning", "expect": {"state": "collecting", "slots": {"service_id": "deep-cleaning"}, "asks": "start_date"}},
         {"user": "are your cleaners trained", "expect": {"route": "faq", "state": "collecting"}},
-        {"user": "tomorrow", "expect": {"state": "collecting", "slots": {"date": "2026-10-13"}, "asks": "time"}}
+        {"user": "tomorrow", "expect": {"state": "collecting", "slots": {"start_date": "2026-10-13"}, "asks": "shift"}}
       ]
     },
     {
       "id": "price_question", "tag": "no_invented_facts",
       "turns": [
-        {"user": "I want to book an electrician for tomorrow", "expect": {"state": "collecting", "slots": {"service_id": "electrical-repairs", "date": "2026-10-13"}, "asks": "time"}},
+        {"user": "I want to book an electrician for tomorrow", "expect": {"state": "collecting", "slots": {"service_id": "electrical-repairs", "start_date": "2026-10-13"}, "asks": "shift"}},
         {"user": "how much will it cost", "expect": {"route": "faq", "state": "collecting", "no_price": true}}
       ]
     },
@@ -103,20 +104,38 @@
     {
       "id": "past_date", "tag": "validation",
       "turns": [
-        {"user": "book a plumber yesterday at 3pm", "expect": {"state": "collecting", "slots": {"service_id": "plumbing"}, "asks": "date"}}
+        {"user": "book a plumber yesterday afternoon", "expect": {"state": "collecting", "slots": {"service_id": "plumbing", "shift": "Afternoon"}, "issues": {"start_date": "past"}, "asks": "start_date"}}
       ]
     },
     {
       "id": "invalid_phone", "tag": "validation",
       "turns": [
-        {"user": "I need tiling done tomorrow 10am in Lalitpur, name Sunil", "expect": {"state": "collecting", "slots": {"service_id": "tiling", "date": "2026-10-13", "time": "10:00"}, "asks": "phone"}},
-        {"user": "my number is 12345", "expect": {"state": "collecting", "asks": "phone"}}
+        {"user": "I need tiling done tomorrow morning in Patan, name Sunil", "expect": {"state": "collecting", "slots": {"service_id": "tiling", "start_date": "2026-10-13", "shift": "Morning", "area": "Patan", "name": "Sunil"}, "asks": "phone"}},
+        {"user": "my number is 12345", "expect": {"state": "collecting", "issues": {"phone": "invalid"}, "asks": "phone"}}
+      ]
+    },
+    {
+      "id": "evening_shift", "tag": "clarify",
+      "turns": [
+        {"user": "I need a gardener tomorrow evening", "expect": {"state": "collecting", "slots": {"service_id": "garden-care", "start_date": "2026-10-13"}, "issues": {"shift": "ambiguous"}, "asks": "shift"}}
+      ]
+    },
+    {
+      "id": "outside_area", "tag": "guardrail",
+      "turns": [
+        {"user": "I need an electrician in Pokhara tomorrow", "expect": {"state": "collecting", "slots": {"service_id": "electrical-repairs", "start_date": "2026-10-13"}, "issues": {"area": "outside"}, "asks": "area"}}
+      ]
+    },
+    {
+      "id": "spelling_and_budget", "tag": "tolerance",
+      "turns": [
+        {"user": "plumber in boudha, budget 2 lakh", "expect": {"state": "collecting", "slots": {"service_id": "plumbing", "area": "Bouddha", "budget": "Below 5 Lakh"}}}
       ]
     },
     {
       "id": "urgent_pipe", "tag": "urgent",
       "turns": [
-        {"user": "my water pipe burst and the kitchen is flooding right now", "expect": {"state": "escalated", "urgent": true, "slots": {"service_id": "plumbing"}}}
+        {"user": "my water pipe burst and the kitchen is flooding right now", "expect": {"state": "escalated", "urgent": true, "slots": {"service_id": "plumbing", "priority": "Urgent"}}}
       ]
     },
     {
@@ -135,7 +154,7 @@
     {
       "id": "log_privacy", "tag": "privacy",
       "turns": [
-        {"user": "I live at house 12, Baneshwor, my phone is 9844444444", "expect": {"log_redacted": true}}
+        {"user": "I live near Baneshwor, my phone is 9844444444", "expect": {"log_redacted": true}}
       ]
     }
   ]

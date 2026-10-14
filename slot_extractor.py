@@ -1,5 +1,5 @@
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, timedelta
 from typing import Optional
 from booking_schema import AREAS, BUDGETS, PRIORITIES, canonical, normalize_phone
@@ -112,7 +112,7 @@ def parse_time(text: str) -> Parsed:
     if re.search(r"\bnoon\b", t):
         return Parsed("12:00", "ok")
 
-    m = re.search(rf"\bat\s+(\d{{1,2}})\b(?!\s*(?:{_MONTH_ALT}|am|pm|:))", t)
+    m = re.search(rf"\bat\s+(\d{{1,2}})\b(?!\s*(?:{_MONTH_ALT}|am|pm|:|lakh|lakhs|lac|lacs|crore|k\b))", t)
     if m and 1 <= int(m[1]) <= 12:
         return Parsed(None, "ambiguous")  # "at 5": morning or evening?
 
@@ -315,3 +315,106 @@ def extract_budget(text: str, bare_ok: bool = False) -> Parsed:
         opt = _bucket(amounts[0], strict=True)
         return Parsed(opt, "ok") if opt else NONE
     return Parsed(None, "ambiguous") if amounts else NONE
+
+# ---------- name ----------
+_NAME_INTRO = re.compile(
+    r"\b(?:my name is|my name's|name is|name\s*:|name|this is|call me|i am|i'm)\s+"
+    r"([a-z][a-z.'-]*(?:\s+[a-z][a-z.'-]*){0,3})", re.I)
+_CAP_BEFORE_PHONE = re.compile(r"([A-Z][a-z]+(?:\s+[A-Z][a-z]+){0,2})\s*,?\s*(?=\+?\d{2})")
+_AREA_WORDS = {w for a in AREAS for w in a.lower().split()}
+_NAME_STOP = (
+    set(_MONTH_ALT.split("|")) | set(_WEEKDAYS) | _AREA_WORDS | {
+        "and", "or", "but", "from", "in", "at", "on", "for", "to", "my", "the", "a", "an", "i", "we",
+        "phone", "number", "mobile", "contact", "call", "need", "want", "looking", "calling", "trying",
+        "book", "booking", "tomorrow", "today", "tonight", "urgent", "normal", "please", "here", "is",
+        "am", "not", "so", "very", "sorry", "interested", "planning", "wondering", "just", "also",
+        "currently", "living", "staying", "based", "moving", "available", "ready", "ok", "okay", "fine",
+        "new", "should", "use", "would", "like", "can", "could", "will", "with", "by", "as", "of", "it",
+        "that", "this", "there", "then", "if", "when", "what", "how", "thanks", "thank", "hi", "hello",
+        "hey", "yes", "no", "sure", "cancel", "morning", "afternoon", "evening", "night", "day",
+        "budget", "below", "above", "lakh",
+    }
+)
+
+
+def _name_from(tokens) -> list[str]:
+    out = []
+    for tok in tokens:
+        w = tok.lower().strip(".'-")
+        if len(w) < 2 or w in _NAME_STOP:
+            break
+        out.append(tok)
+    return out
+
+
+def parse_name(text: str, expecting: Optional[str] = None) -> Parsed:
+    """Only confident results: an introduction ('my name is ...'), capitalised words right before a
+    phone number, or, when the bot just asked for it, a short reply that is only a name."""
+    m = _NAME_INTRO.search(text)
+    if m:
+        words = _name_from(m[1].split())
+        if words:
+            return Parsed(" ".join(words).title(), "ok")
+
+    for m in _CAP_BEFORE_PHONE.finditer(text):
+        words = []
+        for tok in reversed(m[1].split()):     # keep the part that is not an area, month or day
+            if tok.lower() in _NAME_STOP:
+                break
+            words.insert(0, tok)
+        if words:
+            return Parsed(" ".join(words).title(), "ok")
+
+    if expecting in ("name", "phone"):
+        rest = _NUMBER.sub(" ", _MOBILE.sub(" ", text))
+        tokens = re.findall(r"[A-Za-z][A-Za-z.'-]*", rest)
+        if 1 <= len(tokens) <= 4 and len(_name_from(tokens)) == len(tokens):
+            return Parsed(" ".join(tokens).title(), "ok")
+    return NONE
+
+
+# ---------- everything together ----------
+@dataclass
+class Extraction:
+    slots: dict = field(default_factory=dict)       # booking field -> value (only confident results)
+    issues: dict = field(default_factory=dict)      # booking field -> ambiguous | invalid | past | outside
+    candidates: dict = field(default_factory=dict)  # booking field -> options to offer the customer
+    queued: tuple = ()                              # services mentioned after the first one
+    note: Optional[str] = None                      # exact time etc. for the form's Message box
+
+
+def extract_slots(text: str, today: date, expecting: Optional[str] = None) -> Extraction:
+    """Reads one customer message. 'expecting' is the field the bot just asked for, if any.
+    It only reports what it found; the booking flow decides what to ask next."""
+    ex = Extraction()
+
+    s = extract_service(text)
+    if s.status in ("ok", "multiple"):
+        ex.slots["service_id"] = s.value
+        if s.status == "multiple":
+            ex.queued = s.candidates[1:]
+    elif s.status == "ambiguous":
+        ex.issues["service_id"] = "ambiguous"
+        ex.candidates["service_id"] = s.candidates
+
+    def take(name, result):
+        if result.status == "ok":
+            ex.slots[name] = result.value
+        elif result.status != "none":
+            ex.issues[name] = result.status
+            cands = getattr(result, "candidates", ())
+            if cands:
+                ex.candidates[name] = cands
+
+    take("start_date", parse_date(text, today))
+    take("shift", parse_shift(text))
+    take("area", extract_area(text))
+    take("phone", parse_phone(text))
+    take("name", parse_name(text, expecting))
+    take("priority", extract_priority(text))
+    take("budget", extract_budget(text, bare_ok=(expecting == "budget")))
+
+    t = parse_time(text)
+    if t.ok:
+        ex.note = f"Preferred time: {t.value}"   # the form has shifts, not clock times
+    return ex

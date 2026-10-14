@@ -37,6 +37,10 @@ Embedding model: `all-MiniLM-L6-v2` (sentence-transformers). It is downloaded on
 | `test_booking_schema.py` | Schema tests |
 | `session_store.py` | In-memory booking sessions with idle expiry |
 | `test_session_store.py`, `test_api_sessions.py` | Session and API session tests |
+| `form_options.json` | Dropdown options of the booking form (shifts, areas, priority, budget) |
+| `slot_extractor.py` | Reads booking details from a customer message |
+| `test_slot_extractor.py` | Extractor tests |
+| `check_dialogues.py`, `debug_service.py` | Developer scripts: check the extractor against the sample conversations, show service scores |
 
 ## Setup and run
 

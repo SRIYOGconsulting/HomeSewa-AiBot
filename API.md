@@ -120,7 +120,25 @@ The API keeps a short-lived session per conversation so the booking assistant ca
 |---|---|
 | `state` | `null` (no booking), `collecting`, `confirming`, `ready`, `cancelled` or `escalated` |
 | `needs_confirmation` | `true` while the customer has to answer yes or no to the booking summary |
-| `prefill` | `null` unless `state` is `ready`. Then an object with the details to put into the booking form (service_id, date as YYYY-MM-DD, time as HH:MM, area, address, name, phone, notes). The customer submits the form themselves. |
+| `prefill` | `null` unless `state` is `ready`. Then an object with the values for the booking form (below). The customer reviews the form and submits it themselves. The assistant never submits or confirms a booking. |
+
+`prefill` keys (all strings, only the ones that have a value):
+
+| Key | Form field | Notes |
+|---|---|---|
+| `service_id` | Select Service | Matches the service ids from `services.json`. Select the option whose name equals the service's `name`. |
+| `start_date` | Service Starting Date | `YYYY-MM-DD` (the value of the date input) |
+| `end_date` | Service Ending Date | Optional |
+| `shift` | Preferred Time | One of `Morning`, `Day`, `Afternoon`, `Night`, exactly as in the dropdown |
+| `city` | City | Always `Kathmandu` |
+| `area` | Area | Exactly as in the dropdown |
+| `name` | Full Name | |
+| `phone` | Phone Number | 10 digits, without the country prefix |
+| `priority` | Priority | `Urgent` or `Normal` |
+| `budget` | Select Budget | Exactly as in the dropdown |
+| `message` | Message | Notes, for example the exact time the customer asked for |
+
+Photos cannot be added through the chat: the customer attaches them in the form.
 
 ## Errors
 | Status | Meaning | Body |
