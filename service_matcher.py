@@ -59,3 +59,33 @@ def match_service(query: str):
         return SERVICES[best_i], per_service[best_i], True, oos
     top = max(per_service, key=per_service.get)
     return SERVICES[top], per_service[top], False, oos
+
+def rank_services(query: str, top: int = 3):
+    """Ranks services for a query. Returns (ranked, oos_score).
+    ranked: list of {"service", "score", "alias", "pos"}, best first.
+    alias/pos are set when an alias or the service name appears in the query (longest one wins)."""
+    q = query.lower()
+    found = {}
+    for i, t, pat in _patterns:
+        m = pat.search(q)
+        if m and (i not in found or len(t) > len(found[i][0])):
+            found[i] = (t, m.start())
+
+    qv = model.encode(query, normalize_embeddings=True)
+    sims = util.cos_sim(qv, _emb)[0].tolist()
+    per = {}
+    for sim, own in zip(sims, _owner):
+        per[own] = max(per.get(own, 0.0), sim)
+    oos = float(util.cos_sim(qv, _oos_emb)[0].max())
+
+    order = sorted(per, key=lambda i: (i in found, per[i]), reverse=True)
+    ranked = [
+        {
+            "service": SERVICES[i],
+            "score": per[i],
+            "alias": found[i][0] if i in found else None,
+            "pos": found[i][1] if i in found else None,
+        }
+        for i in order[:top]
+    ]
+    return ranked, oos
