@@ -102,8 +102,7 @@ def test_bare_massage_asks_which():
     assert set(r.candidates) == {"massage-therapy", "spa-at-home"}
 
 
-# These depend on embedding scores. A failure means "tune MARGIN or the aliases", not "broken code".
-@pytest.mark.xfail(strict=False, reason="depends on embedding scores")
+
 def test_wall_crack_is_ambiguous():
     r = extract_service("my wall has a crack, I need it fixed")
     assert r.status == "ambiguous" and set(r.candidates) == {"drywall-repair", "masonry-repair"}
@@ -113,7 +112,6 @@ def test_wall_crack_is_ambiguous():
 def test_shelf_is_ambiguous():
     r = extract_service("I need a shelf put up on my wall")
     assert r.status == "ambiguous" and set(r.candidates) == {"handyman", "carpentry"}
-
 
 @pytest.mark.xfail(strict=False, reason="depends on embedding scores")
 def test_car_wash_is_not_offered():
@@ -277,3 +275,17 @@ def test_extract_slots_bare_budget_after_the_question():
 
 def test_extract_slots_invalid_phone_is_reported():
     assert extract_slots("my number is 12345", TODAY).issues.get("phone") == "invalid"
+
+
+@pytest.mark.parametrize("text,ids", [
+    ("I want plants for my home", {"indoor-planting", "garden-care"}),
+    ("there is a crack in my ceiling", {"drywall-repair", "masonry-repair"}),
+])
+def test_generic_terms_ask_which(text, ids):
+    r = extract_service(text)
+    assert r.status == "ambiguous" and set(r.candidates) == ids
+
+
+def test_named_alias_beats_generic_term():
+    assert extract_service("my bathroom tiles are cracked").value == "tiling"
+    assert extract_service("I need a carpenter for my shelf").value == "carpentry"

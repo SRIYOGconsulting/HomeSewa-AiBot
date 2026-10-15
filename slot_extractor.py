@@ -143,7 +143,12 @@ MIN_SCORE = 0.45          # weaker than this: no service
 OOD_MIN = 0.45            # out-of-scope guard, same idea as the router
 OOS_MARGIN = 0.05
 MARGIN = 0.06             # two services closer than this: ask the customer
-GENERIC_ALIASES = {"massage": ("massage-therapy", "spa-at-home")}  # a bare word that fits two services
+GENERIC_ALIASES = {"massage": ("massage-therapy", "spa-at-home")}
+GENERIC_TERMS = [   # words that fit more than one service: always ask which one
+    (r"\b(shelf|shelves)\b", ("handyman", "carpentry")),
+    (r"\bcracks?\b", ("drywall-repair", "masonry-repair")),
+    (r"\bplants?\b", ("indoor-planting", "garden-care")),
+]  # a bare word that fits two services
 
 
 @dataclass(frozen=True)
@@ -166,6 +171,10 @@ def extract_service(text: str) -> ServiceResult:
             return ServiceResult(None, "ambiguous", GENERIC_ALIASES[r["alias"]])
         sid = r["service"]["id"]
         return ServiceResult(sid, "ok", (sid,))
+
+    for pattern, ids in GENERIC_TERMS:          # <-- new
+        if re.search(pattern, text.lower()):    # <-- new
+            return ServiceResult(None, "ambiguous", ids)  # <-- new
 
     top, second = ranked[0], ranked[1]        # no alias: decide by meaning
     if top["score"] < MIN_SCORE or (oos >= OOD_MIN and oos > top["score"] - OOS_MARGIN):
