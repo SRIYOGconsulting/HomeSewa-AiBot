@@ -1,9 +1,7 @@
 import pytest
 from fastapi.testclient import TestClient
-
 import api
 from api import app, redact
-from booking_schema import BookingDraft
 from session_store import SessionStore
 
 client = TestClient(app)
@@ -68,19 +66,21 @@ def test_sessions_are_isolated():
     assert body_b["state"] is None and body_b["needs_confirmation"] is False
 
 
-def test_prefill_only_after_confirmation():
-    sid = post("hi").json()["session_id"]
-    s = api.sessions.get_or_create(sid)
-    s.draft = BookingDraft(service_id="plumbing", start_date="2026-10-15", shift="Afternoon",
-                           area="Baneshwor", name="Sita", phone="9800000000")
-    for state in ("collecting", "confirming", "cancelled", "escalated"):
-        s.state = state
-        assert post("hi", sid).json()["prefill"] is None
-    s.state = "ready"
-    body = post("hi", sid).json()
-    assert body["prefill"]["service_id"] == "plumbing"
-    assert body["prefill"]["phone"] == "9800000000"
-    assert body["needs_confirmation"] is False
+def test_booking_over_the_api():
+    first = post("I need a plumber tomorrow morning in Baneshwor, my name is Sita, 9800000000, urgent, below 1 lakh").json()
+    assert first["route"] == "booking" and first["state"] == "confirming"
+    assert first["needs_confirmation"] is True and first["prefill"] is None
+    sid = first["session_id"]
+
+    done = post("yes", sid).json()
+    assert done["state"] == "ready" and done["needs_confirmation"] is False
+    assert done["prefill"]["service_id"] == "plumbing"
+    assert done["prefill"]["phone"] == "9800000000"
+    assert done["prefill"]["city"] == "Kathmandu"
+    assert "confirmed" not in done["answer"].lower()
+
+    after = post("thanks", sid).json()
+    assert after["state"] is None and after["prefill"] is None
 
 
 def test_redact():

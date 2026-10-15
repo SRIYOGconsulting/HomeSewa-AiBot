@@ -17,6 +17,8 @@ class Session:
     id: str
     draft: BookingDraft = field(default_factory=BookingDraft)
     state: Optional[str] = None          # None, or one of booking_schema.STATES
+    asking: tuple = ()                   # the fields the bot's last question asked for
+    queued: tuple = ()                   # other services the customer mentioned
     last_seen: float = 0.0
     lock: threading.Lock = field(default_factory=threading.Lock, repr=False, compare=False)
 

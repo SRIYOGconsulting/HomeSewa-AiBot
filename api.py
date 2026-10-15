@@ -17,6 +17,7 @@ from pydantic import BaseModel, StringConstraints
 from router import route
 from service_matcher import CONTACT, SERVICES
 from session_store import Session, SessionStore
+from booking_flow import handle, nepal_today
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 logger = logging.getLogger("homesewa")
@@ -59,7 +60,7 @@ class Contact(BaseModel):
 
 class ChatResponse(BaseModel):
     answer: str
-    route: Literal["greeting", "faq", "service", "escalate", "fallback"]
+    route: Literal["greeting", "faq", "service", "escalate", "fallback","booking"]
     links: list[Link] = []
     contact: Optional[Contact] = None
     session_id: str
@@ -84,6 +85,9 @@ def build_response(result: dict, session: Session) -> ChatResponse:
         answer = answer.split("\n")[0]
         contact = Contact(**CONTACT)
 
+    if result.get("contact") and contact is None:   # the flow can ask for the contact card
+        contact = Contact(**CONTACT)
+        
     return ChatResponse(
         answer=answer,
         route=route_name,
@@ -106,8 +110,8 @@ def redact(text: str) -> str:
     return _PHONE.sub(lambda m: "[phone]" if sum(c.isdigit() for c in m.group()) >= 9 else m.group(), text)
 
 
-def log_chat(query: str, result: dict, ms: float, session: Session) -> None:
-    in_booking = session.state in ("collecting", "confirming")
+def log_chat(query: str, result: dict, ms: float, session: Session, was_active: bool = False) -> None:
+    in_booking = was_active or session.state in ("collecting", "confirming")
     row = {
         "ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "session": hashlib.sha256(session.id.encode()).hexdigest()[:8],
@@ -121,7 +125,8 @@ def log_chat(query: str, result: dict, ms: float, session: Session) -> None:
         with _log_lock, LOG_PATH.open("a", encoding="utf-8") as f:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
     except OSError:
-        logger.exception("Could not write chat log")  # never fail a request because of logging
+        logger.exception("Could not write chat log")
+
 
 
 @app.exception_handler(Exception)
@@ -134,13 +139,13 @@ async def unhandled(request: Request, exc: Exception):
 def health():
     return {"status": "ok"}
 
-
 @app.post("/chat", response_model=ChatResponse)
 def chat(req: ChatRequest):
     t0 = time.perf_counter()
     session = sessions.get_or_create(req.session_id)
     with session.lock:
-        result = route(req.message)
+        was_active = session.state in ("collecting", "confirming")
+        result = handle(session, req.message, nepal_today(), route)
         response = build_response(result, session)
-        log_chat(req.message, result, (time.perf_counter() - t0) * 1000, session)
+        log_chat(req.message, result, (time.perf_counter() - t0) * 1000, session, was_active)
     return response

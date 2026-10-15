@@ -33,6 +33,9 @@ ESCALATE = re.compile(
     r"|\b(damaged|broke|ruined|injured|hurt)\s+(my|our|me|him|her)\b",
     re.I,
 )
+HUMAN = re.compile(
+    r"\b(talk|speak|chat) (to|with) (a |an |the )?(person|human|agent|someone|representative|staff|support)\b"
+    r"|\b(real|live) (person|human|agent)\b|\bhuman agent\b", re.I)
 
 POLICY_Q = re.compile(r"\b(policy|policies|terms of service|terms and conditions)\b", re.I)
 FIRST_PERSON = re.compile(r"\b(i|me|my|we|our|mine)\b", re.I)
@@ -58,7 +61,7 @@ def route(query: str) -> dict:
 
     q = fix_typos(clean(query))
 
-    if ESCALATE.search(q) and not (POLICY_Q.search(q) and not FIRST_PERSON.search(q)):
+    if (ESCALATE.search(q) and not (POLICY_Q.search(q) and not FIRST_PERSON.search(q))) or HUMAN.search(q):
         return {"route": "escalate", "id": None, "answer": ESCALATION_MSG, "scores": {}}
 
     faq, f = find_match(q)

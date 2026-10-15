@@ -100,6 +100,8 @@ Every response also contains the four session fields shown in the first example.
 | service | Text + "Book now" / "View details" buttons + contact card |
 | escalate | Text + contact card (a human is needed) |
 | fallback | Text + contact card (the bot doesn't know) |
+| booking | Plain text bubble. The text can contain line breaks (render with `white-space: pre-wrap`). When `contact` is not null, show the contact card too. |
+
 
 - On `service`, `escalate` and `fallback` replies, URLs and contact details appear only in `links` and `contact`. FAQ answers may mention a phone number as plain text.
 - Contact card: phone → `tel:` (remove hyphens, e.g. `tel:+9779852024365`), WhatsApp → use the value directly as the link (it is already a full URL), email → `mailto:`.
@@ -114,6 +116,14 @@ The API keeps a short-lived session per conversation so the booking assistant ca
 3. A new chat (page reload, "start over") should omit it, which starts a new session.
 4. Sessions expire after 30 minutes without messages. If the `session_id` in a response is different from the one you sent, the earlier conversation has expired or was unknown: replace the stored id, and tell the customer that the booking conversation restarted if one was in progress.
 5. Session ids are random and are not user data. Don't put personal details in them.
+
+
+### How a booking conversation goes
+1. The customer describes what they need ("I need a plumber tomorrow morning"). `state` becomes `collecting` and the assistant asks for the missing details, a few at a time.
+2. When everything the form needs is known, `state` becomes `confirming`, `needs_confirmation` is `true` and the reply is a summary. The customer answers yes, no, or what to change.
+3. After a clear yes, `state` is `ready` and `prefill` contains the values for the booking form. Fill the form, and let the customer review and submit it. **The assistant never submits or confirms a booking.** `prefill` appears in this one response only.
+4. Questions in the middle of a booking are answered and the booking continues. Refunds, complaints, urgent or safety problems and requests for a person return `route: "escalate"` with `state: "escalated"`: show the contact card.
+
 
 ### Booking fields (released with the booking assistant)
 | Field | Meaning |
@@ -184,6 +194,7 @@ docker run --rm -p 8000:8000 -e ALLOWED_ORIGINS=http://localhost:3000 homesewa-b
 **CORS:** by default only `http://localhost:3000` and `http://localhost:5173` are allowed. For staging and production, set `ALLOWED_ORIGINS` (comma-separated) to the frontend origins, e.g. `ALLOWED_ORIGINS=https://homesewa.app,https://staging.example.com`.
 
 **Sessions:** held in server memory, expire after 30 minutes idle (`SESSION_TTL_SECONDS`), capped at `MAX_SESSIONS`. Run a single worker, or use a shared store such as Redis before running several instances.
+
 
 ## Known limitations
 - English only.

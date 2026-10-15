@@ -78,7 +78,7 @@ def test_max_length_is_accepted():
 def test_import_from_other_cwd_works(monkeypatch, tmp_path):
     root = Path(__file__).resolve().parent
     monkeypatch.chdir(tmp_path)
-    for name in ["api", "router", "retriever", "service_matcher", "typo_fix", "data_loader", "booking_schema", "session_store"]:
+    for name in ["api", "router", "retriever", "service_matcher", "typo_fix", "data_loader", "booking_schema", "session_store","slot_extractor","booking_flow"]:
         sys.modules.pop(name, None)
 
     sys.path.insert(0, str(root))

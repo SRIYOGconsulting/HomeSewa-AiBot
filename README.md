@@ -41,6 +41,9 @@ Embedding model: `all-MiniLM-L6-v2` (sentence-transformers). It is downloaded on
 | `slot_extractor.py` | Reads booking details from a customer message |
 | `test_slot_extractor.py` | Extractor tests |
 | `check_dialogues.py`, `debug_service.py` | Developer scripts: check the extractor against the sample conversations, show service scores |
+| `booking_flow.py` | The booking conversation: questions, summary, confirmation, hand-over to a human |
+| `test_booking_flow.py` | Booking flow tests |
+| `check_flow.py` | Developer script: plays the sample conversations through the flow |
 
 ## Setup and run
 
