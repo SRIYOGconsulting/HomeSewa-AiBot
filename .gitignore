@@ -1,30 +1,24 @@
 # Virtual environment
 venv/
 .venv/
-env/
 
-# Python generated files
-__pycache__/
-*.py[cod]
-.pytest_cache/
-
-# Runtime and evaluation output (can contain real user questions)
-chat_log.jsonl
-chat_log_old.jsonl
-failures.json
-
-# Secrets and local config (for later, e.g. API keys)
+# Secrets and local settings
 .env
-.env.*
+
+# Logs
+logs/
+*.log
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
 
 # Editor and OS files
 .vscode/
-.idea/
 .DS_Store
 Thumbs.db
 
-# Logs and temporary files
-*.log
-*.tmp
-
-notes*
+# Evaluation run output (recreated each time you run the scripts)
+eval/failures.json
+eval/failures_before.json

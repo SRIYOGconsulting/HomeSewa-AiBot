@@ -1,0 +1,434 @@
+{
+ "today": "2026-10-12",
+ "cases": [
+  {
+   "id": "heldout_01",
+   "tag": "heldout",
+   "turns": [
+    {
+     "user": "pls send plumber friday morning to thamel. am Anita 9801234567",
+     "expect": {
+      "slots": {
+       "service_id": "plumbing",
+       "start_date": "2026-10-16",
+       "shift": "Morning",
+       "area": "Thamel",
+       "name": "Anita",
+       "phone": "9801234567"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "heldout_02",
+   "tag": "heldout",
+   "turns": [
+    {
+     "user": "our sink is blocked, can someone come day after tomorrow afternoon? Jawalakhel",
+     "expect": {
+      "slots": {
+       "service_id": "plumbing",
+       "start_date": "2026-10-14",
+       "shift": "Afternoon",
+       "area": "Jawalakhel"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "heldout_03",
+   "tag": "heldout",
+   "turns": [
+    {
+     "user": "need ac service in kalanki on 20 october night, budget below 1 lakh, name rohan 9812345670",
+     "expect": {
+      "slots": {
+       "service_id": "ac-services",
+       "start_date": "2026-10-20",
+       "shift": "Night",
+       "area": "Kalanki",
+       "budget": "Below 1 Lakh",
+       "name": "Rohan",
+       "phone": "9812345670"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "heldout_04",
+   "tag": "heldout",
+   "turns": [
+    {
+     "user": "hello i want to paint my bedroom walls, saturday, around 3 lakh, Baneshwor",
+     "expect": {
+      "slots": {
+       "service_id": "painting",
+       "start_date": "2026-10-17",
+       "budget": "Below 5 Lakh",
+       "area": "Baneshwor"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "heldout_05",
+   "tag": "heldout",
+   "turns": [
+    {
+     "user": "electrician needed urgently in patan, my phone 9845678901",
+     "expect": {
+      "slots": {
+       "service_id": "electrical-repairs",
+       "priority": "Urgent",
+       "area": "Patan",
+       "phone": "9845678901"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "heldout_06",
+   "tag": "heldout",
+   "turns": [
+    {
+     "user": "weeds everywhere in my garden, gardener tomorrow morning pls",
+     "expect": {
+      "slots": {
+       "service_id": "garden-care",
+       "start_date": "2026-10-13",
+       "shift": "Morning"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "heldout_07",
+   "tag": "heldout",
+   "turns": [
+    {
+     "user": "bathroom tiles are cracked need retiling this saturday, bouddha",
+     "expect": {
+      "slots": {
+       "service_id": "tiling",
+       "start_date": "2026-10-17",
+       "area": "Bouddha"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "heldout_08",
+   "tag": "heldout",
+   "turns": [
+    {
+     "user": "i want physiotherapy for my mom tomorrow afternoon in thamel, call 9867890123",
+     "expect": {
+      "slots": {
+       "service_id": "physiotherapy",
+       "start_date": "2026-10-13",
+       "shift": "Afternoon",
+       "area": "Thamel",
+       "phone": "9867890123"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "heldout_09",
+   "tag": "heldout",
+   "turns": [
+    {
+     "user": "deep clean my flat on 18 october morning, budget 7 lakh, Jawalakhel",
+     "expect": {
+      "slots": {
+       "service_id": "deep-cleaning",
+       "start_date": "2026-10-18",
+       "shift": "Morning",
+       "budget": "Below 10 Lakh",
+       "area": "Jawalakhel"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "heldout_10",
+   "tag": "heldout",
+   "turns": [
+    {
+     "user": "pest control, cockroaches in the kitchen, tomorrow, Kalanki, ram 9856789012 normal priority",
+     "expect": {
+      "slots": {
+       "service_id": "pest-control",
+       "start_date": "2026-10-13",
+       "area": "Kalanki",
+       "name": "Ram",
+       "phone": "9856789012",
+       "priority": "Normal"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "heldout_11",
+   "tag": "heldout",
+   "turns": [
+    {
+     "user": "carpenter to make a wardrobe, friday, Patan, budget 15 lakh",
+     "expect": {
+      "slots": {
+       "service_id": "carpentry",
+       "start_date": "2026-10-16",
+       "area": "Patan",
+       "budget": "Below 25 Lakh"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "heldout_12",
+   "tag": "heldout",
+   "turns": [
+    {
+     "user": "the tap is dripping again!! come today evening",
+     "expect": {
+      "slots": {
+       "service_id": "plumbing",
+       "start_date": "2026-10-12"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "heldout_13",
+   "tag": "heldout",
+   "turns": [
+    {
+     "user": "book handyman to fix door handle tomorrow night baneshwor",
+     "expect": {
+      "slots": {
+       "service_id": "handyman",
+       "start_date": "2026-10-13",
+       "shift": "Night",
+       "area": "Baneshwor"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "heldout_14",
+   "tag": "heldout",
+   "turns": [
+    {
+     "user": "need massage at home friday night, Thamel",
+     "expect": {
+      "slots": {
+       "start_date": "2026-10-16",
+       "shift": "Night",
+       "area": "Thamel"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "heldout_15",
+   "tag": "heldout",
+   "turns": [
+    {
+     "user": "my name is Bishal Karki and number is +977 9812312312",
+     "expect": {
+      "slots": {
+       "name": "Bishal Karki",
+       "phone": "9812312312"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "heldout_16",
+   "tag": "heldout",
+   "turns": [
+    {
+     "user": "9800011122 Sunita",
+     "expect": {
+      "slots": {
+       "name": "Sunita",
+       "phone": "9800011122"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "heldout_17",
+   "tag": "heldout",
+   "turns": [
+    {
+     "user": "budget is above 25 lakh, premium painting job, kalanki, 22 october afternoon",
+     "expect": {
+      "slots": {
+       "service_id": "painting",
+       "budget": "Above 25 Lakh",
+       "area": "Kalanki",
+       "start_date": "2026-10-22",
+       "shift": "Afternoon"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "heldout_18",
+   "tag": "heldout",
+   "turns": [
+    {
+     "user": "AC is making noise, i want it serviced tomorrow morning. location: baneshwor. I am Hari. 9841000111. normal. below 5 lakh",
+     "expect": {
+      "slots": {
+       "service_id": "ac-services",
+       "start_date": "2026-10-13",
+       "shift": "Morning",
+       "area": "Baneshwor",
+       "name": "Hari",
+       "phone": "9841000111",
+       "priority": "Normal",
+       "budget": "Below 5 Lakh"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "heldout_19",
+   "tag": "heldout",
+   "turns": [
+    {
+     "user": "plumber thursday 2pm",
+     "expect": {
+      "slots": {
+       "service_id": "plumbing",
+       "start_date": "2026-10-15"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "heldout_20",
+   "tag": "heldout",
+   "turns": [
+    {
+     "user": "light switch sparking, need electrician right now in thamel",
+     "expect": {
+      "slots": {
+       "service_id": "electrical-repairs",
+       "area": "Thamel",
+       "priority": "Urgent"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "heldout_21",
+   "tag": "heldout",
+   "turns": [
+    {
+     "user": "mason needed to fix boundary wall, 25 october, Bouddha",
+     "expect": {
+      "slots": {
+       "service_id": "masonry-repair",
+       "start_date": "2026-10-25",
+       "area": "Bouddha"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "heldout_22",
+   "tag": "heldout",
+   "turns": [
+    {
+     "user": "spa at home for my wife on saturday afternoon, Jawalakhel, budget below 1 lakh",
+     "expect": {
+      "slots": {
+       "service_id": "spa-at-home",
+       "start_date": "2026-10-17",
+       "shift": "Afternoon",
+       "area": "Jawalakhel",
+       "budget": "Below 1 Lakh"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "heldout_23",
+   "tag": "heldout",
+   "turns": [
+    {
+     "user": "gardner for lawn mowing tmrw mrng in patan",
+     "expect": {
+      "slots": {
+       "service_id": "garden-care",
+       "start_date": "2026-10-13",
+       "shift": "Morning",
+       "area": "Patan"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "heldout_24",
+   "tag": "heldout",
+   "turns": [
+    {
+     "user": "pls clean house tomorow, i am Gita, 9876543210, thamel, normal",
+     "expect": {
+      "slots": {
+       "service_id": "deep-cleaning",
+       "start_date": "2026-10-13",
+       "area": "Thamel",
+       "name": "Gita",
+       "phone": "9876543210",
+       "priority": "Normal"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "heldout_25",
+   "tag": "heldout",
+   "turns": [
+    {
+     "user": "painter 19th oct night kalanki",
+     "expect": {
+      "slots": {
+       "service_id": "painting",
+       "start_date": "2026-10-19",
+       "shift": "Night",
+       "area": "Kalanki"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

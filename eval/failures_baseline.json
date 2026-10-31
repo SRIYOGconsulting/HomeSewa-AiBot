@@ -1,0 +1,658 @@
+[
+ {
+  "query": "what if something gets damaged during service",
+  "expected": {
+   "query": "what if something gets damaged during service",
+   "route": "faq",
+   "tag": "clean"
+  },
+  "got": {
+   "route": "fallback",
+   "id": null,
+   "scores": {
+    "faq": 0.386,
+    "service": 0.476,
+    "oos": 0.455,
+    "alias_hit": false
+   }
+  }
+ },
+ {
+  "query": "help me pack and transport my things to a new apartment",
+  "expected": {
+   "query": "help me pack and transport my things to a new apartment",
+   "route": "service",
+   "tag": "indirect",
+   "id": "packing-and-moving"
+  },
+  "got": {
+   "route": "faq",
+   "id": "web-moving-tips",
+   "scores": {
+    "faq": 0.465,
+    "service": 0.665,
+    "oos": 0.389,
+    "alias_hit": false
+   }
+  }
+ },
+ {
+  "query": "need a babysitter for my child",
+  "expected": {
+   "query": "need a babysitter for my child",
+   "route": "fallback",
+   "tag": "oos"
+  },
+  "got": {
+   "route": "faq",
+   "id": "web-handyman-tasks",
+   "scores": {
+    "faq": 0.304,
+    "service": 0.35,
+    "oos": 0.285,
+    "alias_hit": false
+   }
+  }
+ },
+ {
+  "query": "what prodcts do you use",
+  "expected": {
+   "query": "what prodcts do you use",
+   "route": "faq",
+   "tag": "typo"
+  },
+  "got": {
+   "route": "fallback",
+   "id": null,
+   "scores": {
+    "faq": 0.412,
+    "service": 0.357,
+    "oos": 0.397,
+    "alias_hit": false
+   }
+  }
+ },
+ {
+  "query": "i need a maeup artist for my wedding day",
+  "expected": {
+   "query": "i need a maeup artist for my wedding day",
+   "route": "service",
+   "tag": "typo",
+   "id": "bridal-makeup"
+  },
+  "got": {
+   "route": "faq",
+   "id": "web-bridal-prep",
+   "scores": {
+    "faq": 0.663,
+    "service": 0.767,
+    "oos": 0.124,
+    "alias_hit": false
+   }
+  }
+ },
+ {
+  "query": "what products do you use",
+  "expected": {
+   "query": "what products do you use",
+   "route": "faq",
+   "tag": "clean"
+  },
+  "got": {
+   "route": "fallback",
+   "id": null,
+   "scores": {
+    "faq": 0.412,
+    "service": 0.357,
+    "oos": 0.397,
+    "alias_hit": false
+   }
+  }
+ },
+ {
+  "query": "what is the booking process",
+  "expected": {
+   "query": "what is the booking process",
+   "route": "faq",
+   "tag": "clean"
+  },
+  "got": {
+   "route": "fallback",
+   "id": null,
+   "scores": {
+    "faq": 0.528,
+    "service": 0.332,
+    "oos": 0.233,
+    "alias_hit": false
+   }
+  }
+ },
+ {
+  "query": "how do i book pls",
+  "expected": {
+   "query": "how do i book pls",
+   "route": "faq",
+   "tag": "casual"
+  },
+  "got": {
+   "route": "fallback",
+   "id": null,
+   "scores": {
+    "faq": 0.531,
+    "service": 0.224,
+    "oos": 0.244,
+    "alias_hit": false
+   }
+  }
+ },
+ {
+  "query": "my printer is jammed, can you repair it",
+  "expected": {
+   "query": "my printer is jammed, can you repair it",
+   "route": "fallback",
+   "tag": "oos"
+  },
+  "got": {
+   "route": "service",
+   "id": "painting",
+   "scores": {
+    "faq": 0.246,
+    "service": 0.692,
+    "oos": 0.413,
+    "alias_hit": true
+   }
+  }
+ },
+ {
+  "query": "planning a modern kitchen with cabinets and counters",
+  "expected": {
+   "query": "planning a modern kitchen with cabinets and counters",
+   "route": "service",
+   "tag": "indirect",
+   "id": "modular-kitchen"
+  },
+  "got": {
+   "route": "service",
+   "id": "carpentry",
+   "scores": {
+    "faq": 0.283,
+    "service": 0.844,
+    "oos": 0.224,
+    "alias_hit": true
+   }
+  }
+ },
+ {
+  "query": "do you teach cooking classes",
+  "expected": {
+   "query": "do you teach cooking classes",
+   "route": "fallback",
+   "tag": "oos"
+  },
+  "got": {
+   "route": "faq",
+   "id": "web-chef-dietary",
+   "scores": {
+    "faq": 0.424,
+    "service": 0.573,
+    "oos": 0.411,
+    "alias_hit": false
+   }
+  }
+ },
+ {
+  "query": "do you provide slaon services at home",
+  "expected": {
+   "query": "do you provide slaon services at home",
+   "route": "service",
+   "tag": "typo",
+   "id": "salon-at-home"
+  },
+  "got": {
+   "route": "faq",
+   "id": "web-same-day",
+   "scores": {
+    "faq": 0.463,
+    "service": 0.393,
+    "oos": 0.313,
+    "alias_hit": false
+   }
+  }
+ },
+ {
+  "query": "i need a makeup artist for my wedding day",
+  "expected": {
+   "query": "i need a makeup artist for my wedding day",
+   "route": "service",
+   "tag": "clean",
+   "id": "bridal-makeup"
+  },
+  "got": {
+   "route": "faq",
+   "id": "web-bridal-prep",
+   "scores": {
+    "faq": 0.663,
+    "service": 0.767,
+    "oos": 0.124,
+    "alias_hit": false
+   }
+  }
+ },
+ {
+  "query": "do you do laundry and ironing",
+  "expected": {
+   "query": "do you do laundry and ironing",
+   "route": "fallback",
+   "tag": "oos"
+  },
+  "got": {
+   "route": "faq",
+   "id": 9,
+   "scores": {
+    "faq": 0.35,
+    "service": 0.56,
+    "oos": 0.443,
+    "alias_hit": false
+   }
+  }
+ },
+ {
+  "query": "i want my whole house deep cleaned",
+  "expected": {
+   "query": "i want my whole house deep cleaned",
+   "route": "service",
+   "tag": "clean",
+   "id": "deep-cleaning"
+  },
+  "got": {
+   "route": "faq",
+   "id": "web-deep-cleaning-when",
+   "scores": {
+    "faq": 0.597,
+    "service": 0.719,
+    "oos": 0.254,
+    "alias_hit": false
+   }
+  }
+ },
+ {
+  "query": "do you bring your own supplies",
+  "expected": {
+   "query": "do you bring your own supplies",
+   "route": "faq",
+   "tag": "clean"
+  },
+  "got": {
+   "route": "fallback",
+   "id": null,
+   "scores": {
+    "faq": 0.425,
+    "service": 0.424,
+    "oos": 0.356,
+    "alias_hit": false
+   }
+  }
+ },
+ {
+  "query": "the concrete boundary wall is crumbling",
+  "expected": {
+   "query": "the concrete boundary wall is crumbling",
+   "route": "service",
+   "tag": "indirect",
+   "id": "masonry-repair"
+  },
+  "got": {
+   "route": "service",
+   "id": "drywall-repair",
+   "scores": {
+    "faq": 0.11,
+    "service": 0.533,
+    "oos": 0.155,
+    "alias_hit": false
+   }
+  }
+ },
+ {
+  "query": "someone to assemble my furniture and fix small thngs",
+  "expected": {
+   "query": "someone to assemble my furniture and fix small thngs",
+   "route": "service",
+   "tag": "typo",
+   "id": "handyman"
+  },
+  "got": {
+   "route": "faq",
+   "id": "web-handyman-tasks",
+   "scores": {
+    "faq": 0.486,
+    "service": 0.695,
+    "oos": 0.516,
+    "alias_hit": false
+   }
+  }
+ },
+ {
+  "query": "i want to make my house smrt",
+  "expected": {
+   "query": "i want to make my house smrt",
+   "route": "service",
+   "tag": "typo",
+   "id": "home-automation"
+  },
+  "got": {
+   "route": "fallback",
+   "id": null,
+   "scores": {
+    "faq": 0.228,
+    "service": 0.465,
+    "oos": 0.242,
+    "alias_hit": false
+   }
+  }
+ },
+ {
+  "query": "my door handle is loose and a shelf needs mounting",
+  "expected": {
+   "query": "my door handle is loose and a shelf needs mounting",
+   "route": "service",
+   "tag": "indirect",
+   "id": "handyman"
+  },
+  "got": {
+   "route": "fallback",
+   "id": null,
+   "scores": {
+    "faq": 0.287,
+    "service": 0.497,
+    "oos": 0.228,
+    "alias_hit": false
+   }
+  }
+ },
+ {
+  "query": "can i ordre clothes from you",
+  "expected": {
+   "query": "can i ordre clothes from you",
+   "route": "fallback",
+   "tag": "typo"
+  },
+  "got": {
+   "route": "service",
+   "id": "carpentry",
+   "scores": {
+    "faq": 0.238,
+    "service": 0.48,
+    "oos": 0.406,
+    "alias_hit": false
+   }
+  }
+ },
+ {
+  "query": "how do i schedule an appointment with homesewa",
+  "expected": {
+   "query": "how do i schedule an appointment with homesewa",
+   "route": "faq",
+   "tag": "clean"
+  },
+  "got": {
+   "route": "fallback",
+   "id": null,
+   "scores": {
+    "faq": 0.439,
+    "service": 0.354,
+    "oos": 0.146,
+    "alias_hit": false
+   }
+  }
+ },
+ {
+  "query": "need thorough cleaning of kitchen and bathrooms before guests arrive",
+  "expected": {
+   "query": "need thorough cleaning of kitchen and bathrooms before guests arrive",
+   "route": "service",
+   "tag": "indirect",
+   "id": "deep-cleaning"
+  },
+  "got": {
+   "route": "faq",
+   "id": 8,
+   "scores": {
+    "faq": 0.567,
+    "service": 0.727,
+    "oos": 0.285,
+    "alias_hit": false
+   }
+  }
+ },
+ {
+  "query": "someone to assemble my furniture and fix small things",
+  "expected": {
+   "query": "someone to assemble my furniture and fix small things",
+   "route": "service",
+   "tag": "clean",
+   "id": "handyman"
+  },
+  "got": {
+   "route": "faq",
+   "id": "web-handyman-tasks",
+   "scores": {
+    "faq": 0.526,
+    "service": 0.751,
+    "oos": 0.546,
+    "alias_hit": false
+   }
+  }
+ },
+ {
+  "query": "what sets you apart",
+  "expected": {
+   "query": "what sets you apart",
+   "route": "faq",
+   "tag": "clean"
+  },
+  "got": {
+   "route": "fallback",
+   "id": null,
+   "scores": {
+    "faq": 0.159,
+    "service": 0.298,
+    "oos": 0.156,
+    "alias_hit": false
+   }
+  }
+ },
+ {
+  "query": "i want my whole house deep cleaneed",
+  "expected": {
+   "query": "i want my whole house deep cleaneed",
+   "route": "service",
+   "tag": "typo",
+   "id": "deep-cleaning"
+  },
+  "got": {
+   "route": "faq",
+   "id": "web-combine-services",
+   "scores": {
+    "faq": 0.476,
+    "service": 0.587,
+    "oos": 0.243,
+    "alias_hit": false
+   }
+  }
+ },
+ {
+  "query": "how can i pllace an order",
+  "expected": {
+   "query": "how can i pllace an order",
+   "route": "faq",
+   "tag": "typo"
+  },
+  "got": {
+   "route": "fallback",
+   "id": null,
+   "scores": {
+    "faq": 0.207,
+    "service": 0.265,
+    "oos": 0.162,
+    "alias_hit": false
+   }
+  }
+ },
+ {
+  "query": "how to open a bank account",
+  "expected": {
+   "query": "how to open a bank account",
+   "route": "fallback",
+   "tag": "oos"
+  },
+  "got": {
+   "route": "faq",
+   "id": "policy-account-safety",
+   "scores": {
+    "faq": 0.513,
+    "service": 0.161,
+    "oos": 0.167,
+    "alias_hit": false
+   }
+  }
+ },
+ {
+  "query": "how are you different from other comppanies",
+  "expected": {
+   "query": "how are you different from other comppanies",
+   "route": "faq",
+   "tag": "typo"
+  },
+  "got": {
+   "route": "fallback",
+   "id": null,
+   "scores": {
+    "faq": 0.17,
+    "service": 0.257,
+    "oos": 0.133,
+    "alias_hit": false
+   }
+  }
+ },
+ {
+  "query": "can you wash my car",
+  "expected": {
+   "query": "can you wash my car",
+   "route": "fallback",
+   "tag": "oos"
+  },
+  "got": {
+   "route": "faq",
+   "id": 10,
+   "scores": {
+    "faq": 0.354,
+    "service": 0.41,
+    "oos": 0.342,
+    "alias_hit": false
+   }
+  }
+ },
+ {
+  "query": "how can i place an order",
+  "expected": {
+   "query": "how can i place an order",
+   "route": "faq",
+   "tag": "clean"
+  },
+  "got": {
+   "route": "fallback",
+   "id": null,
+   "scores": {
+    "faq": 0.332,
+    "service": 0.306,
+    "oos": 0.228,
+    "alias_hit": false
+   }
+  }
+ },
+ {
+  "query": "i need a lawyer",
+  "expected": {
+   "query": "i need a lawyer",
+   "route": "fallback",
+   "tag": "oos"
+  },
+  "got": {
+   "route": "escalate",
+   "id": null,
+   "scores": {}
+  }
+ },
+ {
+  "query": "do you teach cooking claasses",
+  "expected": {
+   "query": "do you teach cooking claasses",
+   "route": "fallback",
+   "tag": "typo"
+  },
+  "got": {
+   "route": "faq",
+   "id": "web-chef-dietary",
+   "scores": {
+    "faq": 0.41,
+    "service": 0.538,
+    "oos": 0.283,
+    "alias_hit": false
+   }
+  }
+ },
+ {
+  "query": "how much do you chargge",
+  "expected": {
+   "query": "how much do you chargge",
+   "route": "faq",
+   "tag": "typo"
+  },
+  "got": {
+   "route": "fallback",
+   "id": null,
+   "scores": {
+    "faq": 0.273,
+    "service": 0.206,
+    "oos": 0.203,
+    "alias_hit": false
+   }
+  }
+ },
+ {
+  "query": "how is deep cleaning diffeent from normal cleaning",
+  "expected": {
+   "query": "how is deep cleaning diffeent from normal cleaning",
+   "route": "faq",
+   "tag": "typo"
+  },
+  "got": {
+   "route": "service",
+   "id": "deep-cleaning",
+   "scores": {
+    "faq": 0.848,
+    "service": 0.961,
+    "oos": 0.066,
+    "alias_hit": true
+   }
+  }
+ },
+ {
+  "query": "where can i exchange crrency",
+  "expected": {
+   "query": "where can i exchange crrency",
+   "route": "fallback",
+   "tag": "typo"
+  },
+  "got": {
+   "route": "faq",
+   "id": 2,
+   "scores": {
+    "faq": 0.235,
+    "service": 0.369,
+    "oos": 0.244,
+    "alias_hit": false
+   }
+  }
+ }
+]

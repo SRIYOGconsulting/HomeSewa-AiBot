@@ -1,6 +1,7 @@
-from router import route
+from app.core.router import route
 
-DISCLOSURE = "Hi! I'm HomeSewa's AI assistant. I can answer questions about our services."  # use your own text
+DISCLOSURE = "Hi! I'm HomeSewa's AI assistant. I can answer questions about our services."
+
 
 def main():
     print(DISCLOSURE)
@@ -13,6 +14,7 @@ def main():
         res = route(q)
         print(f"\nBot: {res['answer']}")
         # print(res["route"], res["scores"])   # uncomment while debugging
+
 
 if __name__ == "__main__":
     main()

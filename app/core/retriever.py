@@ -2,19 +2,30 @@ import math
 import re
 
 from sentence_transformers import SentenceTransformer, util
-from data_loader import load_faq
+from app.config import (
+    DEBUG,
+    RETRIEVER_KEYWORD_TRUST as KW_TRUST,
+    RETRIEVER_KEYWORD_WEIGHT as KW_WEIGHT,
+    RETRIEVER_MODEL as MODEL_NAME,
+    RETRIEVER_OOS_MARGIN as OOS_MARGIN,
+    RETRIEVER_THRESHOLD as THRESHOLD,
+    RETRIEVER_USE_BRAND_NORM as USE_BRAND_NORM,
+    RETRIEVER_W_ANSWER as W_A,
+    RETRIEVER_W_QUESTION as W_Q,
+   )
+from app.utils.data_loader import load_faq
 FAQ = load_faq()
 
-# ---------- config ----------
-MODEL_NAME = "all-MiniLM-L6-v2"
-THRESHOLD = 0.22      # min combined score to accept an FAQ match
-KW_WEIGHT = 0.15      # weight of the IDF keyword-overlap bonus
-OOS_MARGIN = 0.05     # FAQ question-similarity must beat the best OOS anchor by this much
-W_Q, W_A = 0.5, 0.5   # question / answer embedding weights (0.5/0.5 = plain average)
+# # ---------- config ----------
+# MODEL_NAME = "all-MiniLM-L6-v2"
+# THRESHOLD = 0.22      # min combined score to accept an FAQ match
+# KW_WEIGHT = 0.15      # weight of the IDF keyword-overlap bonus
+# OOS_MARGIN = 0.05     # FAQ question-similarity must beat the best OOS anchor by this much
+# W_Q, W_A = 0.5, 0.5   # question / answer embedding weights (0.5/0.5 = plain average)
 
-USE_BRAND_NORM = True # Fix 1: replace "HomeSewa" with "your company" before encoding
-KW_TRUST = None       # Fix 2: set to e.g. 0.6 to skip the OOS guard when keyword overlap >= 0.6
-DEBUG = False         # set True to print scores for every query
+# USE_BRAND_NORM = True # replace "HomeSewa" with "your company" before encoding
+# KW_TRUST = None       # set to e.g. 0.6 to skip the OOS guard when keyword overlap >= 0.6
+# DEBUG = False         # set True to print scores for every query
 
 # Things HomeSewa genuinely does NOT offer. Do NOT add real services here
 # (plumbing, electrical, AC, spa, gardening, pest control, ...) -- those are in services.json.
@@ -28,7 +39,7 @@ OOS_ANCHORS = [
     "what is the weather today",
     "tell me a joke",
     "who is the prime minister",
-    "book a doctor consultation at a hospital",   # Fix 3: was "i need a doctor appointment"
+    "book a doctor consultation at a hospital",
 ]
 
 STOP = {

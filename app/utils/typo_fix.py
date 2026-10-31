@@ -1,14 +1,12 @@
 import json
 import re
-from pathlib import Path
 
 from rapidfuzz import process
 from rapidfuzz.distance import DamerauLevenshtein
 
-from rapidfuzz import process
-from rapidfuzz.distance import DamerauLevenshtein
-
-from data_loader import ROOT_DIR, load_faq
+from app.config import DATA_DIR, TYPO_MIN_LEN as MIN_LEN, TYPO_MIN_SIM as MIN_SIM
+from app.utils.data_loader import load_faq
+from app.core.retriever import model
 
 def _words(text):
     return re.findall(r"[a-z]+", text.lower())
@@ -17,21 +15,19 @@ def _words(text):
 KNOWN = set()
 for e in load_faq():
     KNOWN.update(_words(e["question"] + " " + e["answer"]))
-with (ROOT_DIR / "services.json").open(encoding="utf-8") as f:
+with (DATA_DIR / "services.json").open(encoding="utf-8") as f:
     for s in json.load(f)["services"]:
         KNOWN.update(_words(s["name"] + " " + s["description"] + " " + " ".join(s["aliases"])))
 
-CANDIDATES = sorted(w for w in KNOWN if len(w) >= 5)
-MIN_LEN = 5          # don't touch short words
-MIN_SIM = 0.80       # 1 edit for 5-9 letters, 2 edits for 10+ letters
-
+CANDIDATES = sorted(w for w in KNOWN if len(w) >= MIN_LEN)
+COMMON = {w for w in model.tokenizer.get_vocab() if w.isalpha()}   # real English words are left alone
 
 def fix_typos(query: str) -> str:
     parts = re.findall(r"[A-Za-z]+|[^A-Za-z]+", query)   # keep spaces/punctuation as-is
     out = []
     for p in parts:
         lw = p.lower()
-        if p.isalpha() and len(lw) >= MIN_LEN and lw not in KNOWN:
+        if p.isalpha() and len(lw) >= MIN_LEN and lw not in KNOWN and lw not in COMMON:
             m = process.extractOne(lw, CANDIDATES,
                                    scorer=DamerauLevenshtein.normalized_similarity,
                                    score_cutoff=MIN_SIM)

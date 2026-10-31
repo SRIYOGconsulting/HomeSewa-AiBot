@@ -1,16 +1,17 @@
 import re
-from retriever import find_match
-from service_matcher import match_service, CONTACT
-from typo_fix import fix_typos
+from app.config import (
+    ROUTER_ALIAS_BONUS as ALIAS_BONUS,
+    ROUTER_FAQ_OK as FAQ_OK,
+    ROUTER_MARGIN_ALIAS as MARGIN_ALIAS,
+    ROUTER_MARGIN_EMBED as MARGIN_EMBED,
+    ROUTER_OOD_MIN as OOD_MIN,
+    ROUTER_SERVICE_THRESHOLD as SERVICE_THR,
+    ROUTER_SVC_OOS_MARGIN as SVC_OOS_MARGIN,
+)
+from app.core.retriever import find_match
+from app.core.service_matcher import match_service, CONTACT
+from app.utils.typo_fix import fix_typos
 
-# --- tuned values ---
-SERVICE_THR = 0.45
-ALIAS_BONUS = 0.20
-MARGIN_ALIAS = 0.10
-MARGIN_EMBED = 0.24
-SVC_OOS_MARGIN = 0.05
-OOD_MIN = 0.45
-FAQ_OK = 0.50
 
 SLANG = {"u": "you", "ur": "your", "r": "are", "pls": "please", "plz": "please"}
 
@@ -33,9 +34,14 @@ ESCALATE = re.compile(
     r"|\b(damaged|broke|ruined|injured|hurt)\s+(my|our|me|him|her)\b",
     re.I,
 )
+HUMAN = re.compile(
+    r"\b(talk|speak|chat) (to|with) (a |an |the )?(person|human|agent|someone|representative|staff|support)\b"
+    r"|\b(real|live) (person|human|agent)\b|\bhuman agent\b", re.I)
 
 POLICY_Q = re.compile(r"\b(policy|policies|terms of service|terms and conditions)\b", re.I)
+COMPARE = re.compile(r"\b(diff\w*|versus|vs|compar\w*)\b", re.I)
 FIRST_PERSON = re.compile(r"\b(i|me|my|we|our|mine)\b", re.I)
+
 
 def clean(q: str) -> str:
     return re.sub(r"\b(u|ur|r|pls|plz)\b", lambda m: SLANG[m.group(1).lower()], q, flags=re.I)
@@ -58,7 +64,7 @@ def route(query: str) -> dict:
 
     q = fix_typos(clean(query))
 
-    if ESCALATE.search(q) and not (POLICY_Q.search(q) and not FIRST_PERSON.search(q)):
+    if (ESCALATE.search(q) and not (POLICY_Q.search(q) and not FIRST_PERSON.search(q))) or HUMAN.search(q):
         return {"route": "escalate", "id": None, "answer": ESCALATION_MSG, "scores": {}}
 
     faq, f = find_match(q)
@@ -71,7 +77,8 @@ def route(query: str) -> dict:
 
     if out_of_domain and f < max(FAQ_OK, oos):
         return {"route": "fallback", "id": None, "answer": FALLBACK, "scores": scores}
-    if not out_of_domain and s_adj >= SERVICE_THR and s_adj >= f + margin:
+    if (not out_of_domain and s_adj >= SERVICE_THR and s_adj >= f + margin
+            and not (COMPARE.search(q) and faq is not None and f >= FAQ_OK)):
         return {"route": "service", "id": svc["id"], "answer": format_service(svc), "scores": scores}
     if faq is not None:
         return {"route": "faq", "id": faq["id"], "answer": faq["answer"], "scores": scores}

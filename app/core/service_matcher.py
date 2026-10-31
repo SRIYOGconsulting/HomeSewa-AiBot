@@ -1,13 +1,12 @@
 import json
 import re
-from pathlib import Path
 
 from sentence_transformers import util
-from retriever import model          # reuse the same MiniLM instance
+from app.core.retriever import model          # reuse the same MiniLM instance
 
-ROOT_DIR = Path(__file__).resolve().parent
+from app.config import DATA_DIR
 
-with (ROOT_DIR / "services.json").open(encoding="utf-8") as f:
+with (DATA_DIR / "services.json").open(encoding="utf-8") as f:
     DATA = json.load(f)
 CONTACT = DATA["contact"]
 SERVICES = DATA["services"]
@@ -16,12 +15,21 @@ SERVICES = DATA["services"]
 NOT_OFFERED = [
     "repair my laptop or computer",
     "fix or service my car or motorbike",
+    "wash or clean my car",
     "repair my mobile phone screen",
+    "repair a printer or scanner",
     "buy or purchase furniture or electronics online",
     "sell products or goods in a shop",
     "build a website or mobile app",
     "private tutor or tuition classes",
+    "cooking classes or cooking lessons",
     "buy clothes or groceries",
+    "order clothes or fashion items",
+    "babysitting or childcare services",
+    "laundry and ironing clothes",
+    "open a bank account or get a loan",
+    "exchange currency or send money abroad",
+    "book a hotel, flight or travel tickets"
 ]
 _oos_emb = model.encode(NOT_OFFERED, normalize_embeddings=True)
 
@@ -59,3 +67,34 @@ def match_service(query: str):
         return SERVICES[best_i], per_service[best_i], True, oos
     top = max(per_service, key=per_service.get)
     return SERVICES[top], per_service[top], False, oos
+
+
+def rank_services(query: str, top: int = 3):
+    """Ranks services for a query. Returns (ranked, oos_score).
+    ranked: list of {"service", "score", "alias", "pos"}, best first.
+    alias/pos are set when an alias or the service name appears in the query (longest one wins)."""
+    q = query.lower()
+    found = {}
+    for i, t, pat in _patterns:
+        m = pat.search(q)
+        if m and (i not in found or len(t) > len(found[i][0])):
+            found[i] = (t, m.start())
+
+    qv = model.encode(query, normalize_embeddings=True)
+    sims = util.cos_sim(qv, _emb)[0].tolist()
+    per = {}
+    for sim, own in zip(sims, _owner):
+        per[own] = max(per.get(own, 0.0), sim)
+    oos = float(util.cos_sim(qv, _oos_emb)[0].max())
+
+    order = sorted(per, key=lambda i: (i in found, per[i]), reverse=True)
+    ranked = [
+        {
+            "service": SERVICES[i],
+            "score": per[i],
+            "alias": found[i][0] if i in found else None,
+            "pos": found[i][1] if i in found else None,
+        }
+        for i in order[:top]
+    ]
+    return ranked, oos

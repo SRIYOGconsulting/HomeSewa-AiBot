@@ -1878,7 +1878,7 @@
  },
  {
   "query": "i need a lawyer",
-  "route": "fallback",
+  "route": "escalate",
   "tag": "oos"
  },
  {

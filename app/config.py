@@ -1,0 +1,46 @@
+"""All tunable settings in one place. Change a number here, never inside the logic."""
+import os
+from pathlib import Path
+
+# ---------- paths ----------
+ROOT_DIR = Path(__file__).resolve().parents[1]
+DATA_DIR = ROOT_DIR / "data"
+FAQ_FILES = ["faq.json", "policies.json"]    # loaded together as one FAQ pool
+
+# ---------- general ----------
+DEBUG = os.getenv("CHATBOT_DEBUG", "0") == "1"                      # print scores for every query
+USE_LLM_EXTRACTOR = os.getenv("USE_LLM_EXTRACTOR", "0") == "1"      # switched on in the LLM step
+
+# ---------- retriever: FAQ matching ----------
+RETRIEVER_MODEL = "all-MiniLM-L6-v2"
+RETRIEVER_THRESHOLD = 0.22          # minimum combined score to accept an FAQ match
+RETRIEVER_KEYWORD_WEIGHT = 0.15     # weight of the IDF keyword-overlap bonus
+RETRIEVER_OOS_MARGIN = 0.05         # FAQ match must beat the closest off-topic anchor by this much
+RETRIEVER_W_QUESTION = 0.5          # weight of similarity to the FAQ question
+RETRIEVER_W_ANSWER = 0.5            # weight of similarity to the FAQ answer
+RETRIEVER_USE_BRAND_NORM = True     # replace "HomeSewa" with "your company" before encoding
+RETRIEVER_KEYWORD_TRUST = None      # e.g. 0.6 skips the off-topic guard when keyword overlap is that high
+
+# ---------- router ----------
+ROUTER_SERVICE_THRESHOLD = 0.45
+ROUTER_ALIAS_BONUS = 0.20
+ROUTER_MARGIN_ALIAS = 0.10
+ROUTER_MARGIN_EMBED = 0.17
+ROUTER_SVC_OOS_MARGIN = 0.05
+ROUTER_OOD_MIN = 0.45
+ROUTER_FAQ_OK = 0.50
+
+# ---------- booking: slot extractor ----------
+EXTRACTOR_MIN_SCORE = 0.45          # weaker than this: no service
+EXTRACTOR_OOD_MIN = 0.45            # out-of-scope guard, same idea as the router
+EXTRACTOR_OOS_MARGIN = 0.05
+EXTRACTOR_MARGIN = 0.06             # two services closer than this: ask the customer
+
+# ---------- booking: sessions ----------
+SESSION_TTL_SECONDS = int(os.getenv("SESSION_TTL_SECONDS", "1800"))   # 30 minutes idle
+MAX_SESSIONS = int(os.getenv("MAX_SESSIONS", "5000"))
+SESSION_PURGE_INTERVAL = 60.0       # seconds between cleanups of expired sessions
+
+# ---------- typo correction ----------
+TYPO_MIN_LEN = 5                    # don't touch short words
+TYPO_MIN_SIM = 0.80                 # 1 edit for 5-9 letters, 2 edits for 10+ letters
