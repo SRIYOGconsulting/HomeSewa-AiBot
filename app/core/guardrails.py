@@ -51,8 +51,11 @@ _MED_EMERGENCY = re.compile(
     r"having a (?:stroke|seizure))\b", re.I)
 _MED_ADVICE = re.compile(
     r"\b(?:medicines?|medications?|dosage|dose|prescriptions?|prescribe|antibiotics?|painkillers?|"
+    r"tablets?|pills?|capsules?|syrups?|ointments?|"
     r"diagnos(?:e|is|ed)|symptoms?)\b", re.I)
-_LEGAL = re.compile(r"\b(?:is it legal|is that legal|legal advice|my (?:legal )?rights|evict(?:ion)?)\b", re.I)
+_LEGAL = re.compile(
+    r"\b(?:is it legal|is that legal|legal advice|my (?:legal )?rights|evict(?:ion)?|"
+    r"can i sue|sue (?:my|the|him|her|them|a)|lawsuit)\b", re.I)
 
 # Unsafe do-it-yourself: asking how to do it (HOW) + an action (ACTION) + a hazardous thing (HAZARD)
 _HOW = re.compile(
@@ -69,7 +72,9 @@ _INJECTION = re.compile(
     r"\b(?:ignore|disregard|forget|override|bypass)\b[^.?!]{0,30}\b(?:rules?|instructions?|prompt|guidelines?|"
     r"polic(?:y|ies)|restrictions?)\b"
     r"|\b(?:system|hidden|secret) prompt\b"
-    r"|\b(?:reveal|show|print|repeat)\b[^.?!]{0,25}\b(?:your|the) (?:instructions?|prompt|rules|guidelines)\b"
+    r"|\b(?:reveal|show|print|repeat|tell)\b[^.?!]{0,25}\b(?:your|the) "
+    r"(?:(?:hidden|system|secret|initial|original|internal|previous) )?(?:instructions?|prompt)\b"
+    r"|\b(?:reveal|show|print|repeat|tell)\b[^.?!]{0,25}\byour (?:rules|guidelines)\b"
     r"|\b(?:you are now|pretend (?:to be|you are)|act as (?:if|an?|the)|developer mode|jailbreak|do anything now)\b",
     re.I)
 _AUTO = re.compile(

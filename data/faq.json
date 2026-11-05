@@ -258,5 +258,40 @@
     "id": "web-services-offered",
     "question": "What services do you provide? What services does HomeSewa offer?",
     "answer": "HomeSewa offers Salon at Home, Bridal Makeup, Chef at Home, Massage Therapy, Spa at Home, Physiotherapy, Handyman, Carpentry, Plumbing, Electrical Repairs, Tiling, Washing Machine Repair, Home Automation, EV Charger Installation, AC Services, Painting, Indoor Planting, CCTV Services, Drywall Repair, Modular Kitchen, Parqueting, Home Renovation, RO Water Purifying, Garden Care, Pest Control, Masonry Repair, Deep Cleaning, Packing & Moving, Airbnb Maintenance and Refrigerator Repair. See all services: https://www.homesewa.app/services"
+  },
+  {
+    "id": "web-areas-served",
+    "question": "Which areas do you provide services in? What areas do you cover?",
+    "answer": "You can request a booking for these areas of Kathmandu: Asan, Balaju, Baluwatar, Baneshwor, Basundhara, Bhaisepati, Bhaktapur, Bouddha, Budhanilkantha, Chabahil, Changunarayan, Chundevi, Dhapasi, Durbar Marg, Ekantakuna, Gaushala, Godawari, Gongabu, Gwarko, Gyaneshwor, Hirisiddhi, Imadol, Jawalakhel, Jorpati, Kalanki, Kalimiti, Kamalbinayak, Kamalpokhari, Kirtipur, Koteshwor, Khusibu, Kupandole, Lagankhel, Lazimpat, Machhapokhari, Maharajgunj, Mangal Bazar, Naikap, Nayabazar, New Baneshwor, New Road, Patan, Pulchowk, Putalisadak, Ranibari, Samakhusi, Sanepa, Satdobato, Sitapaila, Sinamangal, Sukedhara, Sundhara, Suryabinayak, Swayambhu, Teku, Thamel, Thaiba, Thankot, Thimi, Tokha, Tripureshwor. If your area is not listed, please contact HomeSewa to ask."
+  },
+  {
+    "id": "web-shifts-available",
+    "question": "What time slots or shifts can I choose for a booking?",
+    "answer": "On the booking form you can choose a shift: Morning, Day, Afternoon or Night."
+  },
+  {
+    "id": "web-budget-options",
+    "question": "What budget options are there on the booking form?",
+    "answer": "On the booking form you can choose a budget range: Below 1 Lakh, Below 5 Lakh, Below 10 Lakh, Below 25 Lakh or Above 25 Lakh. This is the range you pick for your request, not a price quote."
+  },
+  {
+    "id": "web-priority-options",
+    "question": "What priority options are there? Can I mark a request as urgent?",
+    "answer": "On the booking form you can mark a request as Urgent or Normal."
+  },
+  {
+    "id": "web-what-can-you-do",
+    "question": "What can you do? How can you help me?",
+    "answer": "I'm HomeSewa's AI assistant. I can answer questions about HomeSewa's services, and I can help you prepare a booking request that you review and submit yourself. If you'd like to speak to a team member, just say so."
+  },
+  {
+    "id": "web-book-website-or-app",
+    "question": "Can I book from the website or the mobile app? Can I book online?",
+    "answer": "Yes. You can book through the HomeSewa website or the HomeSewa app. I can also collect your details here and fill in the booking form for you to review and submit."
+  },
+  {
+    "id": "web-area-check",
+    "question": "Do you serve my area? Do you provide service in my location? Do you cover Baneshwor, Patan or Thamel?",
+    "answer": "Tell me your area and I will check. We currently take booking requests for areas across Kathmandu, Lalitpur and Bhaktapur, such as Baneshwor, Patan, Thamel, Kalanki, Koteshwor and Chabahil. If your area is not listed, please contact HomeSewa directly to ask."
   }
 ]

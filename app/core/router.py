@@ -16,26 +16,33 @@ from app.utils.typo_fix import fix_typos
 SLANG = {"u": "you", "ur": "your", "r": "are", "pls": "please", "plz": "please"}
 
 CONTACT_LINE = f"Phone: {CONTACT['phone']} | WhatsApp: {CONTACT['whatsapp']} | Email: {CONTACT['email']}"
-FALLBACK = "I'm not sure about that. Please contact HomeSewa directly:\n" + CONTACT_LINE
+FALLBACK = ("I'm not sure about that. Could you rephrase it, or contact HomeSewa directly:\n" + CONTACT_LINE)
+UNCLEAR_MSG = ("I didn't quite catch that. Please give me clear instructions: ask about a service, "
+               "or tell me what you need, for example \"I need a plumber tomorrow morning\".")
 ESCALATION_MSG = "This needs a member of the HomeSewa team. Please contact them directly:\n" + CONTACT_LINE
 GREETING_MSG = "Hello! I'm HomeSewa's AI assistant. Ask me about our services or common questions."
 THANKS_MSG = "You're welcome! Is there anything else I can help with?"
 
 GREETING = re.compile(r"^\s*(hi+|hello+|hey+|namaste|good (morning|afternoon|evening))\W*$", re.I)
 THANKS = re.compile(r"^\s*(thanks?|thank you|thx|ok thanks)\W*$", re.I)
+VAGUE = re.compile(
+    r"^\W*(?:(?:ok+(?:ay)?|k|oh+|ah+|hmm+|hm+|huh|what|wat|yes|yeah|yep|yup|no|nope|nah|sure|fine|cool|nice|"
+    r"lol|haha+|alright|right|um+|uh+)\W*)+$", re.I)
 
 # Complaints, money disputes, safety issues, and account actions -> always a human.
 # Hypothetical questions ("what if something gets damaged") deliberately do NOT match.
 ESCALATE = re.compile(
     r"\b(refund|money back|charged twice|double charged|overcharged|dispute|fraud|scam|"
     r"unsafe|harass\w*|theft|stole\w*|lawyer|legal action|sue|court|"
+    r"(?<!submit a )(?<!file a )(?<!lodge a )complain\w*|not happy|unhappy|dissatisfied|disappointed|(?:bad|poor|terrible|awful) service|"
     r"reschedul\w*|payment (status|failed|pending)|order status)\b"
     r"|\bcancel\w* (my|the) (booking|order)\b"
     r"|\b(damaged|broke|ruined|injured|hurt)\s+(my|our|me|him|her)\b",
     re.I,
 )
 HUMAN = re.compile(
-    r"\b(talk|speak|chat) (to|with) (a |an |the )?(person|human|agent|someone|representative|staff|support)\b"
+    r"\b(talk|speak|chat) (to|with) (a |an |the )?(customer )?(person|human|agent|someone|representative|staff|support|service|care)\b"
+    r"|\b(connect|transfer|put) me (to|with|through to) (a |an |the )?(customer )?(person|human|agent|someone|representative|staff|support|service|care)\b"
     r"|\b(real|live) (person|human|agent)\b|\bhuman agent\b", re.I)
 
 POLICY_Q = re.compile(r"\b(policy|policies|terms of service|terms and conditions)\b", re.I)
@@ -61,7 +68,8 @@ def route(query: str) -> dict:
         return {"route": "greeting", "id": None, "answer": GREETING_MSG, "scores": {}}
     if THANKS.match(query):
         return {"route": "greeting", "id": None, "answer": THANKS_MSG, "scores": {}}
-
+    if VAGUE.match(query) or not re.search(r"[a-z]{2,}", query, re.I):
+        return {"route": "fallback", "id": None, "answer": UNCLEAR_MSG, "scores": {}}
     q = fix_typos(clean(query))
 
     if (ESCALATE.search(q) and not (POLICY_Q.search(q) and not FIRST_PERSON.search(q))) or HUMAN.search(q):

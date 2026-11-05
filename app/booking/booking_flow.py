@@ -26,11 +26,14 @@ def _or(options) -> str:
 
 # ---------- what the bot says ----------
 INTRO = "Sure, I'll help you prepare a booking request. You'll review and submit the form yourself.\n\n"
+
 READY = ("Done. I've filled in the booking form with these details. Please review it and press Submit yourself: "
          "nothing is booked until you do. HomeSewa will then match a professional based on your service "
          "requirements. You can also add photos in the form.")
+
 URGENT_TEXT = ("This sounds urgent. Please call the HomeSewa team right away using the contact details below. "
                "If anyone is in danger, contact your local emergency services first.")
+
 AI_ANSWER = ("I'm HomeSewa's AI assistant, not a person. I can answer questions about HomeSewa's services and "
              "help you prepare a booking request. If you'd like to speak to a team member, just say so.")
 
@@ -53,28 +56,89 @@ _RISK = re.compile(
     r"\b(flood(?:ing|ed)?|burst|gas leak|smells? (?:of|like) gas|on fire|fire|smoke|sparks?|sparking|"
     r"electric shock|electrocuted|shocked|exposed wires?|burning smell|"
     r"ceiling (?:is )?(?:falling|collapsing|collapsed))\b", re.I)
+
 _AI_Q = re.compile(
     r"\b(?:are|r)\s+(?:you|u)\s+(?:a\s+|an\s+)?(?:real\s+)?(?:human|person|robot|bot|ai|machine)\b"
     r"|\bis this (?:a )?(?:bot|robot|ai|human|real person)\b", re.I)
+
 _W = (r"(?:yes|yeah|yep|yup|ok|okay|sure|confirm|confirmed|correct|right|haan|hajur|please|go ahead|do it|"
       r"looks good|that'?s (?:right|correct)|fill (?:it )?in|thanks|thank you)")
+
 _YES = re.compile(
-    rf"^(?=.*\b(?:yes|yeah|yep|yup|ok|okay|sure|confirm|confirmed|correct|haan|hajur|go ahead|looks good)\b)"
+    rf"^(?=.*\b(?:yes|yeah|yep|yup|ok|okay|sure|confirm|confirmed|correct|right|haan|hajur|go ahead|looks good)\b)"
     rf"\s*{_W}(?:[\s,.!]+{_W})*[\s.!]*$", re.I)
+
 _NO = re.compile(r"^\s*(?:no|nope|nah|wrong|incorrect|not (?:right|correct))\b", re.I)
-_CANCEL = re.compile(r"\b(?:cancel|never\s?mind|forget it|stop|don'?t book|do not book|start over)\b", re.I)
+
+_CANCEL = re.compile(
+    r"\b(?:cancel|never\s?mind|forget it|stop|don'?t book|do not book|start over|"
+    r"(?:don'?t|do not|no longer|not)\s+(?:want|wish|need|like|going)\s+(?:to\s+)?(?:book|continue|proceed|go ahead)|"
+    r"changed my mind|maybe later|some other time|leave it|skip it|not interested)\b"
+    r"|^\s*(?:no thanks|not (?:right )?now)\W*$", re.I)
+
+_STOP = re.compile(
+    r"(?:don'?t|do not|no longer|not)\s+(?:want|wish|need|like|going)\s+(?:to\s+)?(?:book|continue|proceed|go ahead)"
+    r"|(?:don'?t|do not)\s+need\s+(?:any\s+)?(?:services?|help)"
+    r"|(?:clear|reset|delete|remove|erase)\s+(?:the |my |this |it |all )?(?:form|booking|request|details|everything|data)\b"
+    r"|changed my mind|maybe later|some other time|not interested|^\s*(?:no thanks|not (?:right )?now)\W*$", re.I)
+
+_FILL_FORM = re.compile(r"\b(?:fill|submit|prefill)\b.*\bform\b", re.I)
+
+_CONTINUE = re.compile(
+    r"^\W*(?:(?:ok(?:ay)?|yes|so|please|let'?s|lets)[\s,]+)*(?:continue|resume|go on|carry on|proceed)\b", re.I)
+
+_START_BOOKING = re.compile(
+    r"\b(?:(?:start|begin|continue|resume|make|proceed with)\s+(?:the |a |my |with the |with a |new |another )?(?:booking|book)"
+    r"|(?:i|we)\s+(?:want|wish)\s+to\s+book|(?:i'?d|i would|we would)\s+like\s+to\s+book|book (?:a |the )?service"
+    r"|new booking|book now|let'?s book|lets book)\b", re.I)
+
+_CLEAR_FORM = re.compile(
+    r"\b(?:clear|reset|delete|remove|erase)\s+(?:the |my |this |it |all )?(?:form|booking|request|details|everything)\b", re.I)
+
 _SWITCH = re.compile(r"\b(?:instead|actually|change (?:the )?service|switch|rather)\b", re.I)
+
 _QUESTION = re.compile(
     r"^\s*(?:do|does|did|is|are|can you|could you|will you|would you|what|whats|how|which|where|when|why|who)\b", re.I)
+
 _INFO = re.compile(
     r"\b(?:how much|price|prices|cost|costs|rate|rates|charges?|fee|fees|to know|information|details|tell me about)\b", re.I)
+
 _BOOK_VERB = re.compile(
     r"\b(?:book|booking|schedule|arrange|appointment|hire|i need|i want|i'd like|i would like|need an?|want an?|"
     r"looking for|can someone|could someone|someone to|send (?:a|an|someone)|get (?:a|an))\b", re.I)
 
 
+_COMPARE = re.compile(r"\b(?:different|difference|differ|versus|vs|compare|better than)\b", re.I)
+
+_OFFER_Q = re.compile(r"^\W*(?:do|does|can|could|is|are)\s+(?:you|we|it|they)\s+(?:offer|provide|have|do)\b", re.I)
+
+_FILLER = re.compile(
+    r"^(?:ok(?:ay)?|hi|hello|hey|please|so|yes|can i|could i|may i|i want to|i would like to|i'd like to|"
+    r"i wish to|we want to|let'?s|lets)\b[\s,]*", re.I)
+
+_GENERIC = {"book", "book now", "book a service", "book service", "book an appointment", "book appointment",
+            "make a booking", "make a new booking", "start a booking", "start booking", "new booking",
+            "continue with the booking", "continue the booking", "continue booking", "resume the booking",
+            "resume booking", "book something"}
+
+
+def _generic_booking(text: str) -> bool:
+    """'book a service', 'i want to make a booking': the customer wants to book but has not said what."""
+    t = re.sub(r"[^a-z' ]+", " ", text.lower())
+    t = re.sub(r"\s+", " ", t).strip()
+    t = re.sub(r"\s+(?:please|pls|plz)$", "", t)
+    while True:
+        u = _FILLER.sub("", t).strip()
+        if u == t:
+            break
+        t = u
+    return t in _GENERIC
+
+
 def _wants_booking(text: str, ex) -> bool:
     """A booking starts only when a service is named and the message sounds like a request."""
+    if (_COMPARE.search(text) or _OFFER_Q.match(text)) and not _BOOK_VERB.search(text):
+        return False
     if not ("service_id" in ex.slots or ex.issues.get("service_id") == "ambiguous"):
         return False
     if _INFO.search(text):
@@ -250,18 +314,34 @@ def handle(session, text: str, today: date, route_fn: Callable[[str], dict]) -> 
     has_input = bool(ex.slots or ex.issues)
 
     if not active:
+        if _generic_booking(text):                    # wants to book but named no service: ask which one
+            session.draft, session.queued = BookingDraft(), ()
+            session.state, session.asking = "collecting", ()
+            return _ask(session, INTRO)
         if not _wants_booking(text, ex):
-            return res                                # an ordinary question: the V1 answer
+            if _FILL_FORM.search(text) or (
+                    _START_BOOKING.search(text) and not _QUESTION.search(text) and not _INFO.search(text)):
+                session.draft, session.queued = BookingDraft(), ()
+                session.state, session.asking = "collecting", ()
+                return _ask(session, INTRO)           # no service named yet: ask which one
+            if _CLEAR_FORM.search(text):
+                return _reply("There is no booking in progress right now. "
+                              "If you'd like to book a service, just tell me which one.")
+            return res                                # an ordinary question: the router's answer
         session.draft, session.queued = BookingDraft(), ()
         session.state, session.asking = "collecting", ()
         intro = INTRO
     else:
         intro = ""
-        if _CANCEL.search(text) and not has_input:
+        if _STOP.search(text) or (_CANCEL.search(text) and not has_input):
             session.draft, session.queued = BookingDraft(), ()
             session.state, session.asking = "cancelled", ()
             return _reply("No problem, I've cleared this booking request. "
                           "Tell me whenever you'd like to start another one.")
+        if _FILL_FORM.search(text) and not has_input:
+            if session.state == "confirming":
+                return _ready(session)
+            return _reply("I can fill in the booking form as soon as I have the details. " + _resume(session))
         if session.state == "confirming" and not has_input:
             if _YES.match(text):
                 return _ready(session)
@@ -269,6 +349,8 @@ def handle(session, text: str, today: date, route_fn: Callable[[str], dict]) -> 
                 session.asking = ()
                 return _reply("No problem. What would you like to change: the service, date, shift, area, "
                               "name, phone, priority or budget?")
+        if _CONTINUE.search(text) and not has_input:
+            return _reply(_resume(session))
         if not strong and (_QUESTION.search(text) or not has_input):
             return _interrupt(session, res)
 
