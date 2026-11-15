@@ -2,10 +2,14 @@
 import os
 from pathlib import Path
 
+from dotenv import load_dotenv
+
 # ---------- paths ----------
 ROOT_DIR = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT_DIR / "data"
 FAQ_FILES = ["faq.json", "policies.json"]    # loaded together as one FAQ pool
+
+load_dotenv(ROOT_DIR / ".env")               # reads the .env file if there is one; real environment variables win
 
 # ---------- general ----------
 DEBUG = os.getenv("CHATBOT_DEBUG", "0") == "1"                      # print scores for every query
@@ -44,3 +48,12 @@ SESSION_PURGE_INTERVAL = 60.0       # seconds between cleanups of expired sessio
 # ---------- typo correction ----------
 TYPO_MIN_LEN = 5                    # don't touch short words
 TYPO_MIN_SIM = 0.80                 # 1 edit for 5-9 letters, 2 edits for 10+ letters
+
+# ---------- API ----------
+CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:3000,http://localhost:5173").split(",")
+                if o.strip()]                                       # websites allowed to call the API
+RATE_LIMIT = os.getenv("RATE_LIMIT", "30/minute")                   # per IP address
+MAX_MESSAGE_CHARS = int(os.getenv("MAX_MESSAGE_CHARS", "500"))
+LOG_DIR = Path(os.getenv("LOG_DIR", str(ROOT_DIR / "logs")))
+LOG_RETENTION_DAYS = int(os.getenv("LOG_RETENTION_DAYS", "90"))
+LOG_TEXT = os.getenv("LOG_TEXT", "0") == "1"                        # keep (masked) message text in the logs

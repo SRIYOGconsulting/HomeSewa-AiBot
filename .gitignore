@@ -22,3 +22,6 @@ Thumbs.db
 # Evaluation run output (recreated each time you run the scripts)
 eval/failures.json
 eval/failures_before.json
+
+chatbot.zip
+logs/
