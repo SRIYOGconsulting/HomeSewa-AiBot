@@ -16,7 +16,6 @@ EXAMPLES = [
     "What services do you offer?",
     "How is deep cleaning different from normal cleaning?",
     "I need a plumber tomorrow morning in Baneshwor, my name is Sita, 9800000000, urgent, below 1 lakh",
-    "yes",
     "I want a refund",
     "Which tablet is good for fever?",
     "Are you a human?",
