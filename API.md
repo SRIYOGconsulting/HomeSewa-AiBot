@@ -38,6 +38,19 @@ Response:
 
 Clears the conversation and any booking draft. Returns `204`. Use it when the customer closes or resets the chat.
 
+### `POST /bookings/submitted`
+
+Called by HomeSewa's own server (never by the browser) when a customer submits a form that the chatbot filled in. It lets the booking be traced back to the chat.
+
+Header: `X-API-Key: <the secret>`. Body:
+
+| Field | Type | Notes |
+|---|---|---|
+| `session_id` | string, required | The `session_id` of the chat that filled the form. |
+| `booking_id` | string, optional | HomeSewa's own reference for the booking. |
+
+Returns `{"ok": true}`. Returns `401` for a wrong key and `503` if no key is configured.
+
 ## Booking states
 
 | `state` | Meaning | What the website does |
@@ -155,5 +168,5 @@ async function send(message) {
 - **Sessions are in memory.** If the service restarts, open bookings are lost, and only one running copy is supported.
 - **CORS:** only the websites listed in `CORS_ORIGINS` can call the API from a browser. Tell the backend owner the production website address.
 - **Behind a proxy or load balancer,** the rate limit sees the proxy's address unless the proxy forwards the real client address.
-- **Logs** hold the route, state and timing of each message, not the text, and are deleted after 90 days.
+- **Logs:** the chat log holds the route, state and timing of each message, not the text, and is deleted after 90 days. A separate booking log holds the details of each form the chatbot filled in, including the customer's name and phone unless `BOOKING_LOG_CONTACT=0`, and is kept for 365 days.
 - **English only.**

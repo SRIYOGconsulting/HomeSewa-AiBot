@@ -9,7 +9,7 @@ An English-language chatbot for HomeSewa. It answers customer questions about Ho
 - **Refuses what it must.** Medical, legal and unsafe do-it-yourself advice, prompt-injection attempts, and card, ID or password details.
 - **Prepares bookings.** Over several messages it collects service, date, shift, area, name, phone, priority and budget, shows a summary, and returns the form data only after the customer says yes.
 - **Says it is an AI.** Logs contain no message text by default.
-
+- **Keeps a booking log.** Each time the chatbot fills in a booking form it records the booking details and, if enabled, the customer's name and phone. When the website reports that the customer submitted the form, that is logged too.
 It does not take payments, quote prices it does not know, or understand Nepali (English only).
 
 ## Run it
@@ -22,6 +22,7 @@ venv\Scripts\activate
 pip install -r requirements.txt
 copy .env.example .env
 uvicorn app.api:app --reload
+streamlit run demo.py                            (browser demo)
 ```
 
 Open http://127.0.0.1:8000/docs to try the API in the browser. The first start takes a few seconds while the language model loads.
@@ -51,6 +52,9 @@ Settings live in `app/config.py`. The ones that change between machines can be s
 | `LOG_TEXT` | `0` | `1` also logs the message, with digits and e-mail addresses masked. |
 | `USE_LLM_EXTRACTOR` | `0` | Optional language-model helper for messy booking messages. Needs a GPU server or paid API, so it is off. |
 | `CHATBOT_DEBUG` | `0` | `1` prints scores for every query. |
+| `BOOKING_LOG_CONTACT` | `1` | `1` keeps the customer's name and phone in the booking log. `0` leaves them out. |
+| `BOOKING_LOG_RETENTION_DAYS` | `365` | Booking log files older than this are deleted when the service starts. |
+| `BOOKING_API_KEY` | empty | Secret that HomeSewa's server sends to `/bookings/submitted`. Empty switches that endpoint off. |
 
 ## Tests and checks
 
@@ -60,22 +64,24 @@ python -m scripts.evaluate                       # accuracy on 400 questions
 python -m scripts.check_flow                     # whole booking conversations
 python -m scripts.check_flow chat_phrases.json   # the large phrase test
 python -m scripts.check_dialogues                # slot reading on sample conversations
+python -m scripts.booking_report                 # bookings the chatbot prepared, and which were submitted
 ```
 
 ## Project layout
 
 ```
 app/
-  api.py              the web service (/chat, /health, /sessions)
-  chat_log.py         chat logs and their 90-day cleanup
+  api.py              the web service (/chat, /health, /sessions, /bookings/submitted)
+  chat_log.py         chat and booking logs and their cleanup
   config.py           every setting
   core/               retriever, service matcher, router, guardrails
   booking/            booking schema, slot extractor, sessions, booking flow
   utils/              typo correction, data loading
 data/                 faq.json, policies.json, services.json, form_options.json
 eval/                 test questions and conversations
-scripts/              evaluation and terminal tools
+scripts/              evaluation, terminal tools and the booking report
 tests/                automated tests
+demo.py               browser demo (streamlit run demo.py)
 ```
 
 ## How a message is handled

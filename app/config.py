@@ -57,3 +57,8 @@ MAX_MESSAGE_CHARS = int(os.getenv("MAX_MESSAGE_CHARS", "500"))
 LOG_DIR = Path(os.getenv("LOG_DIR", str(ROOT_DIR / "logs")))
 LOG_RETENTION_DAYS = int(os.getenv("LOG_RETENTION_DAYS", "90"))
 LOG_TEXT = os.getenv("LOG_TEXT", "0") == "1"                        # keep (masked) message text in the logs
+
+# ---------- booking log: which bookings were prepared through the chatbot ----------
+BOOKING_LOG_CONTACT = os.getenv("BOOKING_LOG_CONTACT", "1") == "1"   # keep the customer's name and phone in it
+BOOKING_LOG_RETENTION_DAYS = int(os.getenv("BOOKING_LOG_RETENTION_DAYS", "365"))
+BOOKING_API_KEY = os.getenv("BOOKING_API_KEY", "")                    # secret the website's server sends; empty = off

@@ -3,11 +3,12 @@
 Run:  uvicorn app.api:app --reload      (then open http://127.0.0.1:8000/docs)
 """
 import logging
+import secrets
 import time
 from contextlib import asynccontextmanager
 from typing import Optional
 
-from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi import FastAPI, Header, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, field_validator
 from slowapi import Limiter, _rate_limit_exceeded_handler
@@ -17,7 +18,7 @@ from slowapi.util import get_remote_address
 from app import config
 from app.booking.booking_flow import handle, nepal_today
 from app.booking.session_store import SessionStore
-from app.chat_log import log_chat, purge_old_logs
+from app.chat_log import log_booking, log_chat, purge_old_logs
 from app.core.router import route
 
 log = logging.getLogger("chatbot.api")
@@ -85,6 +86,8 @@ def chat(request: Request, body: ChatRequest):
         log.exception("chat failed")
         raise HTTPException(status_code=500, detail="Something went wrong. Please try again.")
     log_chat(session.id, body.message, reply, state, round((time.perf_counter() - started) * 1000))
+    if state == "ready" and prefill:                   # the chatbot has just filled in a booking form
+        log_booking("prefilled", session.id, prefill)
     return ChatResponse(session_id=session.id, answer=reply["answer"], route=reply["route"], id=reply.get("id"),
                         state=state, prefill=prefill, contact=bool(reply.get("contact")),
                         guardrail=reply.get("guardrail"))
@@ -95,3 +98,20 @@ def end_session(session_id: str):
     """Clears a customer's booking draft, for example when the website's chat is closed or reset."""
     store.delete(session_id)
     return Response(status_code=204)
+
+
+class BookingSubmitted(BaseModel):
+    session_id: str = Field(..., max_length=100, description="The session_id of the chat that filled the form.")
+    booking_id: Optional[str] = Field(None, max_length=100, description="HomeSewa's own reference for the booking.")
+
+
+@app.post("/bookings/submitted")
+def booking_submitted(body: BookingSubmitted, x_api_key: Optional[str] = Header(None)):
+    """Called by HomeSewa's own server (never by the browser) when a customer submits a form that the chatbot filled.
+    It only adds a line to the booking log, so the booking can be traced back to the chat."""
+    if not config.BOOKING_API_KEY:
+        raise HTTPException(status_code=503, detail="Booking confirmation is not switched on.")
+    if not x_api_key or not secrets.compare_digest(x_api_key.encode(), config.BOOKING_API_KEY.encode()):
+        raise HTTPException(status_code=401, detail="Invalid API key.")
+    log_booking("submitted", body.session_id, booking_id=body.booking_id)
+    return {"ok": True}
