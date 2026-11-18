@@ -25,3 +25,5 @@ eval/failures_before.json
 
 chatbot.zip
 logs/
+
+eval/voice/audio/
