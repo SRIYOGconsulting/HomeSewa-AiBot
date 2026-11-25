@@ -1,0 +1,56 @@
+id,type,text
+p01,booking,i need a plumber tomorrow morning in baneshwor
+p02,booking,i want to book deep cleaning on friday
+p03,booking,can you send an electrician to thamel this afternoon
+p04,booking,i need an ac repair in kalanki as soon as possible
+p05,booking,please book a pest control service for saturday morning
+p06,booking,i want to hire a painter for my flat in patan
+p07,booking,my kitchen sink is leaking and i need help today
+p08,booking,i need a house cleaning service next monday in koteshwor
+p09,booking,can someone fix my washing machine on sunday
+p10,booking,i would like to book a gardener for the weekend
+p11,booking,i need a carpenter in chabahil on wednesday
+p12,booking,book a salon at home for tomorrow evening
+p13,booking,"my geyser is not working, please send a technician"
+p14,booking,i need the service urgently and my budget is below one lakh
+p15,booking,i want to change the date to thursday
+p16,question,what services do you offer
+p17,question,how does the booking process work
+p18,question,how much does plumbing cost
+p19,question,do you provide services in lalitpur
+p20,question,what is your refund policy
+p21,question,how can i contact homesewa
+p22,question,are your professionals verified
+p23,question,what happens if something is damaged during the service
+p24,question,can i cancel my booking
+p25,question,how do i pay for the service
+p26,name_phone,my name is sita sharma and my number is 9801234567
+p27,name_phone,"this is ram thapa, my phone number is 9851012345"
+p28,name_phone,you can call me hari on 9841234567
+p29,name_phone,my name is anita and my number is 9812345678
+p30,name_phone,"i am gita rai, contact me on 9867890123"
+p31,name_phone,my number is 9876543210
+p32,area,baneshwor
+p33,area,thamel
+p34,area,kalanki
+p35,area,koteshwor
+p36,area,i live near boudha
+p37,other,yes please go ahead
+p38,other,no i want to change the area
+p39,other,i want to talk to a person
+p40,other,i want to make a complaint
+p41,heldout,i need a plumber in kirtipur tomorrow morning
+p42,heldout,please send an electrician to balaju this evening
+p43,heldout,i live in satdobato and need a house cleaning service
+p44,heldout,can you come to jawalakhel on friday for pest control
+p45,heldout,i want to book a painter in budhanilkantha
+p46,heldout,my ceiling fan is making noise in maitidevi
+p47,heldout,i need sofa cleaning in lazimpat on sunday
+p48,heldout,please clean my water tank in gongabu
+p49,heldout,my inverter is not working in kalimati
+p50,heldout,i need a carpenter in bhaisepati next week
+p51,heldout,can you service my air conditioner in imadol
+p52,heldout,i need mattress cleaning in suryabinayak
+p53,control,i want to cancel my booking for tomorrow
+p54,control,what time will the technician arrive
+p55,control,how long does the cleaning take

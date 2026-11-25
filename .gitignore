@@ -3,7 +3,6 @@ venv/
 .venv/
 
 # Secrets and local settings
-.env
 
 # Logs
 logs/
@@ -15,7 +14,6 @@ __pycache__/
 .pytest_cache/
 
 # Editor and OS files
-.vscode/
 .DS_Store
 Thumbs.db
 
@@ -27,3 +25,7 @@ chatbot.zip
 logs/
 
 eval/voice/audio/
+
+eval/voice/results/
+config.bat
+node_modules
