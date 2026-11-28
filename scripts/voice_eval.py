@@ -7,6 +7,7 @@ Run:  python -m scripts.voice_eval                                   (base.en, a
       python -m scripts.voice_eval --models tiny.en base.en small.en
       python -m scripts.voice_eval --speakers s1
       python -m scripts.voice_eval --vocab none prompt hotwords both     (try giving the model HomeSewa's words)
+      python -m scripts.voice_eval --models small.en --vocab prompt --clean   (also apply the app's text clean-up)
 Results are also saved as eval\voice\results\<model>-<vocab>.csv, one line per clip.
 
 --vocab options:  none      no help (the baseline)
@@ -21,24 +22,20 @@ import statistics
 import time
 from pathlib import Path
 
+from app.voice.postprocess import clean
+from app.voice.vocabulary import AREA_WORDS, HOTWORDS, PROMPT_TEXT, SERVICE_WORDS   # noqa: F401  (the word lists live in the app)
+
 VOICE_DIR = Path(__file__).resolve().parents[1] / "eval" / "voice"
 AUDIO_DIR = VOICE_DIR / "audio"
 RESULTS_DIR = VOICE_DIR / "results"
 PHRASES = VOICE_DIR / "phrases.csv"
 
-# Places the scoring checks for. The last twelve are NOT in the model's word list (AREA_WORDS below),
+# Places the scoring checks for. The last twelve are NOT in the model's word list (AREA_WORDS in app/voice/vocabulary.py),
 # so they show whether the word list helps only with the words it contains.
 AREAS = ("baneshwor", "thamel", "kalanki", "koteshwor", "chabahil", "patan", "lalitpur", "boudha",
          "kirtipur", "balaju", "satdobato", "jawalakhel", "budhanilkantha", "maitidevi", "lazimpat",
          "gongabu", "kalimati", "bhaisepati", "imadol", "suryabinayak")
 CLIP = re.compile(r"^(?P<speaker>[a-z0-9]+)_(?P<phrase>p\d{2})\.(?:m4a|wav|mp3|ogg|webm|flac)$", re.I)
-# HomeSewa's own words. Edit these two lists: they are what the model is helped with.
-AREA_WORDS = ["Baneshwor", "Thamel", "Kalanki", "Koteshwor", "Chabahil", "Patan", "Lalitpur", "Bhaktapur", "Boudha"]
-SERVICE_WORDS = ["plumber", "electrician", "geyser", "pest control", "deep cleaning", "air conditioner",
-                 "washing machine", "salon at home", "carpenter", "painter", "gardener"]
-PROMPT_TEXT = ("HomeSewa home services in Kathmandu. Services: " + ", ".join(SERVICE_WORDS) +
-               ". Areas: " + ", ".join(AREA_WORDS) + ".")
-HOTWORDS = ", ".join(AREA_WORDS + SERVICE_WORDS)
 VOCAB_CHOICES = ("none", "prompt", "hotwords", "both")
 NUMBER_WORDS = {str(v): k for k, v in {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
                                        "six": 6, "seven": 7, "eight": 8, "nine": 9}.items()}
@@ -166,7 +163,7 @@ def report(model_name: str, rows: list, vocab: str = "none") -> None:
 
 
 def summary_line(model_name: str, vocab: str, rows: list) -> str:
-    return (f"{model_name:9} {vocab:9} {rate(rows):>7} {count(rows, 'exact'):>8} {count(rows, 'number_ok'):>8} "
+    return (f"{model_name:9} {vocab:14} {rate(rows):>7} {count(rows, 'exact'):>8} {count(rows, 'number_ok'):>8} "
             f"{count(rows, 'places_ok'):>8} {statistics.mean(r['seconds'] for r in rows):>6.1f} s")
 
 
@@ -187,6 +184,7 @@ def main() -> None:
     parser.add_argument("--models", nargs="+", default=["base.en"])
     parser.add_argument("--speakers", nargs="+", default=None, help="for example: s1 s2")
     parser.add_argument("--vocab", nargs="+", default=["none"], choices=VOCAB_CHOICES)
+    parser.add_argument("--clean", action="store_true", help="apply app/voice/postprocess.py to what the model wrote")
     args = parser.parse_args()
 
     clips = find_clips(speakers=[s.lower() for s in args.speakers] if args.speakers else None)
@@ -200,18 +198,20 @@ def main() -> None:
         model = WhisperModel(name, device="cpu", compute_type="int8")
         for vocab in args.vocab:
             options = vocab_options(vocab)
+            label = vocab + ("+clean" if args.clean else "")
 
             def transcribe(path):
                 segments, _ = model.transcribe(str(path), language="en", beam_size=5, vad_filter=True, **options)
-                return " ".join(s.text.strip() for s in segments)
+                text = " ".join(s.text.strip() for s in segments)
+                return clean(text) if args.clean else text
 
-            rows = evaluate(name, clips, phrases, transcribe, vocab)
-            report(name, rows, vocab)
-            print(f"saved: {save(name, rows, vocab)}")
-            lines.append(summary_line(name, vocab, rows))
+            rows = evaluate(name, clips, phrases, transcribe, label)
+            report(name, rows, label)
+            print(f"saved: {save(name, rows, label)}")
+            lines.append(summary_line(name, label, rows))
 
     print("\n=== Summary ===")
-    print(f"{'model':9} {'vocab':9} {'WER':>7} {'exact':>8} {'numbers':>8} {'places':>8} {'time':>8}")
+    print(f"{'model':9} {'vocab':14} {'WER':>7} {'exact':>8} {'numbers':>8} {'places':>8} {'time':>8}")
     print("\n".join(lines))
 
 

@@ -20,6 +20,8 @@ from app.booking.booking_flow import handle, nepal_today
 from app.booking.session_store import SessionStore
 from app.chat_log import log_booking, log_chat, purge_old_logs
 from app.core.router import route
+from app.voice import transcriber
+from app.voice.routes import router as voice_router
 
 log = logging.getLogger("chatbot.api")
 store = SessionStore()
@@ -30,6 +32,10 @@ limiter = Limiter(key_func=get_remote_address)
 async def lifespan(app: FastAPI):
     purge_old_logs()                                   # delete logs older than the retention period
     route("what services do you offer")                # load the model now, not on the first customer's message
+    try:
+        transcriber.warm_up()                          # load the speech model now too
+    except Exception:
+        log.exception("speech model could not be loaded; /transcribe will retry on first use")
     yield
 
 
@@ -39,7 +45,8 @@ app = FastAPI(title="HomeSewa Chatbot API", version="1.0.0", lifespan=lifespan,
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 app.add_middleware(CORSMiddleware, allow_origins=config.CORS_ORIGINS,
-                   allow_methods=["GET", "POST", "DELETE"], allow_headers=["Content-Type"])
+                   allow_methods=["GET", "POST", "DELETE"], allow_headers=["Content-Type", "X-API-Key"])
+app.include_router(voice_router)
 
 
 class ChatRequest(BaseModel):

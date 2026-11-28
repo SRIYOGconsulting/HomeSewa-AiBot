@@ -62,3 +62,14 @@ LOG_TEXT = os.getenv("LOG_TEXT", "0") == "1"                        # keep (mask
 BOOKING_LOG_CONTACT = os.getenv("BOOKING_LOG_CONTACT", "1") == "1"   # keep the customer's name and phone in it
 BOOKING_LOG_RETENTION_DAYS = int(os.getenv("BOOKING_LOG_RETENTION_DAYS", "365"))
 BOOKING_API_KEY = os.getenv("BOOKING_API_KEY", "")                    # secret the website's server sends; empty = off
+
+# ---------- voice (speech to text) ----------
+VOICE_MODEL = os.getenv("VOICE_MODEL", "small.en")                   # tiny.en, base.en or small.en: bigger is more accurate but slower
+VOICE_BEAM_SIZE = int(os.getenv("VOICE_BEAM_SIZE", "5"))
+VOICE_MAX_SECONDS = int(os.getenv("VOICE_MAX_SECONDS", "30"))        # longest recording accepted
+VOICE_MAX_BYTES = int(os.getenv("VOICE_MAX_BYTES", str(5 * 1024 * 1024)))   # largest file accepted (5 MB)
+VOICE_MAX_CONCURRENT = int(os.getenv("VOICE_MAX_CONCURRENT", "2"))   # recordings processed at the same time
+VOICE_QUEUE_SECONDS = float(os.getenv("VOICE_QUEUE_SECONDS", "5"))   # how long a recording waits for a free place
+VOICE_CPU_THREADS = int(os.getenv("VOICE_CPU_THREADS", "0"))         # 0 = automatic
+
+VOICE_RATE_PER_MINUTE = int(os.getenv("VOICE_RATE_PER_MINUTE", "10"))
