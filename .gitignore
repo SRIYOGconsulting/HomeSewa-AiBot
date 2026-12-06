@@ -29,3 +29,5 @@ eval/voice/audio/
 eval/voice/results/
 config.bat
 node_modules
+
+.env

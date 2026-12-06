@@ -50,8 +50,10 @@ TYPO_MIN_LEN = 5                    # don't touch short words
 TYPO_MIN_SIM = 0.80                 # 1 edit for 5-9 letters, 2 edits for 10+ letters
 
 # ---------- API ----------
-CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:3000,http://localhost:5173").split(",")
-                if o.strip()]                                       # websites allowed to call the API
+CORS_ORIGINS = [o.strip() for o in os.getenv(
+    "CORS_ORIGINS",
+    "http://localhost:3000,http://localhost:5173,http://localhost:5500,http://127.0.0.1:5500",
+).split(",") if o.strip()]                                          # websites allowed to call the API
 RATE_LIMIT = os.getenv("RATE_LIMIT", "30/minute")                   # per IP address
 MAX_MESSAGE_CHARS = int(os.getenv("MAX_MESSAGE_CHARS", "500"))
 LOG_DIR = Path(os.getenv("LOG_DIR", str(ROOT_DIR / "logs")))
@@ -63,13 +65,12 @@ BOOKING_LOG_CONTACT = os.getenv("BOOKING_LOG_CONTACT", "1") == "1"   # keep the 
 BOOKING_LOG_RETENTION_DAYS = int(os.getenv("BOOKING_LOG_RETENTION_DAYS", "365"))
 BOOKING_API_KEY = os.getenv("BOOKING_API_KEY", "")                    # secret the website's server sends; empty = off
 
-# ---------- voice (speech to text) ----------
-VOICE_MODEL = os.getenv("VOICE_MODEL", "small.en")                   # tiny.en, base.en or small.en: bigger is more accurate but slower
+# ---------- voice input (speech to text) ----------
+VOICE_MODEL = os.getenv("VOICE_MODEL", "small.en")
 VOICE_BEAM_SIZE = int(os.getenv("VOICE_BEAM_SIZE", "5"))
-VOICE_MAX_SECONDS = int(os.getenv("VOICE_MAX_SECONDS", "30"))        # longest recording accepted
-VOICE_MAX_BYTES = int(os.getenv("VOICE_MAX_BYTES", str(5 * 1024 * 1024)))   # largest file accepted (5 MB)
-VOICE_MAX_CONCURRENT = int(os.getenv("VOICE_MAX_CONCURRENT", "2"))   # recordings processed at the same time
-VOICE_QUEUE_SECONDS = float(os.getenv("VOICE_QUEUE_SECONDS", "5"))   # how long a recording waits for a free place
-VOICE_CPU_THREADS = int(os.getenv("VOICE_CPU_THREADS", "0"))         # 0 = automatic
-
+VOICE_MAX_SECONDS = int(os.getenv("VOICE_MAX_SECONDS", "30"))
+VOICE_MAX_BYTES = int(os.getenv("VOICE_MAX_BYTES", str(5 * 1024 * 1024)))
+VOICE_MAX_CONCURRENT = int(os.getenv("VOICE_MAX_CONCURRENT", "2"))
+VOICE_QUEUE_SECONDS = float(os.getenv("VOICE_QUEUE_SECONDS", "5"))
+VOICE_CPU_THREADS = int(os.getenv("VOICE_CPU_THREADS", "0"))
 VOICE_RATE_PER_MINUTE = int(os.getenv("VOICE_RATE_PER_MINUTE", "10"))

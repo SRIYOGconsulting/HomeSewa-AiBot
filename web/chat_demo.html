@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeSewa chat demo</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; margin: 0; background: #eef1f5; }
+  #app { max-width: 480px; margin: 1rem auto; background: #fff; border-radius: 12px; overflow: hidden;
+         box-shadow: 0 2px 12px rgba(0,0,0,.12); display: flex; flex-direction: column; height: 90vh; }
+  header { background: #1a6b5a; color: #fff; padding: .75rem 1rem; display: flex; justify-content: space-between; align-items: center; }
+  header button { background: transparent; color: #fff; border: 1px solid #fff; border-radius: 6px; padding: .2rem .6rem; cursor: pointer; }
+  #messages { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: .5rem; }
+  .msg { max-width: 82%; padding: .5rem .75rem; border-radius: 12px; white-space: pre-wrap; line-height: 1.35; }
+  .bot { background: #e8eef0; align-self: flex-start; }
+  .me { background: #1a6b5a; color: #fff; align-self: flex-end; }
+  .form { background: #fff8e1; border: 1px solid #f0d98a; align-self: stretch; max-width: 100%; font-size: .9rem; }
+  #notice { min-height: 1.4rem; padding: 0 1rem; font-size: .85rem; color: #555; }
+  #notice.warn { color: #b26a00; } #notice.err { color: #b00020; }
+  #bar { display: flex; gap: .4rem; padding: .6rem; border-top: 1px solid #ddd; }
+  #text { flex: 1; padding: .55rem .7rem; border: 1px solid #bbb; border-radius: 20px; font-size: 1rem; }
+  #text.check { border-color: #e69500; background: #fff8e8; }
+  #bar button { border: none; border-radius: 50%; width: 42px; height: 42px; font-size: 1.1rem; cursor: pointer; }
+  #mic { background: #e8eef0; } #mic.on { background: #c62828; color: #fff; animation: pulse 1s infinite; }
+  #send { background: #1a6b5a; color: #fff; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  @keyframes pulse { 50% { opacity: .6; } }
+  #consent { padding: .5rem 1rem; font-size: .8rem; background: #f6f6f6; border-top: 1px solid #ddd; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header><strong>HomeSewa Assistant</strong><button id="reset">New chat</button></header>
+  <div id="messages"></div>
+  <div id="notice"></div>
+  <div id="consent"><label><input id="agree" type="checkbox"> I agree that my voice is sent to the server to be turned into text. It is not saved.</label></div>
+  <div id="bar">
+    <input id="text" placeholder="Type a message or press the mic" maxlength="500" autocomplete="off">
+    <button id="mic" title="Speak">🎤</button>
+    <button id="send" title="Send">➤</button>
+  </div>
+</div>
+
+<script>
+const SERVER = "http://127.0.0.1:8000";
+const MAX_SECONDS = 30;
+const $ = id => document.getElementById(id);
+let sessionId = null, recorder = null, stream = null, chunks = [], timer = null, tick = null, busy = false;
+
+function add(text, cls) {
+  const d = document.createElement("div");
+  d.className = "msg " + cls;
+  d.textContent = text;                       // plain text only, never HTML
+  $("messages").appendChild(d);
+  $("messages").scrollTop = $("messages").scrollHeight;
+}
+function notice(text, kind = "") { $("notice").textContent = text; $("notice").className = kind; }
+
+function showForm(p) {
+  const rows = Object.entries(p).filter(([, v]) => v).map(([k, v]) => k + ": " + v).join("\n");
+  add("Booking details ready for the form:\n" + rows, "form");
+}
+
+async function send() {
+  const message = $("text").value.trim();
+  if (!message || busy) return;
+  $("text").value = ""; $("text").classList.remove("check"); notice("");
+  add(message, "me");
+  busy = true;
+  try {
+    const r = await fetch(SERVER + "/chat", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message, session_id: sessionId }) });
+    const data = await r.json();
+    if (!r.ok) { notice(r.status === 429 ? "You are sending messages too fast. Wait a moment." : "Something went wrong. Please try again.", "err"); return; }
+    sessionId = data.session_id;
+    add(data.answer, "bot");
+    if (data.state === "ready" && data.prefill) showForm(data.prefill);
+  } catch (e) { notice("Could not reach the server.", "err"); }
+  finally { busy = false; }
+}
+
+function pickType() {
+  for (const t of ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"])
+    if (window.MediaRecorder && MediaRecorder.isTypeSupported(t)) return t;
+  return "";
+}
+
+async function startRecording() {
+  if (busy) return;
+  if (!$("agree").checked) { notice("Please tick the voice consent box first.", "warn"); return; }
+  if (!window.MediaRecorder || !navigator.mediaDevices) { notice("Voice input is not supported in this browser. Please type.", "err"); return; }
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch (e) { notice("The microphone is blocked. Allow it in the browser, or type your message.", "err"); return; }
+  const type = pickType();
+  recorder = new MediaRecorder(stream, type ? { mimeType: type } : undefined);
+  chunks = [];
+  recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+  recorder.onstop = upload;
+  recorder.start();
+  const t0 = Date.now();
+  $("mic").classList.add("on");
+  tick = setInterval(() => notice("Recording... " + Math.floor((Date.now() - t0) / 1000) + " s (press the mic to stop)"), 250);
+  timer = setTimeout(stopRecording, MAX_SECONDS * 1000);
+}
+
+function stopRecording() {
+  clearTimeout(timer); clearInterval(tick);
+  if (recorder && recorder.state === "recording") recorder.stop();
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  $("mic").classList.remove("on");
+}
+
+async function upload() {
+  const blob = new Blob(chunks, { type: recorder.mimeType });
+  chunks = []; busy = true; $("mic").disabled = true;
+  notice("Turning your voice into text...");
+  try {
+    const r = await fetch(SERVER + "/transcribe?consent=true", { method: "POST",
+      headers: { "Content-Type": blob.type || "application/octet-stream" }, body: blob });
+    const data = await r.json().catch(() => ({}));
+    if (r.status === 429) notice("Too many voice messages. Please wait a minute or type.", "err");
+    else if (r.status === 503) notice("The voice service is busy. Try again in a few seconds, or type.", "err");
+    else if (r.status === 413) notice("That recording is too long. Keep it under 30 seconds.", "err");
+    else if (r.status === 422) notice("I could not read that recording. Please try again or type.", "err");
+    else if (!r.ok) notice("Voice input failed. Please type your message.", "err");
+    else if (!data.heard_speech) notice("I could not hear anything. Please try again or type.", "warn");
+    else {
+      $("text").value = data.text;                       // goes into the box; the customer edits and presses Send
+      $("text").classList.toggle("check", !!data.check_text);
+      notice(data.check_text ? "Please check this text before sending." : "Check the text, edit it if needed, then press Send.",
+             data.check_text ? "warn" : "");
+      $("text").focus();
+    }
+  } catch (e) { notice("Could not reach the server. Please type your message.", "err"); }
+  finally { busy = false; $("mic").disabled = false; }
+}
+
+async function resetChat() {
+  if (sessionId) { try { await fetch(SERVER + "/sessions/" + encodeURIComponent(sessionId), { method: "DELETE" }); } catch (e) {} }
+  sessionId = null; $("messages").innerHTML = ""; notice("");
+  add("Hello! Ask me a question or tell me which service you need.", "bot");
+}
+
+$("send").onclick = send;
+$("text").addEventListener("keydown", e => { if (e.key === "Enter") send(); });
+$("mic").onclick = () => (recorder && recorder.state === "recording") ? stopRecording() : startRecording();
+$("reset").onclick = resetChat;
+resetChat();
+</script>
+</body>
+</html>
