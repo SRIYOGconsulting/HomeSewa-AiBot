@@ -3,6 +3,9 @@ venv/
 .venv/
 
 # Secrets and local settings
+.env
+.env.*
+!.env.example
 
 # Logs
 logs/
