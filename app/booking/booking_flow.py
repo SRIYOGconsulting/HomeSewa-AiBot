@@ -222,6 +222,9 @@ def _clarify(field: str, issue: str, ex) -> str:
     elif field == "priority":
         return f"Is this request {_or(PRIORITIES)}?"
     elif field == "budget":
+        if issue == "currency":
+            return ("Please give your budget in Nepali rupees (NPR), for example Rs 50,000 or 5 lakh. "
+                    f"Which range fits: {_or(BUDGETS)}?")
         return f"Which budget range fits: {_or(BUDGETS)}?"
     return QUESTIONS.get((field,), "Could you say that again?")
 
@@ -310,6 +313,8 @@ def handle(session, text: str, today: date, route_fn: Callable[[str], dict]) -> 
         ex.issues.pop("service_id", None)
         ex.candidates.pop("service_id", None)
         ex.queued = ()
+    if active and session.draft.phone and "phone" not in session.asking and ex.issues.get("phone") == "invalid":
+        ex.issues.pop("phone")                        # a stray number (budget, house no.) must not reopen the phone
     strong = any(k in ex.slots or k in ex.issues for k in STRONG)
     has_input = bool(ex.slots or ex.issues)
 

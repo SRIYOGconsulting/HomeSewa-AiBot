@@ -1,6 +1,6 @@
 from datetime import date
 import pytest
-from app.booking.slot_extractor import (extract_area, extract_budget, extract_priority, extract_service,
+from app.booking.slot_extractor import (Parsed, extract_area, extract_budget, extract_priority, extract_service,
                                         extract_slots, parse_date, parse_name, parse_phone, parse_shift, parse_time)
 TODAY = date(2026, 10, 12)  
 
@@ -295,3 +295,39 @@ def test_name_loses_the_full_stop_after_it():
     from datetime import date
     ex = extract_slots("I am Hari. 9841000111. normal.", date(2026, 10, 12))
     assert ex.slots["name"] == "Hari"
+
+# A budget amount must not be read as a phone number, and voice-style spaced digits are a phone.
+@pytest.mark.parametrize("text,expecting,slots,issues", [
+    ("It's a urgent request and the budget is $1000000.", "budget",
+     {"priority": "Urgent"}, {"budget": "currency"}),      # not NPR: the bot asks again
+    ("budget rs 5000.", "budget", {"budget": "Below 1 Lakh"}, {}),
+    ("9 8 4 1 9 5 5 4 8 3", "phone", {"phone": "9841955483"}, {}),
+    ("+977 98-4195-5483", "phone", {"phone": "9841955483"}, {}),
+])
+def test_money_and_spaced_phone(text, expecting, slots, issues):
+    ex = extract_slots(text, TODAY, expecting)
+    for k, v in slots.items():
+        assert ex.slots.get(k) == v
+    assert ex.issues == issues
+
+
+# Budgets are in Nepali rupees only; any other currency is reported so the bot asks for NPR.
+@pytest.mark.parametrize("text", ["100 dollar", "$100", "100$", "usd 2k", "under 500 usd", "50 euros",
+                                  "£200", "5000 inr", "$1000000."])
+def test_other_currency_asks_for_npr(text):
+    assert extract_budget(text, bare_ok=True) == Parsed(None, "currency")
+
+
+@pytest.mark.parametrize("text,value", [
+    ("budget is 50000", "Below 1 Lakh"),
+    ("rs 5000", "Below 1 Lakh"),
+    ("50000 rupees", "Below 1 Lakh"),
+    ("npr 300000", "Below 5 Lakh"),
+    ("below 10 lakh", "Below 10 Lakh"),
+])
+def test_npr_budget(text, value):
+    assert extract_budget(text, bare_ok=True).value == value
+
+
+def test_dollar_amount_is_not_a_phone():
+    assert parse_phone("my budget is 1000000 dollars").status == "none"

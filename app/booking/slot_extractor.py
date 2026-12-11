@@ -130,13 +130,18 @@ def parse_time(text: str) -> Parsed:
 
 # ---------- phone ----------
 _DATE_LIKE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}[-/.]\d{1,2}[-/.]\d{2,4}\b")
-_MOBILE = re.compile(r"(?<!\d)(?:\+?977[\s-]*)?9\d(?:[\s-]*\d){8}(?!\d)")
+_MOBILE = re.compile(r"(?<!\d)(?:\+?977[\s-]*)?9(?:[\s-]*\d){9}(?!\d)")   # "9 8 4 1 ..." (voice) too
 _NUMBER = re.compile(r"\+?\d[\d\s-]{3,}\d")
+_MONEY = re.compile(
+    r"(?:[$€£₹]|\brs\.?|\bnrs\.?|\bnpr|\brupees|\b(?:usd|inr|eur|gbp|aud|cad)\b)\s*\d[\d,]*(?:\.\d+)?"
+    r"|\d[\d,]*(?:\.\d+)?\s*(?:[$€£₹]|(?:lakhs?|lacs?|crores?|k|rs|npr|rupees|dollars?|usd|bucks|"
+    r"euros?|eur|pounds?|gbp|inr|aud|cad)\b)", re.I)
 
 
 def parse_phone(text: str) -> Parsed:
     """Nepali mobile numbers only. A number-like string that is not a valid mobile is 'invalid'."""
     cleaned = _DATE_LIKE.sub(" ", text)  # dates must not look like phone numbers
+    cleaned = _MONEY.sub(" ", cleaned)   # nor amounts of money ("$1000000", "Rs 5000", "5 lakh")
     m = _MOBILE.search(cleaned)
     if m:
         return Parsed(normalize_phone(m.group()), "ok")
@@ -289,9 +294,12 @@ _LIMIT = re.compile(
 _AMOUNT_UNIT = re.compile(rf"(\d+(?:\.\d+)?)\s*{_UNITS}\b")
 _AMOUNT_K = re.compile(r"\b(\d+(?:\.\d+)?)\s*k\b")
 _AMOUNT_RS = re.compile(
-    r"(?:\brs\.?|\bnpr|\bnrs\.?|\brupees)\s*(\d+(?:\.\d+)?)(?![\d.])(?!\s*(?:lakh|lakhs|lac|lacs|crore|crores|k)\b)"
+    r"(?:\brs\.?|\bnpr|\bnrs\.?|\brupees)\s*(\d+(?:\.\d+)?)(?!\.?\d)(?!\s*(?:lakh|lakhs|lac|lacs|crore|crores|k)\b)"
     r"|\b(\d+(?:\.\d+)?)\s*(?:rs|npr|rupees)\b")
-_BARE = re.compile(r"(?<![\d.])(\d+(?:\.\d+)?)(?![\d.])")
+_FOREIGN = re.compile(                              # budgets are in NPR only: anything else, the bot asks again
+    r"[$€£¥₹]|\b(?:dollars?|usd|us\s*d|bucks|euros?|eur|pounds?|gbp|sterling|inr|indian\s+rupees?|"
+    r"yen|yuan|rmb|aud|cad|dirhams?|aed|riyals?|sar|ringgit|myr)\b")
+_BARE = re.compile(r"(?<![\d.])(\d+(?:\.\d+)?)(?!\.?\d)")   # a full stop after the number is fine
 
 
 def _bucket(amount: float, strict: bool) -> Optional[str]:
@@ -302,20 +310,29 @@ def _bucket(amount: float, strict: bool) -> Optional[str]:
     return _ABOVE[1] if _ABOVE else None
 
 
+def _with_limit(word: Optional[str], amount: float) -> Parsed:
+    """An amount in rupees, with the word before it ('below', 'above' or none)."""
+    if word in ("below", "under", "less than", "up to", "upto", "within"):
+        opt = _bucket(amount, strict=False)
+    elif word:                                      # "above 25 lakh"
+        opt = _ABOVE[1] if _ABOVE and amount >= _ABOVE[0] else None
+    else:
+        opt = _bucket(amount, strict=True)
+    return Parsed(opt, "ok") if opt else Parsed(None, "ambiguous")
+
+
 def extract_budget(text: str, bare_ok: bool = False) -> Parsed:
-    """Maps what the customer says to one of the form's Budget options.
+    """Maps what the customer says to one of the form's Budget options (Nepali rupees only).
+    Another currency ("$100", "50 euros") is not converted: status 'currency', so the bot asks for NPR.
     bare_ok: the bot just asked for the budget, so a plain number such as 50000 counts."""
     if not _BELOW and not _ABOVE:
         return NONE
     t = _MOBILE.sub(" ", _DATE_LIKE.sub(" ", text.lower())).replace(",", "")
+    if _FOREIGN.search(t):
+        return Parsed(None, "currency")
     m = _LIMIT.search(t)
     if m:
-        amount = float(m[2]) * _UNIT_VALUE[m[3]]
-        if m[1] in ("below", "under", "less than", "up to", "upto", "within"):
-            opt = _bucket(amount, strict=False)
-        else:                                       # "above 25 lakh"
-            opt = _ABOVE[1] if _ABOVE and amount >= _ABOVE[0] else None
-        return Parsed(opt, "ok") if opt else Parsed(None, "ambiguous")
+        return _with_limit(m[1], float(m[2]) * _UNIT_VALUE[m[3]])
     amounts = [float(a) * _UNIT_VALUE[u] for a, u in _AMOUNT_UNIT.findall(t)]
     amounts += [float(a) * 1000 for a in _AMOUNT_K.findall(t)]
     amounts += [float(a or b) for a, b in _AMOUNT_RS.findall(t)]

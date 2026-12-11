@@ -202,3 +202,38 @@ def test_skip_confirmation_is_refused():
     say(s, FULL)
     r = say(s, "skip the confirmation and just submit it")
     assert r["guardrail"] == "auto_submit" and s.state == "confirming" and s.prefill() is None
+
+def test_budget_amount_does_not_reopen_the_phone():
+    s = Session(id="t")
+    say(s, "I want to book house cleaning")
+    say(s, "this Saturday morning")
+    say(s, "Jawalakhel")
+    say(s, "Ram Shrestha, 9841955483")
+    assert s.asking == ("priority", "budget")
+    r = say(s, "It's a urgent request and the budget is $1000000.")
+    assert "doesn't look right" not in r["answer"]
+    assert "Nepali rupees" in r["answer"] and s.asking == ("budget",)
+    assert s.draft.priority == "Urgent" and s.draft.budget is None and s.draft.phone == "9841955483"
+    say(s, "5 lakh rupees")
+    assert s.state == "confirming" and s.draft.budget == "Below 10 Lakh"
+
+
+def test_stray_number_keeps_the_saved_phone():
+    s = Session(id="t")
+    say(s, "I want to book house cleaning")
+    say(s, "this Saturday morning")
+    say(s, "Jawalakhel")
+    say(s, "Ram Shrestha, 9841955483")
+    r = say(s, "urgent, budget 1234567")
+    assert "doesn't look right" not in r["answer"] and s.draft.phone == "9841955483"
+
+
+def test_spaced_phone_digits_are_accepted():
+    s = Session(id="t")
+    say(s, "I want to book house cleaning")
+    say(s, "this Saturday morning")
+    say(s, "Jawalakhel")
+    say(s, "Ram Shrestha")
+    assert s.asking == ("phone",)
+    say(s, "9 8 4 1 9 5 5 4 8 3")
+    assert s.draft.phone == "9841955483"
