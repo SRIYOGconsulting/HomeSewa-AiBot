@@ -29,6 +29,7 @@ NOT_OFFERED = [
     "laundry and ironing clothes",
     "open a bank account or get a loan",
     "exchange currency or send money abroad",
+    "apply for a visa, passport or immigration documents",
     "book a hotel, flight or travel tickets"
 ]
 _oos_emb = model.encode(NOT_OFFERED, normalize_embeddings=True)

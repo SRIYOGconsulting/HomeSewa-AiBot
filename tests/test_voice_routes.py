@@ -62,3 +62,24 @@ def test_rate_limit(client, monkeypatch):
     codes = [client.post("/transcribe?consent=true", content=b"x").status_code
              for _ in range(3)]
     assert codes == [200, 200, 429]
+
+def test_old_ip_addresses_are_forgotten(monkeypatch):
+    routes._hits.clear()
+    monkeypatch.setattr(routes, "_last_sweep", 0.0)
+    now = [1000.0]
+    monkeypatch.setattr(routes.time, "monotonic", lambda: now[0])
+    for i in range(500):                          # 500 different customers, one voice message each
+        assert routes._rate_ok(f"10.0.0.{i}")
+    assert len(routes._hits) == 500
+    now[0] += 120                                 # two minutes later, one new customer
+    assert routes._rate_ok("10.0.1.1")
+    assert list(routes._hits) == ["10.0.1.1"]     # the old addresses are gone
+
+
+def test_rate_limit_still_works_after_a_sweep(monkeypatch):
+    routes._hits.clear()
+    monkeypatch.setattr(routes, "_last_sweep", 0.0)
+    monkeypatch.setattr(routes.time, "monotonic", lambda: 5000.0)
+    for _ in range(routes.config.VOICE_RATE_PER_MINUTE):
+        assert routes._rate_ok("1.2.3.4")
+    assert not routes._rate_ok("1.2.3.4")

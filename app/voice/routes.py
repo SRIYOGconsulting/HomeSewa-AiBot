@@ -10,10 +10,23 @@ from app.voice import transcriber
 
 router = APIRouter()
 _hits = defaultdict(deque)  # ip -> timestamps of recent requests
+_SWEEP_SECONDS = 60
+_last_sweep = 0.0
+
+
+def _sweep(now: float) -> None:
+    """Forgets IP addresses with no request in the last minute, so _hits does not grow forever."""
+    global _last_sweep
+    if now - _last_sweep < _SWEEP_SECONDS:
+        return
+    _last_sweep = now
+    for ip in [ip for ip, q in _hits.items() if not q or now - q[-1] > 60]:
+        del _hits[ip]
 
 
 def _rate_ok(ip: str) -> bool:
     now = time.monotonic()
+    _sweep(now)
     q = _hits[ip]
     while q and now - q[0] > 60:
         q.popleft()
