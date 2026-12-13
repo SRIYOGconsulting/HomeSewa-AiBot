@@ -3,7 +3,8 @@
 Only three things are changed, and each one is conservative:
 1. Phrases the model often mishears ("paste control" -> "pest control").
 2. A place name that follows in / at / near / to ... and looks like one of HomeSewa's areas.
-3. A phone number said or written in pieces ("98 01 234 567") becomes one number.
+3. A phone number said or written in pieces ("98 01 234 567", "9 8 0 1 ...") becomes one number.
+   Dates ("12 12 2026") and short counts ("1 2 3") are left alone.
 Anything else is left exactly as the model wrote it, because the customer sees this text and can edit it.
 """
 import re
@@ -32,7 +33,10 @@ _DIGIT_WORDS = {"zero": "0", "one": "1", "two": "2", "three": "3", "four": "4",
                 "five": "5", "six": "6", "seven": "7", "eight": "8", "nine": "9"}
 _SPOKEN_DIGITS = re.compile(r"\b(?:(?:zero|one|two|three|four|five|six|seven|eight|nine)[\s,-]+){3,}"
                             r"(?:zero|one|two|three|four|five|six|seven|eight|nine)\b", re.I)
-_DIGIT_GROUPS = re.compile(r"\b\d{1,4}(?:[\s,-]+\d{1,4}){1,5}\b")
+_DIGIT_GROUPS = re.compile(r"\b\d{1,4}(?:[\s,-]+\d{1,4})+\b")   # "98 41 95 54 83", "9 8 4 1 9 5 5 4 8 3"
+_MOBILE = re.compile(r"9\d{9}")
+_MOBILE_977 = re.compile(r"9779\d{9}")   # with the country code said first
+_DATE_GROUPS = re.compile(r"\d{1,2}[\s,-]+\d{1,2}[\s,-]+(?:19|20)\d{2}")
 _PLACE = re.compile(rf"\b({_PLACE_WORDS})\s+([A-Za-z]+(?:\s+[A-Za-z]+)?)\b", re.I)
 
 
@@ -77,8 +81,20 @@ def _fix_numbers(text: str) -> str:
         return "".join(_DIGIT_WORDS[w.lower()] for w in re.findall(r"[A-Za-z]+", m.group(0)))
 
     def groups(m):
-        joined = re.sub(r"\D", "", m.group(0))
-        return joined if 7 <= len(joined) <= 13 else m.group(0)    # a phone number, not "1 2 3"
+        run = m.group(0)
+        parts = re.split(r"[\s,-]+", run)
+        mobile = _MOBILE_977 if parts[0] == "977" else _MOBILE
+        digits = ""
+        for i, part in enumerate(parts):           # a mobile number at the start: join only those pieces
+            digits += part
+            if mobile.fullmatch(digits):
+                rest = run[len(re.match(rf"(?:\d+[\s,-]+){{{i}}}\d+", run).group(0)):]
+                return digits + rest
+        if _DATE_GROUPS.fullmatch(run):            # "12 12 2026" is a date, not a phone number
+            return run
+        if all(len(p) == 1 for p in parts):        # "1 2 3 4 5 6 7": only a mobile number is joined
+            return run
+        return digits if 7 <= len(digits) <= 13 else run   # another phone number, not "1 2 3"
 
     return _DIGIT_GROUPS.sub(groups, _SPOKEN_DIGITS.sub(spoken, text))
 

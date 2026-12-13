@@ -51,6 +51,30 @@ Header: `X-API-Key: <the secret>`. Body:
 
 Returns `{"ok": true}`. Returns `401` for a wrong key and `503` if no key is configured.
 
+### `POST /transcribe?consent=true`
+
+Turns a voice recording into text for the typing box. The text is **not** sent to the chat: the customer checks it and presses Send, which calls `/chat` as usual.
+
+- **Body:** the raw recording bytes (not a form, not JSON). `Content-Type` is the recorder's type, for example `audio/webm;codecs=opus`.
+- **`consent=true`** is required: the page must ask the customer first.
+- **Limits:** 30 seconds and 5 MB per recording, 10 requests per minute per IP address.
+
+```json
+{"text": "I need a plumber in Kalanki tomorrow morning", "heard_speech": true, "check_text": false}
+```
+
+`heard_speech` is `false` when the recording was silent. `check_text` is `true` when the text is very short or doubtful: ask the customer to check it.
+
+| Status | Meaning |
+|---|---|
+| `400` | `consent=true` missing. |
+| `413` | Recording over 5 MB or 30 seconds. |
+| `422` | The audio could not be read. |
+| `429` | Too many voice requests (`Retry-After: 60`). |
+| `503` | The voice service is busy (`Retry-After: 5`). |
+
+The recording is processed in memory and never saved or logged. The full website guide, with a React example, is [voice.md](voice.md).
+
 ## Booking states
 
 | `state` | Meaning | What the website does |
@@ -169,4 +193,5 @@ async function send(message) {
 - **CORS:** only the websites listed in `CORS_ORIGINS` can call the API from a browser. Tell the backend owner the production website address.
 - **Behind a proxy or load balancer,** the rate limit sees the proxy's address unless the proxy forwards the real client address.
 - **Logs:** the chat log holds the route, state and timing of each message, not the text, and is deleted after 90 days. A separate booking log holds the details of each form the chatbot filled in, including the customer's name and phone unless `BOOKING_LOG_CONTACT=0`, and is kept for 365 days.
-- **English only.**
+- **English only,** for typing and for voice.
+- **Voice input needs HTTPS** on the website (the browser blocks the microphone on plain `http://`, except on `localhost`).
