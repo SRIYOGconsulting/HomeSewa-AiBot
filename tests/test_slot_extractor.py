@@ -192,7 +192,7 @@ def test_extract_priority(text, value, status):
     ("Rs 50,000", "Below 1 Lakh", "ok"),
     ("around 2 lakh", "Below 5 Lakh", "ok"),
     ("rs 2 lakh", "Below 5 Lakh", "ok"),
-    ("1 lakh", "Below 5 Lakh", "ok"),
+    ("1 lakh", "Below 1 Lakh", "ok"),            # exactly on a limit: that limit's range
     ("30 lakh", "Above 25 Lakh", "ok"),
     ("1 crore", "Above 25 Lakh", "ok"),
     ("2 lakh or 3 lakh", None, "ambiguous"),
@@ -331,3 +331,16 @@ def test_npr_budget(text, value):
 
 def test_dollar_amount_is_not_a_phone():
     assert parse_phone("my budget is 1000000 dollars").status == "none"
+
+
+# The form's options: Below 1 / 5 / 10 / 25 Lakh, Above 25 Lakh. An amount on a limit goes in that limit's range.
+@pytest.mark.parametrize("text,value", [
+    ("99999", "Below 1 Lakh"), ("1 lakh", "Below 1 Lakh"), ("100000", "Below 1 Lakh"),
+    ("100001", "Below 5 Lakh"), ("2 lakh", "Below 5 Lakh"), ("5 lakh", "Below 5 Lakh"), ("500000", "Below 5 Lakh"),
+    ("5.5 lakh", "Below 10 Lakh"), ("10 lakh", "Below 10 Lakh"),
+    ("15 lakh", "Below 25 Lakh"), ("25 lakh", "Below 25 Lakh"),
+    ("26 lakh", "Above 25 Lakh"), ("1 crore", "Above 25 Lakh"),
+    ("below 5 lakh", "Below 5 Lakh"), ("up to 25 lakh", "Below 25 Lakh"), ("above 25 lakh", "Above 25 Lakh"),
+])
+def test_budget_ranges_match_the_form(text, value):
+    assert extract_budget(text, bare_ok=True).value == value

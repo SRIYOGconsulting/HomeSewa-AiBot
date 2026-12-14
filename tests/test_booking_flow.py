@@ -215,7 +215,7 @@ def test_budget_amount_does_not_reopen_the_phone():
     assert "Nepali rupees" in r["answer"] and s.asking == ("budget",)
     assert s.draft.priority == "Urgent" and s.draft.budget is None and s.draft.phone == "9841955483"
     say(s, "5 lakh rupees")
-    assert s.state == "confirming" and s.draft.budget == "Below 10 Lakh"
+    assert s.state == "confirming" and s.draft.budget == "Below 5 Lakh"
 
 
 def test_stray_number_keeps_the_saved_phone():

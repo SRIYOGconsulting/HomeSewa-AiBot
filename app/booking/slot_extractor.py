@@ -302,22 +302,21 @@ _FOREIGN = re.compile(                              # budgets are in NPR only: a
 _BARE = re.compile(r"(?<![\d.])(\d+(?:\.\d+)?)(?!\.?\d)")   # a full stop after the number is fine
 
 
-def _bucket(amount: float, strict: bool) -> Optional[str]:
-    """Smallest 'Below X' option that fits. strict: the amount itself must be under X."""
+def _bucket(amount: float) -> Optional[str]:
+    """Smallest 'Below X' option that fits. An amount equal to X counts as 'Below X':
+    a customer whose budget is 5 lakh means up to 5 lakh, so 'Below 5 Lakh', not 'Below 10 Lakh'."""
     for limit, opt in _BELOW:
-        if (amount < limit) if strict else (amount <= limit):
+        if amount <= limit:
             return opt
     return _ABOVE[1] if _ABOVE else None
 
 
 def _with_limit(word: Optional[str], amount: float) -> Parsed:
     """An amount in rupees, with the word before it ('below', 'above' or none)."""
-    if word in ("below", "under", "less than", "up to", "upto", "within"):
-        opt = _bucket(amount, strict=False)
-    elif word:                                      # "above 25 lakh"
+    if word in ("below", "under", "less than", "up to", "upto", "within") or not word:
+        opt = _bucket(amount)
+    else:                                           # "above 25 lakh"
         opt = _ABOVE[1] if _ABOVE and amount >= _ABOVE[0] else None
-    else:
-        opt = _bucket(amount, strict=True)
     return Parsed(opt, "ok") if opt else Parsed(None, "ambiguous")
 
 
@@ -341,7 +340,7 @@ def extract_budget(text: str, bare_ok: bool = False) -> Parsed:
         if amounts and max(amounts) < 1000:
             return Parsed(None, "ambiguous")        # "5": rupees? lakh?
     if len(set(amounts)) == 1:
-        opt = _bucket(amounts[0], strict=True)
+        opt = _bucket(amounts[0])
         return Parsed(opt, "ok") if opt else NONE
     return Parsed(None, "ambiguous") if amounts else NONE
 
