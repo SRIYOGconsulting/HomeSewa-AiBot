@@ -2,6 +2,10 @@
 
 An English-language chatbot for HomeSewa. It answers customer questions about HomeSewa's services and policies, and it prepares booking requests. It never books anything itself: the customer reviews and submits the booking form on the website.
 
+## Assistant name
+
+The assistant's name is **Sadikshya**. Keep this name. Wherever the website shows the assistant (chat window title, avatar label, welcome message), call it Sadikshya, and do not rename it.
+
 ## What it does
 
 - **Answers questions** by meaning, not exact words, from the FAQ and policy entries, and recognises HomeSewa's services.
