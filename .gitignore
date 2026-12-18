@@ -14,6 +14,7 @@ chat_log_old.jsonl
 failures.json
 
 # Secrets and local config (for later, e.g. API keys)
+!.env.example
 
 # Editor and OS files
 .idea/

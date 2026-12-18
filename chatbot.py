@@ -1,4 +1,3 @@
-import utils.transport
 import utils.session
 from router import route
 
